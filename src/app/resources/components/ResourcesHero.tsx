@@ -55,10 +55,10 @@ export function ResourcesHero() {
             transition={{ delay: 0.3 }}
           >
             {[
-              { icon: FileText, label: 'Whitepapers', count: 12 },
-              { icon: BookOpen, label: 'Guides', count: 8 },
-              { icon: Video, label: 'Webinars', count: 15 },
-              { icon: Calculator, label: 'Tools', count: 5 },
+              { icon: FileText, label: 'Whitepapers', count: 4 },
+              { icon: BookOpen, label: 'Guides', count: 2 },
+              { icon: Video, label: 'Webinars', count: 2 },
+              { icon: Calculator, label: 'Tools', count: 2 },
             ].map((type, index) => (
               <motion.div
                 key={type.label}

@@ -18,7 +18,7 @@ export default function HomePage() {
     <>
       {/* Hero Section - Primary value proposition */}
       <Hero />
-      
+
       {/* Trust Logos - Social proof */}
       <TrustLogos />
       

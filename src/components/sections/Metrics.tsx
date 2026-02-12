@@ -1,66 +1,44 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { MetricCard, SectionHeading } from '@/components/ui';
-import { TrendingUp, TrendingDown, Timer, DollarSign, Zap, Bug } from 'lucide-react';
+import { SectionHeading } from '@/components/ui';
+import { TrendingUp } from 'lucide-react';
 
 /* ============================================
    Metrics Section
-   Showcases key performance improvements
+   Performance Test Speaks for Itself – key outcomes
    ============================================ */
 
-const metrics = [
+const outcomes = [
   {
-    label: 'TPS Improvement',
-    value: 90,
-    suffix: '+',
-    previousValue: 3,
-    description: 'Transactions per second',
-    trend: 'up' as const,
-    icon: Zap,
+    emoji: '⚡',
+    title: '60–70% Faster Performance Test Cycles',
+    description:
+      'Reduce test cycle time from weeks to days using automated scripting, reusable scenarios, and AI-assisted analysis.',
   },
   {
-    label: 'Error Rate Reduction',
-    value: 0.1,
-    suffix: '%',
-    previousValue: 35,
-    description: 'From 35% to 0.1%',
-    trend: 'down' as const,
-    icon: Bug,
+    emoji: '🛠',
+    title: '70–80% Reduction in Manual Scripting & Analysis Effort',
+    description:
+      'Smart script generation, auto-correlation, and grading-based reports eliminate repetitive manual work.',
   },
   {
-    label: 'Response Time',
-    value: 3,
-    prefix: '<',
-    suffix: 's',
-    previousValue: 20,
-    description: 'Down from 20 seconds',
-    trend: 'down' as const,
-    icon: Timer,
+    emoji: '📊',
+    title: '100% Traceability from Technical Metrics to Business Impact',
+    description:
+      'Every report maps response times, errors, and bottlenecks directly to user journeys and release risk indicators.',
   },
   {
-    label: 'Regression Cycle',
-    value: 70,
-    suffix: '%',
-    description: 'Faster testing cycles',
-    trend: 'up' as const,
-    icon: TrendingUp,
+    emoji: '🚀',
+    title: '2× Higher Release Confidence',
+    description:
+      'Grading-based reports, trend comparisons, and AI-driven insights enable clear go/no-go decisions before production.',
   },
   {
-    label: 'Cost Savings',
-    value: 60,
-    suffix: '%',
-    description: 'Reduced testing costs',
-    trend: 'up' as const,
-    icon: DollarSign,
-  },
-  {
-    label: 'Scripting Effort',
-    value: 55,
-    suffix: '%',
-    description: 'Less manual work',
-    trend: 'down' as const,
-    icon: TrendingDown,
+    emoji: '😊',
+    title: 'Up to 40% Improvement in End-User Experience Scores',
+    description:
+      'Client-side monitoring, navigation timing, and UI Storm testing help detect and fix performance issues before users feel them.',
   },
 ];
 
@@ -73,40 +51,29 @@ function Metrics() {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           subtitle="Real Impact"
-          title="Performance That Speaks for Itself"
-          description="Our clients achieve measurable improvements across every performance metric. These aren't projections—they're real results from production environments."
+          title="Performance Test Speaks for Itself"
+          description="Measurable outcomes that matter—from faster cycles to higher release confidence."
         />
 
-        {/* Metrics Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {metrics.map((metric, index) => (
+        {/* Outcomes List */}
+        <div className="grid gap-6 sm:grid-cols-1 lg:grid-cols-2 mt-12">
+          {outcomes.map((item, index) => (
             <motion.div
-              key={metric.label}
+              key={item.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
+              className="flex gap-4 rounded-xl border border-border bg-background p-6 shadow-sm hover:border-primary/30 hover:shadow-md transition-all"
             >
-              <div className="relative h-full">
-                {/* Icon Badge */}
-                <div className="absolute -top-3 -right-3 z-10">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center shadow-lg">
-                    <metric.icon className="w-6 h-6 text-white" />
-                  </div>
-                </div>
-
-                <MetricCard
-                  label={metric.label}
-                  value={metric.value}
-                  suffix={metric.suffix}
-                  prefix={metric.prefix}
-                  previousValue={metric.previousValue}
-                  trend={metric.trend}
-                  description={metric.description}
-                  variant={index === 0 ? 'highlight' : 'default'}
-                  delay={index * 0.1}
-                  className="h-full"
-                />
+              <span className="text-3xl shrink-0" aria-hidden>
+                {item.emoji}
+              </span>
+              <div>
+                <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
+                <p className="text-foreground-muted text-sm leading-relaxed">
+                  {item.description}
+                </p>
               </div>
             </motion.div>
           ))}

@@ -23,10 +23,12 @@ const footerLinks = {
     title: 'Platform',
     links: [
       { label: 'Overview', href: '/platform' },
-      { label: 'End-to-End Testing', href: '/platform#e2e' },
-      { label: 'Performance Bots', href: '/platform#bots' },
-      { label: 'JMeter Migration', href: '/platform#jmeter' },
-      { label: 'Upload & Analyze', href: '/platform#upload' },
+      { label: 'Solve Performance Problem Holistically', href: '/platform#holistic' },
+      { label: 'Intelligent Dashboarding', href: '/platform#dashboarding' },
+      { label: 'Smart Scripting Engine', href: '/platform#scripting' },
+      { label: 'Powerful Execution Engine', href: '/platform#execution' },
+      { label: 'Advanced Reporting & AI Insights', href: '/platform#reporting' },
+      { label: 'Client‑Side & User Experience Performance', href: '/platform#client-side' },
     ],
   },
   solutions: {
@@ -51,6 +53,7 @@ const footerLinks = {
     title: 'Company',
     links: [
       { label: 'About Us', href: '/about' },
+      { label: 'Our Capabilities', href: '/capabilities' },
       { label: 'Case Studies', href: '/case-studies' },
       { label: 'Resources', href: '/resources' },
       { label: 'Contact', href: '/contact' },

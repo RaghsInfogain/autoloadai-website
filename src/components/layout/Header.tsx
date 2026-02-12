@@ -16,6 +16,8 @@ import {
   FileText,
   FolderOpen,
   Phone,
+  CreditCard,
+  Target,
 } from 'lucide-react';
 
 /* ============================================
@@ -41,6 +43,11 @@ const navigation: NavItem[] = [
     icon: <BarChart3 className="w-4 h-4" />,
   },
   {
+    label: 'Capabilities',
+    href: '/capabilities',
+    icon: <Target className="w-4 h-4" />,
+  },
+  {
     label: 'Industries',
     href: '/industries',
     icon: <Building2 className="w-4 h-4" />,
@@ -54,6 +61,11 @@ const navigation: NavItem[] = [
     label: 'Resources',
     href: '/resources',
     icon: <FolderOpen className="w-4 h-4" />,
+  },
+  {
+    label: 'Pricing',
+    href: '/pricing',
+    icon: <CreditCard className="w-4 h-4" />,
   },
   {
     label: 'Contact',

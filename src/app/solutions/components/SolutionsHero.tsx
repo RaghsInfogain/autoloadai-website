@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui';
-import { Target, Zap, Shield, TrendingUp } from 'lucide-react';
+import { Target, Zap, Shield, TrendingUp, Users } from 'lucide-react';
 
 /* ============================================
    Solutions Hero Section
@@ -49,7 +49,7 @@ export function SolutionsHero() {
 
           {/* Stats */}
           <motion.div
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
@@ -59,6 +59,7 @@ export function SolutionsHero() {
               { icon: Zap, value: '55%', label: 'Faster Scripting' },
               { icon: Shield, value: '99.9%', label: 'Test Reliability' },
               { icon: TrendingUp, value: '70%', label: 'Faster Cycles' },
+              { icon: Users, value: '∞', label: 'Vusers Load Testing' },
             ].map((stat, index) => (
               <motion.div
                 key={stat.label}

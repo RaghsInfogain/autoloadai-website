@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui';
-import { ArrowRight, Play, CheckCircle, Layers, GitBranch, Upload } from 'lucide-react';
+import { ArrowRight, Play, CheckCircle, GitBranch, Target, LayoutDashboard, Code, Zap, BarChart3, Monitor } from 'lucide-react';
 
 /* ============================================
    Hero Section
@@ -13,9 +13,12 @@ import { ArrowRight, Play, CheckCircle, Layers, GitBranch, Upload } from 'lucide
    ============================================ */
 
 const highlights = [
-  { icon: Layers, text: 'End-to-End Testing' },
-  { icon: GitBranch, text: 'JMeter Migration' },
-  { icon: Upload, text: 'Upload & Analyze' },
+  { icon: Target, text: 'Solve Performance Problem Holistically' },
+  { icon: LayoutDashboard, text: 'Intelligent Dashboarding' },
+  { icon: Code, text: 'Smart Scripting Engine' },
+  { icon: Zap, text: 'Powerful Execution Engine' },
+  { icon: BarChart3, text: 'Advanced Reporting & AI Insights' },
+  { icon: Monitor, text: 'Client‑Side & User Experience Performance' },
 ];
 
 function Hero() {
@@ -72,9 +75,7 @@ function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              Sit back and relax while Autoload.AI handles your complete performance 
-              testing lifecycle — from script development to actionable recommendations. 
-              Server-side, client-side, everything covered.
+              AutoloadAI is a next-generation performance engineering platform that removes manual effort and guesswork. It unifies intelligent scripting, realistic load testing, live monitoring, client-side insights, and AI-driven reports—delivering clear performance grades and actionable recommendations for confident release decisions.
             </motion.p>
 
             {/* Highlights */}

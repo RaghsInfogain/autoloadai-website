@@ -3,7 +3,25 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { Button, Badge } from '@/components/ui';
-import { ArrowRight, Sparkles, Layers, Gauge, Cloud } from 'lucide-react';
+import {
+  ArrowRight,
+  Sparkles,
+  Layers,
+  Gauge,
+  Cloud,
+  Activity,
+  Users,
+  Zap,
+  PlayCircle,
+  Clock,
+  AlertTriangle,
+  Radio,
+  CheckCircle,
+  XCircle,
+  Target,
+  BarChart3,
+  Calendar,
+} from 'lucide-react';
 
 /* ============================================
    Platform Hero Section
@@ -76,6 +94,11 @@ export function PlatformHero() {
                 Get Started
               </Button>
             </Link>
+            <Link href="/platform/dashboard">
+              <Button variant="outline" size="lg">
+                View Performance Dashboard
+              </Button>
+            </Link>
             <Button variant="outline" size="lg">
               View Documentation
             </Button>
@@ -105,69 +128,160 @@ export function PlatformHero() {
           </motion.div>
         </div>
 
-        {/* Dashboard Preview */}
+        {/* Dashboard Preview - Performance Dashboard (dark) */}
         <motion.div
           className="mt-16 relative"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <div className="bg-white rounded-2xl shadow-2xl border border-border overflow-hidden">
+          <div className="rounded-2xl shadow-2xl border border-slate-700/60 overflow-hidden bg-slate-900">
             {/* Browser Bar */}
-            <div className="flex items-center gap-2 px-4 py-3 bg-background-alt border-b border-border">
+            <div className="flex items-center gap-2 px-4 py-2.5 bg-slate-800/80 border-b border-slate-700/60">
               <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-accent-red" />
-                <div className="w-3 h-3 rounded-full bg-accent-yellow" />
-                <div className="w-3 h-3 rounded-full bg-accent-green" />
+                <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               </div>
-              <div className="flex-1 mx-4">
-                <div className="bg-white rounded px-3 py-1 text-xs text-foreground-muted">
+              <div className="flex-1 mx-3">
+                <div className="bg-slate-700/60 rounded px-2.5 py-1 text-[10px] text-slate-400">
                   app.autoloadai.com/dashboard
                 </div>
               </div>
             </div>
 
-            {/* Dashboard Content */}
-            <div className="p-8 bg-gradient-to-br from-background-alt to-white">
-              <div className="grid grid-cols-4 gap-4 mb-6">
-                {[
-                  { label: 'Active Tests', value: '12' },
-                  { label: 'Scripts Generated', value: '847' },
-                  { label: 'Avg Response Time', value: '1.2s' },
-                  { label: 'Success Rate', value: '99.8%' },
-                ].map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="bg-white rounded-lg p-4 border border-border"
-                  >
-                    <div className="text-2xl font-bold text-foreground">
-                      {stat.value}
-                    </div>
-                    <div className="text-sm text-foreground-muted">
-                      {stat.label}
-                    </div>
+            {/* Dashboard Content - Performance Dashboard layout */}
+            <div className="flex min-h-[420px]">
+              {/* Sidebar strip */}
+              <div className="w-14 shrink-0 border-r border-slate-700/60 bg-slate-900/95 flex flex-col py-2">
+                <div className="flex flex-col items-center gap-1">
+                  <div className="w-8 h-8 rounded-lg bg-primary/80 flex items-center justify-center">
+                    <Activity className="w-4 h-4 text-white" />
                   </div>
-                ))}
+                  <div className="w-px h-4 bg-slate-700" />
+                  {[Activity, Layers, Zap, PlayCircle].map((Icon, i) => (
+                    <div
+                      key={i}
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center ${i === 0 ? 'bg-teal-500/20 text-teal-400' : 'text-slate-500'}`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              {/* Chart Placeholder */}
-              <div className="h-48 bg-gradient-to-r from-primary/5 via-secondary/5 to-primary/5 rounded-xl flex items-end p-6 gap-2">
-                {Array.from({ length: 20 }).map((_, i) => (
-                  <motion.div
-                    key={i}
-                    className="flex-1 bg-gradient-to-t from-primary to-secondary rounded-t"
-                    style={{ height: `${30 + Math.random() * 70}%` }}
-                    initial={{ height: 0 }}
-                    animate={{ height: `${30 + Math.random() * 70}%` }}
-                    transition={{ delay: 0.8 + i * 0.02, duration: 0.5 }}
-                  />
-                ))}
+              {/* Main content */}
+              <div className="flex-1 p-4 min-w-0">
+                <div className="mb-3">
+                  <h3 className="text-sm font-bold text-white">Performance Dashboard</h3>
+                  <p className="text-[10px] text-slate-400">Real-time overview of your performance testing activities</p>
+                  <div className="mt-2 h-px bg-slate-700/80 flex">
+                    <div className="w-12 h-px bg-teal-500" />
+                  </div>
+                </div>
+
+                {/* Metric cards */}
+                <div className="grid grid-cols-4 gap-2 mb-4">
+                  {[
+                    { label: 'VIRTUAL USERS', value: '2.5K', sub: 'Active', icon: Users, vs: '↑ 12.5%' },
+                    { label: 'THROUGHPUT', value: '3.8K TPS', sub: 'TPS', icon: Zap, vs: '↑ 8.3%' },
+                    { label: 'AVG RESPONSE', value: '245 ms', sub: 'P50', icon: Clock, vs: '↓ 5.2%' },
+                    { label: 'ERROR RATE', value: '0.12%', sub: 'Failure', icon: AlertTriangle, vs: '↑ 0.3%' },
+                  ].map((m) => {
+                    const Icon = m.icon;
+                    return (
+                      <div key={m.label} className="rounded-lg border border-slate-700/60 bg-slate-800/50 p-2.5">
+                        <div className="flex items-start justify-between gap-1">
+                          <div className="min-w-0">
+                            <p className="text-[8px] font-semibold uppercase text-slate-500 truncate">{m.label}</p>
+                            <p className="text-sm font-bold text-white truncate">{m.value}</p>
+                            <p className="text-[9px] text-emerald-400">{m.vs}</p>
+                          </div>
+                          <Icon className="w-4 h-4 text-slate-400 shrink-0" />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Two columns */}
+                <div className="grid grid-cols-3 gap-3">
+                  {/* Active & Recent Tests */}
+                  <div className="col-span-2 rounded-lg border border-slate-700/60 bg-slate-800/50 overflow-hidden">
+                    <div className="px-2.5 py-1.5 border-b border-slate-700/60 flex items-center justify-between">
+                      <span className="text-[10px] font-semibold text-white">Active & Recent Tests</span>
+                      <span className="text-[9px] text-teal-400">View All →</span>
+                    </div>
+                    <ul className="divide-y divide-slate-700/60">
+                      {[
+                        { name: 'Peak Load Test - Feb 4', users: '1200', pct: 67, status: 'running' },
+                        { name: 'Soak Test - Backend API', users: '500', pct: 23, status: 'running' },
+                        { name: 'Stress Test - Checkout', users: '2000', grade: 'B', status: 'completed' },
+                        { name: 'Spike Test - Flash Sale', users: '5000', grade: 'D', status: 'failed' },
+                      ].map((t) => (
+                        <li key={t.name} className="px-2.5 py-1.5 flex items-center gap-2">
+                          {t.status === 'running' && <Radio className="w-3.5 h-3.5 text-teal-400 shrink-0 animate-pulse" />}
+                          {t.status === 'completed' && <CheckCircle className="w-3.5 h-3.5 text-emerald-400 shrink-0" />}
+                          {t.status === 'failed' && <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />}
+                          <span className="text-[10px] text-white truncate flex-1">{t.name}</span>
+                          {t.pct != null && (
+                            <span className="text-[9px] text-slate-400">{t.pct}%</span>
+                          )}
+                          {t.grade != null && (
+                            <span className={`text-[9px] font-bold px-1 rounded ${t.grade === 'B' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>
+                              {t.grade}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* SLA + Test Activity */}
+                  <div className="space-y-2">
+                    <div className="rounded-lg border border-slate-700/60 bg-slate-800/50 p-2.5 flex flex-col items-center">
+                      <span className="text-[8px] font-semibold uppercase text-slate-500 mb-1.5">SLA Compliance</span>
+                      <div className="relative w-16 h-16">
+                        <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                          <path d="M18 2.5 a 15.5 15.5 0 0 1 0 31 a 15.5 15.5 0 0 1 0 -31" fill="none" stroke="rgb(51 65 85)" strokeWidth="2.5" />
+                          <path d="M18 2.5 a 15.5 15.5 0 0 1 0 31 a 15.5 15.5 0 0 1 0 -31" fill="none" stroke="rgb(20 184 166)" strokeWidth="2.5" strokeDasharray="92 6" strokeLinecap="round" />
+                        </svg>
+                        <div className="absolute inset-0 flex flex-col items-center justify-center">
+                          <span className="text-sm font-bold text-white">B</span>
+                          <span className="text-[8px] text-slate-400">94.5</span>
+                        </div>
+                      </div>
+                      <div className="flex gap-1 mt-1.5">
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-[8px] text-emerald-400">28</span>
+                        <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-[8px] text-amber-400">4</span>
+                        <span className="px-1.5 py-0.5 rounded bg-red-500/20 text-[8px] text-red-400">2</span>
+                      </div>
+                    </div>
+                    <div className="rounded-lg border border-slate-700/60 bg-slate-800/50 p-2.5">
+                      <span className="text-[8px] font-semibold uppercase text-slate-500 mb-1.5 block">Test Activity</span>
+                      <ul className="space-y-1">
+                        <li className="flex items-center justify-between text-[9px]">
+                          <span className="flex items-center gap-1 text-slate-400"><Calendar className="w-3 h-3" /> Today</span>
+                          <span className="text-white font-medium">8</span>
+                        </li>
+                        <li className="flex items-center justify-between text-[9px]">
+                          <span className="flex items-center gap-1 text-slate-400"><BarChart3 className="w-3 h-3" /> Week</span>
+                          <span className="text-white font-medium">34</span>
+                        </li>
+                        <li className="flex items-center justify-between text-[9px]">
+                          <span className="flex items-center gap-1 text-slate-400"><Target className="w-3 h-3" /> Success</span>
+                          <span className="text-emerald-400 font-medium">92%</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
           {/* Glow Effect */}
-          <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-secondary/20 to-primary/20 rounded-3xl blur-3xl -z-10 opacity-50" />
+          <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 via-teal-500/20 to-primary/20 rounded-3xl blur-3xl -z-10 opacity-50" />
         </motion.div>
       </div>
     </section>
