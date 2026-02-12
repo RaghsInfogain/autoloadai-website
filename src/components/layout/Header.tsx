@@ -73,7 +73,6 @@ const navigation: NavItem[] = [
     icon: <Phone className="w-4 h-4" />,
   },
 ];
-
 function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -121,7 +120,7 @@ function Header() {
               whileTap={{ scale: 0.98 }}
             >
               <Image
-                src="/images/autoload-logo.png"
+                src="/side-logo-small.svg"
                 alt="Autoload.AI"
                 width={180}
                 height={40}
@@ -140,9 +139,11 @@ function Header() {
 
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
-            <Button variant="ghost" size="sm">
-              Log In
-            </Button>
+           <Link href="/login">
+              <Button variant="ghost" size="sm">
+                Log In
+              </Button>
+            </Link>
             <Link href="/contact">
               <Button variant="primary" size="sm">
                 Get Started Free

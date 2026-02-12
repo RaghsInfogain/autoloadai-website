@@ -159,7 +159,7 @@ function Hero() {
                 {/* Actual Image */}
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                   <Image
-                    src="/images/sit-back-relax.png"
+                    src="/coming-soon.svg"
                     alt="Sit back and relax - Performance Testing without Headache"
                     fill
                     className="object-contain"
