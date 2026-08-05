@@ -1,0 +1,225 @@
+/* Container styling root variables */
+.sidebar-container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  /* background-color: var(--bg-secondary, #f8fafc);  */
+  transition: all 0.3s ease;
+  /* padding: 12px; */
+  overflow: hidden; /* Kisi bhi tarah ka window overflow rokne ke liye */
+}
+
+/* Light / Dark text adjustments */
+.sidebar-title {
+  margin: 0 !important;
+  color: var(--db-text-main) !important;
+  font-weight: 700 !important;
+}
+
+.header-top{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.sidebar-search {
+  background-color: var(--bg-primary, #ffffff);
+  border-radius: 10px;
+  border: 1px solid var(--border-color, #e2e8f0) !important;
+}
+
+.sidebar-divider {
+  margin: 12px 0 !important;
+  background-color: var(--border-color, #e2e8f0);
+}
+
+/* Scroll Hide Layer */
+.sidebar-list-wrapper.no-scroll {
+  flex: 1; 
+  overflow-y: hidden; /* Scrollbar visually disabled */
+}
+
+/* Base Card Configurations */
+.premium-dash-card {
+  border-radius: 24px;
+  padding: 18px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid transparent;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+/* Base Card Variants Palette Mapping */
+.premium-dash-card.variant-blue {
+  --card-bg: #edf4f9;
+  --accent-color: #2563eb;
+  --icon-bg: #dbeafe;
+  --bar-color: rgba(37, 99, 235, 0.4);
+  --bar-active: #3b82f6;
+}
+
+.premium-dash-card.variant-gold {
+  --card-bg: #fef7e7;
+  --accent-color: #b45309;
+  --icon-bg: #fef3c7;
+  --bar-color: rgba(180, 83, 9, 0.4);
+  --bar-active: #d97706;
+}
+
+.premium-dash-card.variant-purple {
+  --card-bg: #f5f3ff;
+  --accent-color: #6d28d9;
+  --icon-bg: #ede9fe;
+  --bar-color: rgba(109, 40, 217, 0.4);
+  --bar-active: #8b5cf6;
+}
+
+.premium-dash-card {
+  background-color: var(--card-bg);
+}
+
+.premium-dash-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.premium-dash-card.selected {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+/* Top Area Row */
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card-icon-box {
+  background-color: var(--icon-bg);
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-icon {
+  color: var(--accent-color);
+  font-size: 16px;
+}
+
+.card-status-pill {
+  background-color: var(--bg-primary, #ffffff);
+  color: var(--accent-color);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Inner Text Info */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.card-label-mini {
+  font-size: 10px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.card-main-title {
+  font-size: 20px;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+}
+
+/* Meta Data Sub-Row */
+.card-meta-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.meta-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-lbl {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.meta-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* Bottom Graphic Decorator Bars */
+.card-chart-graphic {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 14px;
+  margin-top: 4px;
+  width: 100%;
+}
+
+.chart-bar {
+  flex: 1;
+  background-color: var(--bar-color);
+  border-radius: 4px;
+  transition: height 0.3s ease;
+}
+
+.bar-1 { height: 30%; }
+.bar-2 { height: 50%; }
+.bar-3 { height: 40%; }
+.bar-4 { height: 65%; }
+.bar-5 { height: 55%; }
+.bar-6 { height: 90%; background-color: var(--bar-active); }
+.bar-7 { height: 100%; background-color: var(--bar-active); }
+
+
+/* ===================================================
+   DARK MODE ADAPTABILITY OVERRIDES
+   =================================================== */
+[data-theme='dark'] .sidebar-container {
+  --bg-secondary: #0f172a;
+  --bg-primary: #1e293b;
+  --border-color: #334155;
+}
+[data-theme='dark'] .premium-dash-card.variant-blue {
+  --card-bg: #1e293b;
+  --accent-color: #60a5fa;
+  --icon-bg: #1e3a8a;
+}
+[data-theme='dark'] .premium-dash-card.variant-gold {
+  --card-bg: #2d2516;
+  --accent-color: #fbbf24;
+  --icon-bg: #78350f;
+}
+[data-theme='dark'] .premium-dash-card.variant-purple {
+  --card-bg: #251e3b;
+  --accent-color: #c084fc;
+  --icon-bg: #581c87;
+}
+[data-theme='dark'] .card-main-title {
+  color: #f8fafc !important;
+}
+[data-theme='dark'] .meta-val {
+  color: #e2e8f0;
+}

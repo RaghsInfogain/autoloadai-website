@@ -1,0 +1,76 @@
+/* ==========================================
+   1. MAIN PAGE WRAPPER & UTILITIES
+   ========================================== */
+.dark-theme-wrapper {
+  background-color: var(--db-bg-body, var(--background-dark));
+  color: var(--db-text-main, var(--foreground));
+  min-height: 100vh;
+  padding: 24px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.project-dashboard-container {
+  max-width: 100%;
+  /* margin: 0 auto; */
+}
+
+.margin-top-24 {
+  margin-top: 24px;
+}
+
+.margin-top-32 {
+  margin-top: 32px;
+}
+
+/* Color Helper Utilities */
+.text-cyan { color: var(--secondary, #00bcd4); }
+.text-blue { color: var(--primary, #2563eb); }
+.text-green { color: var(--accent-green, #22c55e); }
+.text-red { color: var(--accent-red, #ef4444); }
+.text-gray { color: var(--db-text-muted, var(--foreground-muted)); }
+
+/* ==========================================
+   2. GLOBAL ANTD OVERRIDES FOR DASHBOARD SCOPE
+   ========================================== */
+/* Tooltip Overrides */
+.ant-tooltip-inner {
+  background-color: var(--background-dark) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--db-border) !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.ant-tooltip-arrow-content {
+  background-color: var(--background-dark) !important;
+}
+
+/* Select Dropdown Menu Overrides */
+.ant-select-dropdown {
+  background-color: var(--db-bg-card) !important;
+  border: 1px solid var(--db-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+}
+
+.ant-select-item {
+  color: var(--db-text-main) !important;
+  font-size: 13px !important;
+  border-radius: 4px !important;
+}
+
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: var(--db-bg-selected) !important;
+  color: var(--secondary) !important;
+  font-weight: 600;
+}
+
+.ant-select-item-option-active:not(.ant-select-item-option-disabled) {
+  background-color: var(--db-menu-hover) !important;
+}
+
+.ant-empty-normal, .ant-table-expanded-row-fixed{
+  background-color: var(--db-bg-card) !important;
+  color: var(--db-text-muted) !important;
+}

@@ -1,0 +1,290 @@
+/* Dashboard Container Basis */
+.dark-repository-container {
+  background-color: var(--db-bg-body);
+  color: var(--db-text-main);
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+/* Header */
+.repo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.repo-title {
+  color: var(--db-text-main);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.repo-subtitle {
+  color: var(--db-text-muted);
+  font-size: 14px;
+  margin: 4px 0 0 0;
+}
+
+.btn-dark-secondary {
+  background: var(--db-bg-card);
+  color: var(--db-text-main);
+  border: 1px solid var(--db-border);
+}
+
+.btn-dark-secondary:hover {
+  background: var(--db-menu-hover) !important;
+  border-color: var(--db-accent) !important;
+  color: var(--db-accent) !important;
+}
+
+/* Control Bar Styling */
+.control-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.control-bar .search-box {
+  flex: 1;
+  background: var(--db-bg-body);
+  border: 1px solid var(--db-border);
+  border-radius: 6px;
+  padding: 4px 12px;
+  color: var(--db-text-main);
+}
+
+.control-bar .search-box .ant-input {
+  background: transparent;
+  color: var(--db-text-main) !important;
+}
+
+.control-bar .search-box .ant-input::placeholder {
+  color: var(--db-text-muted) !important;
+}
+
+.control-bar .search-icon {
+  color: var(--db-text-muted);
+}
+
+.control-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-filter {
+  background: var(--db-bg-card);
+  color: var(--db-text-main);
+  border: 1px solid var(--db-border);
+}
+
+.btn-filter:hover {
+  border-color: var(--db-accent) !important;
+  color: var(--db-accent) !important;
+}
+
+/* View Toggle Switch */
+.view-toggle {
+  display: flex;
+  background: var(--db-bg-body);
+  border: 1px solid var(--db-border);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--db-text-muted);
+}
+
+.toggle-btn.active {
+  background: var(--db-bg-selected);
+  color: var(--db-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Grid & List Views */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.script-card {
+  background: var(--card-grad-primary);
+  border: 1px solid var(--db-border);
+  border-radius: 10px;
+  padding: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.script-card:hover {
+  border-color: var(--db-accent);
+  transform: translateY(-2px);
+}
+
+.card-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.code-icon-wrapper {
+  background: var(--db-accent-glow);
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--db-accent);
+}
+
+.title-section {
+  overflow: hidden;
+}
+
+.script-name {
+  color: var(--db-text-main);
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-name {
+  color: var(--db-text-muted);
+  font-size: 12px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.id-badge {
+  background: var(--db-bg-selected);
+  color: var(--db-accent);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.card-body {
+  border-top: 1px solid var(--db-border);
+  border-bottom: 1px solid var(--db-border);
+  padding: 10px 0;
+  margin-bottom: 12px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.meta-label {
+  color: var(--db-text-muted);
+}
+
+.meta-value {
+  color: var(--db-text-main);
+}
+
+.meta-value.highlight {
+  color: var(--status-success);
+}
+
+/* Card Actions */
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.action-btn {
+  color: var(--db-text-muted);
+}
+
+.action-btn.eye:hover {
+  color: var(--db-accent) !important;
+}
+
+.action-btn.download:hover {
+  color: var(--status-success) !important;
+}
+
+.action-btn.delete:hover {
+  color: var(--status-danger) !important;
+}
+
+/* Footer & Pagination */
+.repo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  border-top: 1px solid var(--db-border);
+  padding-top: 16px;
+}
+
+.showing-text {
+  color: var(--db-text-muted);
+  font-size: 14px;
+}
+
+.dark-pagination .ant-pagination-item {
+  background: var(--db-bg-card);
+  border-color: var(--db-border);
+}
+
+.dark-pagination .ant-pagination-item-active {
+  border-color: var(--db-accent);
+}
+
+.dark-pagination .ant-pagination-item a {
+  color: var(--db-text-main);
+}
+
+/* ==========================================
+   Table Theme Integration (Fully Dynamic)
+   ========================================== */
+.script-table-wrapper .ant-table {
+  background: var(--db-bg-card);
+  color: var(--db-text-main);
+  border-radius: 8px;
+  border: 1px solid var(--db-border);
+  overflow: hidden;
+}
+
+.script-table-wrapper .ant-table-thead > tr > th {
+  background: var(--db-table-header);
+  color: var(--db-text-muted);
+  border-bottom: 1px solid var(--db-border);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.script-table-wrapper .ant-table-tbody > tr > td {
+  background: var(--db-bg-card);
+  color: var(--db-text-main);
+  border-bottom: 1px solid var(--db-border);
+}
+
+.script-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: var(--db-table-row-hover) !important;
+}

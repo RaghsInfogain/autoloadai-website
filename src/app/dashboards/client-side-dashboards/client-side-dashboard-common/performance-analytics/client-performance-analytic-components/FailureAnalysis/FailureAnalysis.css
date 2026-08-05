@@ -1,0 +1,60 @@
+.failure-analysis-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status-pass-banner {
+  width: 100%;
+  background: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 6px;
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pass-checkmark-badge {
+  background: #10b981;
+  color: #0b1120;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+.shield-graphic-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: auto;
+  margin-bottom: auto;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.shield-neon-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.shield-verdict-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.shield-verdict-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin: 4px 0 0 0;
+  max-width: 180px;
+  line-height: 1.4;
+}

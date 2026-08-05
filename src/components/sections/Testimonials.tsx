@@ -81,7 +81,7 @@ function Testimonials() {
   };
 
   return (
-    <section className="py-20 lg:py-32 bg-white relative overflow-hidden">
+    <section className="py-20 lg:py-32 bg-mesh relative overflow-hidden">
       {/* Background Pattern */}
       <div className="absolute inset-0 bg-mesh opacity-50" />
 

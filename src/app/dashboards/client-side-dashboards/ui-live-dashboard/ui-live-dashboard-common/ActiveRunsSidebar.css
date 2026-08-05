@@ -1,0 +1,145 @@
+/* Side Panel Base Container */
+.client-side-panel {
+  /* width: 100%; */
+  box-sizing: border-box;
+}
+
+/* Outer Card Container */
+.console-card {
+  background-color: var(--db-bg-card, #ffffff);
+  border: 1px solid var(--db-border, #e2e8f0);
+  border-radius: 10px;
+  padding: 5px;
+}
+
+/* Card Title */
+.console-card .card-title {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--db-text-main, #0f172a);
+}
+
+/* ============================================================================
+   ACTIVE TESTS LIST (FIXED HEIGHT FOR EXACTLY 4 CARDS WITH SCROLL)
+   ============================================================================ */
+.active-tests-list {
+  /* 4 cards height (Each Card ~96px + Gap 8px = ~408px) */
+  max-height: 410px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+/* Sleek Scrollbar */
+.active-tests-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.active-tests-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.active-tests-list::-webkit-scrollbar-thumb {
+  background: var(--db-border, #cbd5e1);
+  border-radius: 4px;
+}
+
+/* ============================================================================
+   TEST ITEM CARD
+   ============================================================================ */
+.test-item {
+  background: var(--db-bg-body, #f8fafc);
+  border: 1px solid var(--db-border, #e2e8f0);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+/* Hover State */
+.test-item:hover {
+  border-color: var(--db-accent, #2563eb);
+  background-color: var(--db-menu-hover, #f8fafc);
+}
+
+/* Active Selected Card */
+.test-item.active-tab {
+  background-color: var(--db-bg-selected, #f1f5f9);
+  border-color: var(--db-accent, #2563eb);
+  box-shadow: inset 3px 0 0 var(--db-accent, #2563eb);
+}
+
+/* Rows Layout */
+.test-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Header Row: Test Name & Badge */
+.test-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--db-text-main, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.running-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--status-danger, #ef4444);
+  background: var(--status-danger-bg, #fee2e2);
+  padding: 1px 6px;
+  border-radius: 10px;
+}
+
+/* Metrics Row: ID & Type Tags */
+.metrics-row {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+.metric-box {
+  font-size: 11px;
+  color: var(--db-text-muted, #64748b);
+  background-color: var(--db-table-header, #f1f5f9);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--db-border, #e2e8f0);
+}
+
+/* Progress Text Row */
+.progress-row {
+  font-size: 11px;
+  color: var(--db-text-muted, #64748b);
+}
+
+.progress-text {
+  font-weight: 600;
+  color: var(--db-accent, #2563eb);
+}
+
+/* Progress Bar Container & Fill */
+.custom-progress {
+  width: 100%;
+  height: 5px;
+  background-color: var(--db-border, #e2e8f0);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--db-accent, #2563eb);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}

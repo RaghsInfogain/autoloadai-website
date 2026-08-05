@@ -1,0 +1,196 @@
+/* Premium Upload Card CSS
+   Uses existing --db-* variables only */
+
+.upload-header{
+  margin-bottom:18px;
+}
+.upload-header span{
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:.6px;
+  color:var(--db-text-main);
+  background:var(--progress-grad-accent);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+@keyframes uploadFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes shine{
+  from{transform:translateX(-140%) skewX(-25deg)}
+  to{transform:translateX(240%) skewX(-25deg)}
+}
+@keyframes glow{
+  0%,100%{box-shadow:0 0 0 rgba(0,0,0,0)}
+  50%{box-shadow:0 0 28px var(--db-accent-glow)}
+}
+@keyframes gradientMove{
+  0%{background-position:0%}
+  50%{background-position:100%}
+  100%{background-position:0%}
+}
+
+.upload-content{
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:24px;
+  background:var(--db-grey-bg);
+  border:1px solid var(--db-border);
+  border-radius:22px;
+  backdrop-filter:blur(18px);
+  transition:.35s ease;
+  animation:uploadFloat 8s ease-in-out infinite;
+  box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+.upload-content::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);
+  animation:shine 6s linear infinite;
+  pointer-events:none;
+}
+.upload-content::after{
+  content:"";
+  position:absolute;
+  width:280px;
+  height:280px;
+  right:-120px;
+  top:-120px;
+  border-radius:50%;
+  background:radial-gradient(circle,var(--db-accent-glow),transparent 70%);
+  filter:blur(40px);
+}
+.upload-content:hover{
+  transform:translateY(-6px);
+  border-color:var(--db-accent);
+  animation:glow 2.5s infinite;
+}
+
+.upload-content .ant-upload-wrapper{width:100%}
+
+.upload-content .ant-card,
+.upload-content-card,
+.upload-content-parent .ant-card{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+.ant-card{
+  background:var(--db-bg-card)!important;
+  border-radius:22px!important;
+  border:1px solid var(--db-border)!important;
+  transition:.3s;
+}
+
+.upload-file-button{flex:1}
+
+.upload-file{
+  width:100%;
+  height:52px!important;
+  border-radius:14px!important;
+  border:2px dashed var(--db-accent)!important;
+  background:var(--db-bg-body)!important;
+  color:var(--db-text-main)!important;
+  font-weight:700;
+  transition:.35s;
+}
+.upload-file:hover{
+  transform:translateY(-2px);
+  background:var(--db-menu-hover)!important;
+  box-shadow:0 0 24px var(--db-accent-glow);
+}
+
+.upload-release{width:220px}
+.upload-release .ant-select-selector{
+  height:52px!important;
+  display:flex;
+  align-items:center;
+  background:var(--db-bg-body)!important;
+  border:1px solid var(--db-border)!important;
+  border-radius:14px!important;
+  color:var(--db-text-main)!important;
+  transition:.3s;
+}
+.upload-release:hover .ant-select-selector{
+  border-color:var(--db-accent)!important;
+  box-shadow:0 0 18px var(--db-accent-glow);
+}
+.upload-release .ant-select-selection-item{color:var(--db-text-main)!important}
+.upload-release .ant-select-arrow{color:var(--db-text-muted)!important}
+
+.upload-button .ant-btn{
+  height:52px!important;
+  padding:0 24px!important;
+  border:none!important;
+  border-radius:14px!important;
+  color:#fff!important;
+  font-weight:700;
+  background:var(--progress-grad-accent)!important;
+  background-size:200% 200%;
+  animation:gradientMove 5s linear infinite;
+  transition:.3s;
+}
+.upload-button .ant-btn:hover{
+  transform:translateY(-3px) scale(1.02);
+  box-shadow:0 10px 24px var(--db-accent-glow);
+}
+
+.upload-progress{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.upload-progress .ant-progress-circle{
+ filter:drop-shadow(0 0 16px var(--db-accent-glow));
+ animation:uploadFloat 2s ease-in-out infinite;
+}
+
+.upload-runid .ant-btn{
+ height:52px;
+ border-radius:14px;
+ border:1px solid var(--db-border);
+ background:var(--db-bg-body);
+ color:var(--db-text-main);
+ font-weight:600;
+ transition:.3s;
+}
+.upload-runid .ant-btn:hover{
+ border-color:var(--db-accent)!important;
+ background:var(--db-menu-hover)!important;
+ color:var(--db-text-main)!important;
+ transform:translateY(-2px);
+}
+
+.upload-content+div,
+.upload-success-msg{
+ color:var(--status-success);
+ font-weight:700;
+}
+
+@media(max-width:1200px){
+ .upload-content{flex-wrap:wrap}
+ .upload-file-button,.upload-release{width:100%}
+}
+@media(max-width:768px){
+ .upload-content{
+   flex-direction:column;
+   align-items:stretch;
+   padding:18px;
+ }
+ .upload-button,
+ .upload-progress,
+ .upload-runid,
+ .upload-release{
+   width:100%;
+ }
+ .upload-button .ant-btn,
+ .upload-runid .ant-btn{
+   width:100%;
+ }
+}

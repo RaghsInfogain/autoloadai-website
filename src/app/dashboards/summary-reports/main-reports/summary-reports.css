@@ -1,0 +1,26 @@
+.summary-reports-table-content{
+padding: 10px;
+border-radius: 10px;
+box-shadow: 0 0 8px var(--db-accent);
+}
+.summary-main-headers{
+    display:flex;
+    gap: 10px;
+    align-items: center;
+}
+.view-toggle-buttons{
+    width:30%;
+}
+.summary-reports-table-content .ant-table-thead > tr > th, .summary-reports-table-content .ant-table-tbody > tr > td  {
+  background: var(--db-bg-body) !important;
+  color: var(--db-text-main) !important;
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.summary-reports-table-content .ant-table-row-expand-icon {
+  background:var(--db-accent) !important;
+  border-color:1 px solid #1677ff !important;
+  color: var(--db-text-main) !important;
+}

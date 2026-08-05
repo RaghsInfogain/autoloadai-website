@@ -1,0 +1,192 @@
+/* Container Glassmorphic Styling */
+.filter-bar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  border-radius: 14px;
+  padding: 14px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s ease;
+  flex-wrap: wrap;
+}
+
+.filter-bar-container:hover {
+  border-color: var(--db-accent);
+  box-shadow: 0 6px 24px var(--db-accent-glow);
+}
+
+/* Brand Section Left */
+.filter-brand-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 200px;
+}
+
+.filter-icon-wrapper {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--db-accent-glow);
+  color: var(--db-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border: 1px solid var(--db-border);
+}
+
+.filter-title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--db-text-main);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.filter-subtitle {
+  font-size: 10px;
+  color: var(--db-text-muted);
+  font-weight: 500;
+}
+
+.active-filters-tag {
+  background: var(--status-success-bg) !important;
+  color: var(--status-success) !important;
+  border: 1px solid var(--status-success) !important;
+  border-radius: 12px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  padding: 2px 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Controls Section Right */
+.filter-controls-grid {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.filter-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.filter-input-group.percentile-group {
+  min-width: 130px;
+}
+
+.input-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--db-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.field-icon {
+  color: var(--db-accent);
+}
+
+.counter-pill {
+  background: var(--db-accent);
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 10px;
+  line-height: 1.2;
+}
+
+/* Custom Ant Design Select Styling */
+.custom-filter-select {
+  width: 100%;
+}
+
+.custom-filter-select .ant-select-selector {
+  background-color: var(--db-grey-bg) !important;
+  border: 1px solid var(--db-border) !important;
+  border-radius: 8px !important;
+  color: var(--db-text-main) !important;
+  min-height: 36px !important;
+  padding: 2px 8px !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease !important;
+}
+
+.custom-filter-select:hover .ant-select-selector,
+.custom-filter-select.ant-select-focused .ant-select-selector {
+  border-color: var(--db-accent) !important;
+  background-color: var(--db-bg-card) !important;
+}
+
+.custom-filter-select .ant-select-selection-placeholder {
+  color: var(--db-text-muted) !important;
+  font-size: 12px;
+}
+
+.custom-filter-select .ant-select-selection-item {
+  background: var(--db-bg-card) !important;
+  border: 1px solid var(--db-border) !important;
+  border-radius: 6px !important;
+  color: var(--db-text-main) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* Custom Dropdown Overlay */
+.custom-filter-dropdown {
+  background-color: var(--db-bg-card) !important;
+  border: 1px solid var(--db-border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+  padding: 4px !important;
+}
+
+.custom-filter-dropdown .ant-select-item {
+  color: var(--db-text-main) !important;
+  border-radius: 6px !important;
+  font-size: 12px !important;
+  margin: 2px 0 !important;
+}
+
+.custom-filter-dropdown .ant-select-item-option-hover {
+  background-color: var(--db-menu-hover) !important;
+}
+
+.custom-filter-dropdown .ant-select-item-option-selected {
+  background-color: var(--db-bg-selected) !important;
+  color: var(--db-accent) !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 850px) {
+  .filter-controls-grid {
+    justify-content: flex-start;
+    width: 100%;
+  }
+  
+  .filter-input-group {
+    flex: 1;
+    min-width: 100%;
+  }
+}

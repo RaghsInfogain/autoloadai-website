@@ -1,0 +1,343 @@
+/* =============================================================
+   PERFORMANCE BOT SCRIPTS MODULE - FIXED HEIGHT SCROLLABLE TABLE
+   ============================================================= */
+
+.scripts-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* padding: 16px 16px; */
+  /* Main Header 60px + Script Header ~70px + Margins/Padding ko adjust karke exact screen height */
+  height: calc(100vh - 100px);
+  /* max-height: calc(100vh - 60px); */
+  background-color: var(--db-bg-body, #0f172a);
+  color: var(--db-text-main, #f8fafc);
+  box-sizing: border-box;
+  overflow: hidden; /* Page Par Extra Scrollbar Aane Nahi Dega */
+}
+
+/* =============================================================
+   HEADER SECTION (Fixed Height ~70px)
+   ============================================================= */
+
+.script-container-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  height: 70px;
+  min-height: 70px;
+  background: var(--db-bg-card, rgba(30, 41, 59, 0.7));
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+.script-header-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.breadcrumb-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--db-text-muted, #94a3b8);
+}
+
+.breadcrumb-arrow {
+  font-size: 10px;
+  color: var(--db-text-muted, #64748b);
+}
+
+.header-main-text {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+  color: var(--db-text-main, #f8fafc);
+}
+
+/* =============================================================
+   CONTROLS & SEARCH BAR
+   ============================================================= */
+
+.perf-scripts-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Custom Switch Pill Toggle */
+.switch-toggle-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--db-bg-body, rgba(15, 23, 42, 0.6));
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.1));
+  padding: 5px 12px;
+  border-radius: 9999px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--db-text-muted, #64748b);
+  transition: all 0.25s ease;
+}
+
+.toggle-label.active {
+  color: var(--db-accent, #38bdf8);
+}
+
+.custom-switch.ant-switch-checked {
+  background-color: var(--db-accent, #0284c7) !important;
+}
+
+/* Search Input Styling */
+.search-input-wrapper {
+  width: 260px;
+}
+
+.custom-search-input {
+  background: var(--db-bg-body, rgba(15, 23, 42, 0.6)) !important;
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.1)) !important;
+  border-radius: 10px !important;
+  color: var(--db-text-main, #f8fafc) !important;
+  padding: 5px 12px;
+  transition: all 0.2s ease;
+}
+
+.custom-search-input:hover,
+.custom-search-input:focus-within {
+  border-color: var(--db-accent, #38bdf8) !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.15) !important;
+}
+
+.custom-search-input input {
+  color: var(--db-text-main, #f8fafc) !important;
+}
+
+.search-icon {
+  color: var(--db-text-muted, #64748b);
+}
+
+/* =============================================================
+   TABLE BODY WRAPPER & ACTIONS (DYNAMIC FLEX CALCULATIONS)
+   ============================================================= */
+
+.script-contents-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Important flex overflow fix */
+}
+
+.table-card-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0; /* Flex Container Internal Height Lock */
+  background: var(--db-bg-card, rgba(30, 41, 59, 0.7));
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  padding: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+}
+
+.table-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  height: 32px;
+}
+
+.table-card-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--db-text-main, #f8fafc);
+}
+
+.script-count-badge .ant-badge-count {
+  background-color: var(--db-accent, #0284c7);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 8px rgba(2, 132, 199, 0.4);
+}
+
+/* Action Buttons Styling */
+.action-button-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-view {
+  background: rgba(56, 189, 248, 0.15) !important;
+  color: #38bdf8 !important;
+  border: 1px solid rgba(56, 189, 248, 0.3) !important;
+}
+
+.btn-view:hover {
+  background: #38bdf8 !important;
+  color: #0f172a !important;
+}
+
+.btn-clone {
+  background: rgba(168, 85, 247, 0.15) !important;
+  color: #c084fc !important;
+  border: 1px solid rgba(168, 85, 247, 0.3) !important;
+}
+
+.btn-clone:hover {
+  background: #c084fc !important;
+  color: #0f172a !important;
+}
+
+.btn-delete {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #f87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+}
+
+.btn-delete:hover {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+}
+
+/* =============================================================
+   ANT DESIGN TABLE INNER SCROLL FIX
+   ============================================================= */
+
+.custom-antd-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.custom-antd-table .ant-spin-nested-loading,
+.custom-antd-table .ant-spin-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.custom-antd-table .ant-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: transparent !important;
+  color: var(--db-text-main, #f8fafc) !important;
+}
+
+.custom-antd-table .ant-table-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* Internal Scroll Body Fix */
+.custom-antd-table .ant-table-body {
+  flex: 1;
+  overflow-y: auto !important;
+  max-height: 100% !important;
+}
+
+/* Header Pin Fix */
+.custom-antd-table .ant-table-thead > tr > th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #0f172a !important;
+  color: var(--db-text-muted, #94a3b8) !important;
+  border-bottom: 1px solid var(--db-border, rgba(255, 255, 255, 0.08)) !important;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+.custom-antd-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--db-border, rgba(255, 255, 255, 0.05)) !important;
+  color: var(--db-text-main, #f8fafc) !important;
+  padding: 10px 16px !important;
+}
+
+.custom-antd-table .ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Pagination Fix - Fixed Bottom Position */
+.custom-antd-table .ant-pagination {
+  margin: 12px 0 0 0 !important;
+  padding-top: 8px;
+  border-top: 1px solid var(--db-border, rgba(255, 255, 255, 0.05));
+}
+
+.custom-antd-table .ant-pagination-item {
+  background: transparent !important;
+  border-color: var(--db-border, rgba(255, 255, 255, 0.1)) !important;
+}
+
+.custom-antd-table .ant-pagination-item a {
+  color: var(--db-text-main, #f8fafc) !important;
+}
+
+.custom-antd-table .ant-pagination-item-active {
+  border-color: var(--db-accent, #38bdf8) !important;
+  background: rgba(56, 189, 248, 0.1) !important;
+}
+
+.custom-antd-table .ant-pagination-item-active a {
+  color: var(--db-accent, #38bdf8) !important;
+}
+
+.custom-antd-table .ant-pagination-total-text {
+  color: var(--db-text-muted, #94a3b8) !important;
+}
+
+/* Custom Scrollbar for Table Body */
+.custom-antd-table .ant-table-body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-antd-table .ant-table-body::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 4px;
+}
+
+.custom-antd-table .ant-table-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.custom-antd-table .ant-table-body::-webkit-scrollbar-thumb:hover {
+  background: var(--db-accent, #38bdf8);
+}

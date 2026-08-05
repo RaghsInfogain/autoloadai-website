@@ -1,0 +1,42 @@
+.upload-script-drawer{
+    background-color: var(--db-bg-body) !important;
+}
+
+.upload-script-drawer .upload-switch{
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+.upload-script-drawer .drawer-input-field{
+    margin-bottom: 20px;
+}
+.upload-script-drawer .drawer-input-field label{
+    display: block;
+   margin-bottom: 10px;
+    color: var(--db-text-main);
+    /* font-family: DM Sans; */
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+.upload-script-drawer .upload-script-btn button{
+    width: 100%;
+}
+.upload-script-dropdown{
+    width: 100%;
+}
+.drawer-input-field .ant-input-group-addon{
+    color: var(--db-text-main);
+}
+
+.upload-drawer-button{
+    background-color: rgb(240, 122, 3);
+    border: none;
+    color: white;
+    margin-left: 10px;
+}
+
+.upload-drawer-button:focus, .upload-drawer-button:active, .upload-drawer-button:hover {
+    background-color: rgb(240, 122, 3) !important;
+}

@@ -1,0 +1,100 @@
+/* Drawer Container Customizations */
+.execute-drawer .ant-drawer-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px;
+  background-color: var(--db-bg-body);
+}
+
+/* Form Content Layout */
+.drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Flex Row Wrapper for 2-column inputs/switches */
+.drawer-form-field-type-switch {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+/* Switches Alignment */
+.drawer-form-field-switch {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--db-bg-card);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--db-border);
+}
+
+.drawer-form-field-switch .label-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--db-text-main);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.switch-active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Form Input & Select Fields */
+.perf-drawer-input-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.perf-drawer-input-field .label-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--db-text-main);
+}
+
+.perf-drawer-input-field .ant-input,
+.perf-drawer-input-field .upload-script-dropdown {
+  width: 100%;
+  border-radius: 6px;
+  background-color: var(--db-bg-card);
+  border-color: var(--db-border);
+  color: var(--db-text-main);
+}
+
+/* Error Messages */
+.error-message {
+  color: var(--accent-red);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+/* Footer Execute Button */
+.execute-button {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  margin-top: 20px;
+  border-radius: 6px;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.execute-button:hover {
+  background: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}

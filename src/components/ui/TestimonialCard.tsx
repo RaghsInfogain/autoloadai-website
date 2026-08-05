@@ -43,7 +43,7 @@ function TestimonialCard({
         'relative rounded-2xl transition-all duration-300',
         isFeatured
           ? 'bg-gradient-to-br from-primary/5 via-white to-secondary/5 border-2 border-primary/20 p-8 lg:p-10'
-          : 'bg-white border border-border p-6 lg:p-8',
+          : 'bg-dark border border-border p-6 lg:p-8',
         'hover:shadow-xl hover:shadow-black/5',
         className
       )}

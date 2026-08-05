@@ -1,0 +1,825 @@
+/* ==========================================================================
+   SCRIPT STUDIO - PART 1
+   Base Layout • Header • Config • Common Components
+   ========================================================================== */
+
+/* ==========================================================
+   1. ROOT LAYOUT
+   ========================================================== */
+
+.script-editor-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  min-height: calc(100vh - 64px);
+  padding: 20px;
+
+  background: var(--db-bg-body);
+  color: var(--db-text-main);
+
+  box-sizing: border-box;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+
+  transition:
+    background .25s ease,
+    color .25s ease;
+}
+
+
+/* ==========================================================
+   COMMON CARD SYSTEM
+   ========================================================== */
+
+.script-card,
+.editor-top-bar,
+.script-config-card,
+.steps-table-card,
+.interaction-details-card,
+.insights-dark-card{
+    background:var(--db-bg-card);
+    border:1px solid var(--db-border);
+    border-radius:12px;
+}
+
+
+/* ==========================================================
+   COMMON BUTTON SYSTEM
+   ========================================================== */
+
+.btn-primary-action,
+.btn-secondary-action,
+.btn-add-step{
+    height:38px;
+    border-radius:8px !important;
+    font-weight:600;
+    transition:.2s ease;
+}
+
+.btn-primary-action{
+    color:#fff !important;
+    background:var(--db-accent)!important;
+    border-color:var(--db-accent)!important;
+    box-shadow:0 2px 8px var(--db-accent-glow);
+}
+
+.btn-primary-action:hover{
+    transform:translateY(-1px);
+    background:var(--primary-hover,#1d4ed8)!important;
+    border-color:var(--primary-hover,#1d4ed8)!important;
+}
+
+.btn-secondary-action{
+    background:var(--db-bg-card)!important;
+    border:1px solid var(--db-border)!important;
+    color:var(--db-text-main)!important;
+}
+
+.btn-secondary-action:hover{
+    border-color:var(--db-accent)!important;
+    background:var(--db-menu-hover)!important;
+}
+
+
+/* ==========================================================
+   COMMON INPUT SYSTEM
+   ========================================================== */
+
+.script-editor-workspace input.ant-input,
+.script-editor-workspace textarea.ant-input,
+.script-editor-workspace .ant-input-affix-wrapper,
+.script-editor-workspace .ant-input-number{
+
+    background:var(--db-table-header)!important;
+    color:var(--db-text-main)!important;
+
+    border:1px solid var(--db-border)!important;
+    border-radius:8px!important;
+
+    transition:.2s ease;
+}
+
+.script-editor-workspace input.ant-input::placeholder{
+    color:var(--db-text-muted)!important;
+}
+
+.script-editor-workspace input.ant-input:hover,
+.script-editor-workspace .ant-input-affix-wrapper:hover{
+    border-color:var(--db-accent)!important;
+}
+
+.script-editor-workspace input.ant-input:focus,
+.script-editor-workspace .ant-input-affix-wrapper-focused{
+    border-color:var(--db-accent)!important;
+    box-shadow:0 0 0 2px var(--db-accent-glow)!important;
+}
+
+
+/* ==========================================================
+   SELECT SYSTEM
+   ========================================================== */
+
+.script-editor-workspace .ant-select{
+    width:100%;
+}
+
+.script-editor-workspace .ant-select-selector{
+
+    background:var(--db-table-header)!important;
+    border:1px solid var(--db-border)!important;
+    border-radius:8px!important;
+
+    color:var(--db-text-main)!important;
+
+    transition:.2s ease;
+}
+
+.script-editor-workspace .ant-select:hover .ant-select-selector{
+    border-color:var(--db-accent)!important;
+}
+
+.script-editor-workspace .ant-select-focused .ant-select-selector{
+    border-color:var(--db-accent)!important;
+    box-shadow:0 0 0 2px var(--db-accent-glow)!important;
+}
+
+.script-editor-workspace
+.ant-select-selection-item,
+.script-editor-workspace
+.ant-select-selection-placeholder{
+    color:var(--db-text-main)!important;
+}
+
+.script-editor-workspace .ant-select-arrow{
+    color:var(--db-text-muted)!important;
+}
+
+.script-editor-workspace
+.ant-select:hover
+.ant-select-arrow{
+    color:var(--db-accent)!important;
+}
+
+
+/* ==========================================================
+   TOP HEADER
+   ========================================================== */
+
+.editor-top-bar{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:16px;
+    flex-wrap:wrap;
+
+    padding:18px 22px;
+}
+
+.script-title-wrapper{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.icon-badge{
+
+    width:48px;
+    height:48px;
+
+    border-radius:12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:var(--db-accent-glow);
+    border:1px solid var(--db-border);
+
+    flex-shrink:0;
+}
+
+.script-icon{
+
+    font-size:22px;
+    color:var(--db-accent);
+}
+
+.script-meta-info{
+
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.title-row{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.title-row h2{
+
+    margin:0;
+
+    font-size:20px;
+    font-weight:700;
+
+    color:var(--db-text-main);
+}
+
+.flow-id-tag{
+
+    font-family:monospace;
+    font-weight:600;
+
+    border:1px solid var(--db-border)!important;
+    background:var(--db-table-header)!important;
+
+    color:var(--db-text-muted)!important;
+}
+
+.last-modified-text{
+
+    margin:0;
+
+    font-size:12px;
+    color:var(--db-text-muted);
+}
+
+.editor-actions{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+
+/* ==========================================================
+   CONFIG CARD
+   ========================================================== */
+
+.script-config-card{
+
+    padding:20px 22px;
+}
+
+.config-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        2fr
+        1.5fr
+        1fr
+        auto;
+
+    gap:18px;
+    align-items:end;
+}
+
+.input-group{
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.input-group label{
+
+    font-size:11px;
+    font-weight:700;
+
+    color:var(--db-text-muted);
+
+    text-transform:uppercase;
+    letter-spacing:.7px;
+}
+
+.readonly-input{
+
+    font-family:monospace;
+    font-weight:600;
+    opacity:.75;
+}
+
+.add-square-btn{
+
+    width:40px!important;
+    height:40px!important;
+
+    border-radius:8px!important;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:var(--db-accent)!important;
+    border-color:var(--db-accent)!important;
+
+    color:#fff!important;
+
+    transition:.2s ease;
+}
+
+.add-square-btn:hover{
+
+    transform:translateY(-1px);
+
+    background:var(--primary-hover,#1d4ed8)!important;
+    border-color:var(--primary-hover,#1d4ed8)!important;
+}
+
+/* =============================================================
+   3. STEPS TABLE
+============================================================= */
+
+.steps-table-card{
+  background:var(--db-bg-card);
+  border:1px solid var(--db-border);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 18px rgba(0,0,0,.04);
+}
+
+/* ---------- Table ---------- */
+
+.editor-modern-table .ant-table{
+  background:transparent !important;
+  color:var(--db-text-main) !important;
+}
+
+.editor-modern-table .ant-table-container{
+  border-radius:12px;
+}
+
+.editor-modern-table .ant-table-thead>tr>th{
+  background:var(--db-table-header) !important;
+  color:var(--db-text-muted) !important;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  padding:14px 16px !important;
+  border-bottom:1px solid var(--db-border) !important;
+}
+
+.editor-modern-table .ant-table-tbody>tr>td{
+  background:transparent !important;
+  color:var(--db-text-main) !important;
+  padding:10px 14px !important;
+  border-bottom:1px solid var(--db-border) !important;
+  transition:.2s ease;
+}
+
+.editor-modern-table .ant-table-tbody>tr:hover>td{
+  background:var(--db-table-row-hover) !important;
+}
+
+.editor-modern-table .selected-table-row>td{
+  background:var(--db-bg-selected) !important;
+}
+
+.editor-modern-table .ant-table-cell-row-hover{
+  background:var(--db-table-row-hover) !important;
+}
+
+/* ---------- Footer ---------- */
+
+.table-footer-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  padding:14px 18px;
+  background:var(--db-table-header);
+  border-top:1px solid var(--db-border);
+}
+
+.table-footer-stats{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  font-size:13px;
+  color:var(--db-text-muted);
+}
+
+.success-icon{
+  color:var(--status-success);
+}
+
+.btn-add-step{
+  height:38px !important;
+  padding:0 18px !important;
+  border-radius:10px !important;
+  background:var(--db-accent) !important;
+  border:1px solid var(--db-accent) !important;
+  color:#fff !important;
+  font-weight:600 !important;
+  transition:.25s ease !important;
+  box-shadow:0 4px 14px var(--db-accent-glow);
+}
+
+.btn-add-step:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.05);
+}
+
+/* =============================================================
+   4. LOWER GRID
+============================================================= */
+
+.interaction-insights-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:18px;
+}
+
+/* ---------- Left Card ---------- */
+
+.interaction-details-card{
+  background:var(--db-bg-card);
+  border:1px solid var(--db-border);
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0 4px 18px rgba(0,0,0,.04);
+}
+
+.card-header-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--db-border);
+  font-size:15px;
+  font-weight:700;
+  color:var(--db-text-main);
+}
+
+.header-icon{
+  color:var(--db-accent);
+  font-size:16px;
+}
+
+.card-form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px 22px;
+}
+
+.card-form-grid .full-width-input{
+  grid-column:1 / -1;
+}
+
+/* ---------- Right Insight Card ---------- */
+
+.insights-dark-card{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  background:var(--card-grad-primary);
+  border:1px solid var(--db-border);
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0 4px 18px rgba(0,0,0,.05);
+}
+
+.insights-header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:16px;
+  font-weight:700;
+  color:var(--db-accent);
+}
+
+.thunder-icon{
+  font-size:18px;
+}
+
+.insights-description{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--db-text-muted);
+}
+
+.duration-progress-section{
+  padding:14px;
+  border-radius:10px;
+  background:var(--db-table-header);
+  border:1px solid var(--db-border);
+}
+
+.duration-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:8px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--db-text-muted);
+}
+
+.time-val{
+  color:var(--db-text-main);
+  font-weight:700;
+}
+
+.progress-track{
+  width:100%;
+  height:8px;
+  overflow:hidden;
+  border-radius:999px;
+  background:var(--db-bg-body);
+}
+
+.progress-bar-fill{
+  height:100%;
+  border-radius:999px;
+  background:var(--progress-grad-accent);
+  transition:width .35s ease;
+}
+
+/* ============================================================
+   PART 3 — DETAILS PANEL + INSIGHTS + ANTD OVERRIDES
+============================================================ */
+
+/* ============================================================
+   DETAILS / INSIGHTS SECTION
+============================================================ */
+
+.interaction-insights-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:18px;
+}
+
+.interaction-details-card,
+.insights-dark-card{
+    background:var(--db-bg-card);
+    border:1px solid var(--db-border);
+    border-radius:14px;
+    padding:20px;
+    transition:.25s ease;
+}
+
+.interaction-details-card:hover,
+.insights-dark-card:hover{
+    border-color:var(--db-accent);
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.card-header-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--db-text-main);
+    margin-bottom:18px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--db-border);
+}
+
+.header-icon{
+    color:var(--db-accent);
+    font-size:16px;
+}
+
+.card-form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+}
+
+.card-form-grid .full-width-input{
+    grid-column:1 / -1;
+}
+
+/* ============================================================
+   INSIGHTS CARD
+============================================================ */
+
+.insights-header{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:15px;
+    font-weight:700;
+    color:var(--db-accent);
+}
+
+.thunder-icon{
+    font-size:18px;
+}
+
+.insights-description{
+    margin:14px 0 20px;
+    font-size:13px;
+    line-height:1.6;
+    color:var(--db-text-muted);
+}
+
+.duration-progress-section{
+    background:var(--db-table-header);
+    border:1px solid var(--db-border);
+    border-radius:10px;
+    padding:14px;
+}
+
+.duration-label{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-size:12px;
+    font-weight:600;
+    color:var(--db-text-muted);
+}
+
+.time-val{
+    color:var(--db-text-main);
+    font-weight:700;
+}
+
+.progress-track{
+    height:8px;
+    border-radius:100px;
+    overflow:hidden;
+    background:rgba(128,128,128,.15);
+}
+
+.progress-bar-fill{
+    height:100%;
+    border-radius:100px;
+    background:var(--progress-grad-accent);
+}
+
+/* ============================================================
+   INPUTS
+============================================================ */
+
+.script-editor-workspace .ant-input,
+.script-editor-workspace .ant-input-affix-wrapper,
+.script-editor-workspace .ant-input-number,
+.editor-modern-table .ant-input{
+    background:var(--db-table-header)!important;
+    border:1px solid var(--db-border)!important;
+    color:var(--db-text-main)!important;
+    border-radius:10px!important;
+    transition:.2s;
+}
+
+.script-editor-workspace .ant-input::placeholder{
+    color:var(--db-text-muted)!important;
+}
+
+.script-editor-workspace .ant-input:hover,
+.script-editor-workspace .ant-input-affix-wrapper:hover,
+.script-editor-workspace .ant-input-number:hover{
+    border-color:var(--db-accent)!important;
+}
+
+.script-editor-workspace .ant-input:focus,
+.script-editor-workspace .ant-input-affix-wrapper-focused,
+.script-editor-workspace .ant-input-number-focused{
+    border-color:var(--db-accent)!important;
+    box-shadow:0 0 0 3px var(--db-accent-glow)!important;
+}
+
+/* ============================================================
+   SELECT
+============================================================ */
+
+.script-editor-workspace .ant-select,
+.editor-modern-table .ant-select{
+    width:100%;
+    background-color: var(--db-table-header);
+    color: var(--db-text-main),!important;
+    border:transparent
+}
+
+.script-editor-workspace .ant-select-selector,
+.editor-modern-table .ant-select-selector{
+    height:40px!important;
+    background:var(--db-table-header)!important;
+    border:1px solid var(--db-border)!important;
+    border-radius:10px!important;
+    display:flex!important;
+    align-items:center!important;
+    box-shadow:none!important;
+    transition:.2s;
+}
+
+.script-editor-workspace .ant-select:hover .ant-select-selector,
+.editor-modern-table .ant-select:hover .ant-select-selector{
+    border-color:var(--db-accent)!important;
+}
+
+
+.script-editor-workspace .ant-select-focused .ant-select-selector{
+    border-color:var(--db-accent)!important;
+    box-shadow:0 0 0 3px var(--db-accent-glow)!important;
+}
+
+.script-editor-workspace .ant-select-selection-item,
+.script-editor-workspace .ant-select-selection-placeholder,
+.editor-modern-table .ant-select-selection-item,
+.editor-modern-table .ant-select-selection-placeholder{
+    color:var(--db-text-main)!important;
+}
+
+.script-editor-workspace .ant-select-arrow,
+.editor-modern-table .ant-select-arrow{
+    color:var(--db-text-muted)!important;
+}
+
+.script-editor-workspace .ant-select:hover .ant-select-arrow{
+    color:var(--db-accent)!important;
+}
+
+/* ============================================================
+   DROPDOWN
+============================================================ */
+
+.ant-select-dropdown{
+    background:var(--db-bg-card)!important;
+    border:1px solid var(--db-border)!important;
+    border-radius:10px!important;
+    padding:6px!important;
+    box-shadow:0 14px 30px rgba(0,0,0,.22)!important;
+}
+
+.ant-select-item{
+    border-radius:8px!important;
+    color:var(--db-text-main)!important;
+    transition:.15s;
+}
+
+.ant-select-item-option-active{
+    background:var(--db-table-row-hover)!important;
+}
+
+.ant-select-item-option-selected{
+    background:var(--db-accent)!important;
+    color:#fff!important;
+    font-weight:600;
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width:1024px){
+
+    .interaction-insights-grid{
+        grid-template-columns:1fr;
+    }
+
+    .card-form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .card-form-grid .full-width-input{
+        grid-column:auto;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .interaction-details-card,
+    .insights-dark-card{
+        padding:16px;
+    }
+
+    .card-header-title{
+        font-size:14px;
+    }
+
+}
+
+@media (max-width:576px){
+
+    .duration-label{
+        font-size:11px;
+    }
+
+    .insights-description{
+        font-size:12px;
+    }
+
+}

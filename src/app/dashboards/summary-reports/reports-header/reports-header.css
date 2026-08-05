@@ -1,0 +1,38 @@
+.flter-section{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+    justify-content: end;
+}
+
+.reports-header{
+    width: 100%;
+}
+
+input::placeholder {
+  color: var(--db-text-main) !important; /* Aapka variable */
+  /* font-style: italic; */
+  opacity: 0.6;
+}
+
+.filter-feilds{
+    width: 20%;
+    background-color: var(--db-bg-body);
+}
+.run-id-dropdown, .granularity-input{
+    width: 100%;
+    color: var(--db-text-main);
+    background-color: var(--db-bg-body);
+}
+
+.run-id-dropdown input::placeholder, .granularity-input input::placeholder{
+    /* color: var(--db-text-main); */
+    color: var(--db-text-muted);
+}
+
+.granularity-input:hover, .run-id-dropdown:hover, .granularity-input:focus, .run-id-dropdown:focus{
+    border-color: var(--db-accent);
+    box-shadow: 0 0 8px var(--db-accent);
+    background-color: var(--db-bg-body);
+}

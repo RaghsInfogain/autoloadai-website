@@ -1,0 +1,57 @@
+.metrics-status-card {
+  background: #0b1329;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  height: 100%;
+}
+
+.diagnostic-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diagnostic-row-box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 12px;
+  transition: all 0.2s ease-in-out;
+}
+
+.diagnostic-row-box:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: #334155;
+}
+
+.diagnostic-header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.diagnostic-title-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+
+.diagnostic-val-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #38bdf8; /* Cyber Blue Glow Accent */
+  background: rgba(56, 189, 248, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.diagnostic-desc-para {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}

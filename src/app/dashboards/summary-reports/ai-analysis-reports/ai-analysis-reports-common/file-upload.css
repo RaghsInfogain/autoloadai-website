@@ -1,0 +1,290 @@
+.file-upload-container {
+  width: 100%;
+}
+
+.upload-area {
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s;
+  background: transparent;
+  color: var( --db-text-main);
+  background: #0D0F14 !important;
+}
+
+
+.file-input-label {
+  display: block;
+  cursor: pointer;
+  color: var( --db-text-main);
+}
+
+.file-input {
+  display: none;
+}
+
+.file-input-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.upload-icon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+  margin-bottom: 0.5rem;
+}
+
+.upload-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--report-ink);
+}
+
+.upload-hint {
+  font-size: 0.875rem;
+  color: var(--report-gray);
+}
+
+/* Selected Files */
+.selected-files {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--report-rule);
+}
+
+.files-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.files-header h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--report-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.btn-clear {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.btn-clear:hover {
+  background: #fee2e2;
+}
+
+.files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #f8f9fa;
+  border: 1px solid var(--report-rule);
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.file-item:hover {
+  background: #f0f0f0;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-icon {
+  font-size: 1.25rem;
+}
+
+.file-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--report-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.25rem;
+}
+
+.file-meta {
+  font-size: 0.75rem;
+  color: var(--report-gray);
+}
+
+.category-select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--report-rule);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  background: var(--report-paper);
+  cursor: pointer;
+  min-width: 180px;
+  transition: border-color 0.2s;
+}
+
+.category-select:focus {
+  outline: none;
+  border-color: #6c5ce7;
+}
+
+.category-display {
+  display: flex;
+  align-items: center;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  background: #e9ecef;
+  color: #495057;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Upload Actions */
+.upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.btn-upload {
+  background: #6c5ce7;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-upload:hover:not(:disabled) {
+  background: #5a4fcf;
+}
+
+.btn-upload:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinner-small {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Compact layout: horizontal band next to page title (JMeter) */
+.file-upload-compact .upload-area {
+  padding: 0.45rem 0.75rem;
+  /* background: var(--report-cream); */
+  text-align: left;
+}
+
+.file-upload-compact .file-input-content {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.25rem 0.65rem;
+}
+
+.file-upload-compact .upload-icon {
+  font-size: 1.25rem;
+  margin-bottom: 0;
+  opacity: 0.65;
+}
+
+.file-upload-compact .upload-text {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.file-upload-compact .upload-hint {
+  font-size: 0.65rem;
+  margin: 0;
+  flex: 1 1 100%;
+}
+
+.file-upload-compact .selected-files {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+}
+
+.file-upload-compact .files-header {
+  margin-bottom: 0.5rem;
+}
+
+.file-upload-compact .files-list {
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.file-upload-compact .file-item {
+  padding: 0.35rem 0.5rem;
+}
+
+.file-upload-compact .files-header h3 {
+  font-size: 0.65rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .file-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .category-select {
+    width: 100%;
+  }
+
+  .upload-actions {
+    justify-content: stretch;
+  }
+
+  .btn-upload {
+    width: 100%;
+    justify-content: center;
+  }
+}
+

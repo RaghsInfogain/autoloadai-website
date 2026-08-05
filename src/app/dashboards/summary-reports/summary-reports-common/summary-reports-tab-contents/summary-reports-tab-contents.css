@@ -1,0 +1,243 @@
+.summary-contents {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  height: 100%;
+  /* padding: 20px 0; */
+}
+.summary-contents .chart-container
+{
+width: 64.5%;
+height: calc(62vh - 180px);
+}
+.summary-contents .chart-container .graph-card
+{
+background: var(--db-bg-graph);
+}
+.summary-contents .table-container {
+  width: 34.5%;
+  height: calc(62vh - 190px);
+  border: 1px solid var(--db-accent);
+  border-radius: 10px;
+  padding: 10px;
+}
+.summary-contents .table-container .table-card{
+  height: 100%;
+  width: 100%;
+  background-color: var(--db-bg-graph);
+
+}
+
+.summary-contents .chart-container .graph-card {
+  height: 100%;
+  width: 100%;
+}
+.summary-report-table {
+    background-color: var(--db-bg-body);
+}
+.summary-report-table .ant-table-thead > tr > th,.summary-report-table .ant-table-tbody > tr > td  {
+  background: var(--db-bg-body) !important;
+  color: var(--db-text-main) !important;
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 3px rgba(0, 0, 0, 0.25);
+}
+.summary-contents .chart-container .graph-card .ant-card-body{
+  padding: 0;
+  height: 100%;
+background: var(--db-bg-graph);
+border: 1px solid var(--db-accent);
+  width: 100%;
+}
+.summary-contents .table-container .table-card .ant-card-body{
+  height: 100%;
+padding: 0;
+  width: 100%;
+  background-color: var(--db-bg-graph);
+}
+
+.input-thing {
+  margin-bottom: 10px;
+}
+.input-thing input {
+  display: flex;
+  height: 30px;
+  border-radius: 50px;
+  background: var(--db-bg-body);
+    border: 1px solid var(--db-accent);
+  align-items: center;
+  color: var(--db-text-main);
+}
+.input-thing input:hover , .input-thing input:focus{
+  border-color: var(--db-accent);
+  box-shadow: 0 0 8px var(--db-accent);
+  background: var(--db-bg-body);
+}
+
+.table-content .ant-table-container .ant-table-cell{
+  padding: 16px 8px;
+}
+.table-content .ant-table-body{
+  overflow-y: auto !important;
+}
+
+
+@media screen and (max-width: 1200px) {
+  .table-container .ant-table-thead{
+  font-size: 12px;
+  }
+  .table-container .ant-table-tbody{
+    font-size: 10px;
+    }
+    @media screen and (max-width: 1000px) {
+      .table-container .ant-table-thead{
+      font-size: 10px;
+      }
+      .table-container .ant-table-tbody{
+        font-size: 8px;
+        }
+      }
+      @media screen and (max-width: 800px) {
+        .table-container .ant-table-thead{
+        font-size: 8px;
+        }
+        }
+  
+  
+  @media screen and (max-width: 900px) {
+    .summary-contents{
+     flex-direction: column;
+     gap: 20px;
+    }
+    .summary-contents .chart-container{
+      width: 100%;
+
+    }
+    .summary-contents .table-container{
+      width: 100%;
+    }
+  }
+
+    @media screen and (max-width: 600px) {
+      .summary-contents .table-container  .ant-card .ant-card-body{
+        padding: 10px 5px;
+      }
+      .summary-contents .chart-container  .ant-card .ant-card-body{
+        padding: 10px 0;
+      }
+    }
+    
+  }
+
+
+/* 🎯 MOBILE/TABLET CLEAN TABLE — NO SCROLL ANYWHERE */
+@media (max-width: 768px) {
+  .chart-container {
+  height: 70vh !important;
+}
+
+  /* ✅ Allow the whole dashboard to expand with content */
+  .summary-contents,
+  .table-container {
+    height: auto !important;
+    min-height: 100px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px;
+  }
+
+  /* ✅ Each card expands fully with data */
+  .table-card {
+    height: auto !important;
+    overflow-y: visible !important;
+  }
+
+  /* ✅ Card body also grows with content */
+  .table-card .ant-card-body {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* ✅ Table container behaves normally but keeps horizontal scroll */
+  .table-content {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: visible !important;
+    height: auto !important;
+    min-height: 100px !important;
+  }
+
+.ant-table-tbody > tr > td {
+  border-bottom: none !important;
+}
+
+  /* ✅ Let all rows render naturally */
+  .table-content .ant-table-tbody > tr {
+    height: auto !important;
+  }
+
+  /* ✅ Optional: hide pagination for mobile */
+  .table-content .ant-pagination {
+    display: none !important;
+  }
+
+  
+
+
+
+  /* ✅ Table adapts height as per content */
+  .table-content .ant-table {
+    table-layout: auto !important;
+    min-width: max(300px, calc(120px * var(--col-count, 6))); /* auto width */
+    height: auto !important;
+  }
+
+  /* 🚫 Disable vertical scroll inside nested wrappers */
+  .table-content 
+  .ant-spin-nested-loading,
+  .table-content 
+  .ant-spin-container,
+  .table-content 
+  .ant-table-container,
+  .table-content 
+  .ant-table-content,
+  .table-content 
+  .ant-table-body {
+    overflow-y: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    display: block !important;
+  }
+
+
+  /* ✅ Proper wrapping and spacing */
+  .table-content .ant-table-tbody > tr > td {
+    white-space: normal !important;
+    word-break: break-all !important;
+    text-overflow: clip !important;
+    line-height: 1.4 !important;
+    padding: 8px !important;
+  }
+
+  /* ✅ Smaller readable text */
+  .table-content .ant-table-thead > tr > th {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    white-space: normal !important;
+    word-break: keep-all !important;
+    text-overflow: clip !important;
+    line-height: 1.4 !important;
+    padding: 8px !important;
+  }
+
+  .table-content .ant-table-tbody > tr > td {
+    font-size: 12.5px !important;
+  }
+
+  /* ✅ Let the AntD Card body expand fully */
+  .table-card .ant-card-body {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+}

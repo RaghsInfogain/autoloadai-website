@@ -1,0 +1,244 @@
+.scenario-distribution-container {
+  border: 1px solid #d9d9d9;
+  padding: 5px;
+  border-radius: 6px;
+  background-color: var(--db-bg-body);
+  height: calc(50vh - 140px);
+
+}
+
+.distribution-card{
+    border: 1px solid #f0f0f0;
+    border-radius: 4px;
+    background-color: var(--db-bg-body);
+    height: calc(100% - 40px);
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    scroll-behavior: smooth;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+.scenario-distribution-container .ant-card-head{
+  color: var(--db-text-main);
+}
+.distribution-card .ant-card-body{
+    padding: 0;
+    margin: 0;
+    height: 100%;
+    width: 100%;
+}
+.scenario-distribution-container .distribution-title {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--db-text-main);
+}
+
+.header-row{
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: var(--db-bg-body);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.scenario-distribution-container .header-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--db-text-main);
+}
+
+.scenario-distribution-container .row-container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+  align-items: center;
+  padding: 4px;
+  transition: all 0.3s ease;
+}
+
+/* Visual error states for incomplete rows */
+.scenario-distribution-container .row-has-error {
+  background-color: #fff2f0;
+  border-radius: 4px;
+}
+
+.scenario-distribution-container .input-invalid {
+  border-color: #ff4d4f !important;
+  background-color: #fff !important;
+}
+
+.scenario-distribution-container .col-type {
+  flex: 0 0 100px;
+}
+
+.scenario-distribution-container .col-flex-main {
+  flex: 1;
+}
+
+.scenario-distribution-container .col-percent {
+  flex: 0 0 65px;  
+}
+.scenario-distribution-container .col-percent .ant-input-number-action{
+  background-color: var(--db-bg-body) !important;
+  color: var(--db-text-main);
+}
+.scenario-distribution-container .col-percent .ant-input-number .ant-input-number-input{
+  color: var(--db-text-main);
+}
+.scenario-distribution-container .col-percent .ant-input-number{
+   background-color: var(--db-accent-glow);
+  border: 1px solid var(--db-border);
+  color: var(--db-text-main);
+}
+.scenario-distribution-container .col-flex-main .ant-select, .scenario-distribution-container .col-type .ant-select{
+  background-color: var(--db-accent-glow);
+  border: 1px solid var(--db-border);
+  color: var(--db-text-main);
+}
+.scenario-distribution-container .col-action {
+  flex: 0 0 32px;
+}
+
+.scenario-distribution-container .dist-select, 
+.scenario-distribution-container .dist-input {
+  width: 100%;
+  padding: 6px 11px;
+  border-radius: 4px;
+  border: 1px solid #d9d9d9;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.scenario-distribution-container .dist-select:focus,
+.scenario-distribution-container .dist-input:focus {
+  border-color: #40a9ff;
+  outline: 0;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+}
+
+.scenario-distribution-container .percent-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.scenario-distribution-container .percent-symbol {
+  position: absolute;
+  right: 8px;
+  color: var(--db-text-main);;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.scenario-distribution-container .delete-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffccc7;
+  background: #fff1f0;
+  color: #ff4d4f;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.scenario-distribution-container .delete-btn:hover {
+  background: #ffccc7;
+  color: #cf1322;
+}
+
+.scenario-distribution-container .footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 2px;
+  padding-top: 2px;
+  border: 2px solid #f0f0f0;
+}
+
+.scenario-distribution-container .add-btn {
+  background: none;
+  border: 1px dashed #1890ff;
+  color: #1890ff;
+  padding: 5px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.scenario-distribution-container .add-btn:hover {
+  border-color: #40a9ff;
+  color: #40a9ff;
+  background-color: #e6f7ff;
+}
+
+.scenario-distribution-container .total-status {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.scenario-distribution-container .status-valid { color: #52c41a; }
+.scenario-distribution-container .status-invalid { color: #ff4d4f; }
+
+.scenario-distribution-container .cloud-inputs {
+    display: flex;
+    gap: 8px;
+}
+
+.scenario-distribution-container .cloud-inputs .scenario-distribution-container .dist-select {
+    flex: 1;
+}
+
+/* Ensure the main column is wide enough for two dropdowns */
+.scenario-distribution-container .col-flex-main {
+    flex: 2; /* Increased weight */
+}
+
+.scenario-distribution-container .dist-header-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.scenario-distribution-container .user-lg-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    padding: 2px 8px;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+}
+
+.scenario-distribution-container .user-lg-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555;
+    margin: 0;
+}
+
+.scenario-distribution-container .user-lg-input {
+    width: 50px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+    font-weight: bold;
+    color: #1890ff;
+    text-align: center;
+}
+
+/* Remove arrows from number input for a cleaner look */
+.scenario-distribution-container .user-lg-input::-webkit-inner-spin-button,
+.scenario-distribution-container .user-lg-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

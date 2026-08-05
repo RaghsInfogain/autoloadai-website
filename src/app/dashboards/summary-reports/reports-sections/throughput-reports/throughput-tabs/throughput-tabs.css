@@ -1,0 +1,157 @@
+
+.throughput-tabs-ontabs .ant-tabs-nav{
+  margin: 0 0 10px 0;
+}
+@media screen and  (max-width: 1200px) {
+  .throughput-tabs-ontabs  .ant-tabs-tab{
+  font-size: 12px;
+
+  }
+  @media screen and  (max-width: 1000px) {
+    .throughput-tabs-ontabs  .ant-tabs-tab{
+    font-size: 10px;
+  
+    }
+  }
+  @media screen and  (max-width: 8000px) {
+    .throughput-tabs-ontabs  .ant-tabs-tab{
+    font-size: 8px;
+  
+    }
+  }
+}
+
+
+
+
+ 
+    /* Container */
+.throughput-tabs-ontabs  {
+  width: 100%;
+  overflow: visible; /* ensure scroll is visible */
+}
+
+/* Tabs nav wrapper: still centers the nav area */
+.throughput-tabs-ontabs  .ant-tabs-nav {
+  margin: 0;
+  padding: 6px 0;
+  border-bottom: 1px solid #d9d9d9;
+  display: flex;
+  justify-content: center; /* centers the scroll container */
+  align-items: center;
+}
+
+/* The scrollable area: this must be the scrolling element */
+.throughput-tabs-ontabs  .ant-tabs-nav-list {
+  display: flex;           /* row of tabs */
+  flex-wrap: nowrap;       /* single line */
+  overflow-x: auto;        /* enable horizontal scroll */
+  -webkit-overflow-scrolling: touch; /* smooth touch scrolling on iOS */
+  scrollbar-width: thin;   /* firefox */
+  max-width: 100%;
+  gap: 8px;
+}
+
+/* Ensure the list takes only the width it needs (so centering works when no overflow) */
+.throughput-tabs-ontabs  .ant-tabs-nav-list {
+  width: min-content; /* shrink-wrap to content width */
+}
+
+/* Tab items */
+.throughput-tabs-ontabs  .ant-tabs-tab {
+  flex: 0 0 auto;      /* don't shrink */
+  white-space: nowrap;
+  margin: 0;
+  padding: 8px 14px !important;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+/* Active tab */
+.throughput-tabs-ontabs  .ant-tabs-tab-active {
+  background-color: #f5f5f5;
+  border-radius: 6px;
+}
+
+/* Scrollbar (WebKit) */
+.throughput-tabs-ontabs  .ant-tabs-nav-list::-webkit-scrollbar {
+  height: 6px;
+}
+.throughput-tabs-ontabs  .ant-tabs-nav-list::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.25);
+  border-radius: 3px;
+}
+.throughput-tabs-ontabs  .ant-tabs-nav-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Smaller screens tweak */
+/* ===============================
+   Vertical stacked tabs for small screens
+================================= */
+@media (max-width: 768px) {
+  /* Make tabs container flow vertically */
+  .throughput-tabs-ontabs  .ant-tabs-nav-list {
+    display: flex;
+    flex-wrap: wrap; /* allow multiple lines */
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    overflow-x: hidden; /* disable horizontal scroll */
+    overflow-y: visible;
+    width: 100%; /* full width on small screens */
+  }
+
+  /* Each tab takes full width or splits neatly */
+  .throughput-tabs-ontabs  .ant-tabs-tab {
+    flex: 1 1 100%;     /* full-width block layout */
+    text-align: center;
+    white-space: normal !important; /* allow wrapping */
+    word-break: break-word !important; /* break long labels */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px 0;
+    padding: 10px 12px !important;
+    font-size: 13px;
+    border-radius: 8px;
+    background-color: #fafafa; /* subtle block feel */
+  }
+
+  /* Optional — active tab highlight */
+  .throughput-tabs-ontabs  .ant-tabs-tab-active {
+    background-color: #f0f0f0;
+    font-weight: 600;
+  }
+
+  /* Ensure the scrollbar behavior is neutralized */
+  .throughput-tabs-ontabs  .ant-tabs-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Center content cleanly */
+  .throughput-tabs-ontabs  .ant-tabs-nav {
+    justify-content: center;
+    align-items: stretch;
+    border-bottom: none;
+  }
+
+    /* Hide the horizontal active indicator line */
+  .throughput-tabs-ontabs  .ant-tabs-ink-bar {
+    display: none !important;
+  }
+
+  /* Highlight only the selected tab itself */
+  .throughput-tabs-ontabs  .ant-tabs-tab-active {
+    background-color: #e6f4ff; /* light blue highlight */
+    border: 1px solid #91caff; /* subtle border for clarity */
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+.throughput-tabs-ontabs .ant-tabs-tab + .ant-tabs-tab {
+      margin: 0 !important;
+}
+
+}
+

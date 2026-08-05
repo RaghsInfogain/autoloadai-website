@@ -1,0 +1,63 @@
+/* Sidebar Parent Div */
+.h-full.flex-col {
+  background-color: var(--db-bg-body) !important;
+  border-right: 1px solid var(--db-border) !important;
+  /* color: var(--db-text-main)!important; */
+}
+
+/* AntD Menu Reset */
+.ant-menu {
+  background: var(--db-bg-body) !important;
+  border: none !important;
+}
+
+/* Base Item Style */
+.ant-menu-item, .ant-menu-submenu-title {
+  margin: 4px 12px !important;
+  width: calc(100% - 24px) !important;
+  border-radius: 8px !important;
+  color: var(--db-text-main) !important; /* Default muted text */
+  position: relative !important;
+  transition: all 0.3s ease !important;
+}
+
+/* --- HOVER & ACTIVE (Merged Logic) --- */
+.ant-menu-item:hover, 
+.ant-menu-item-selected,
+.ant-menu-submenu-title:hover {
+  background-color: var(--db-bg-selected) !important; /* Selected tint */
+  color: var(--db-accent) !important; /* Neon Teal text */
+}
+
+/* --- THE LEFT INDICATOR (The Vertical Line) --- */
+.ant-menu-item:hover::before,
+.ant-menu-item-selected::before,
+.ant-menu-submenu-title:hover::before {
+  content: "";
+  position: absolute;
+  left: -12px; /* Sidebar ki edge se chipkane ke liye */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 24px;
+  background-color: var(--db-accent); /* Neon Teal Line */
+  border-radius: 0 4px 4px 0;
+  box-shadow: 0 0 10px var(--db-accent-glow);
+  z-index: 10;
+}
+
+/* Default AntD blue line ko hatane ke liye */
+.ant-menu-item::after {
+  display: none !important;
+}
+
+/* Icons color change on hover/active */
+.ant-menu-item:hover .ant-menu-item-icon,
+.ant-menu-item-selected .ant-menu-item-icon {
+  color: var(--db-accent) !important;
+}
+
+/* Submenu Arrow color */
+.ant-menu-submenu-arrow {
+  color: var(--db-text-muted) !important;
+}

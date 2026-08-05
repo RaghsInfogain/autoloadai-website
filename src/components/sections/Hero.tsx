@@ -157,7 +157,7 @@ function Hero() {
               {/* Background Card with gradient */}
               <div className="bg-gradient-to-br from-[#F5EDE4] via-[#FDF6EC] to-[#F5EDE4] rounded-3xl p-4 border border-border shadow-2xl overflow-hidden">
                 {/* Actual Image */}
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+                {/* <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
                   <Image
                     src="/coming-soon.svg"
                     alt="Sit back and relax - Performance Testing without Headache"
@@ -165,7 +165,16 @@ function Hero() {
                     className="object-contain"
                     priority
                   />
-                </div>
+                </div> */}
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+  <Image
+    src="/coming-soon.svg"
+    alt="Sit back and relax - Performance Testing without Headache"
+    fill
+    className="object-contain transition-all duration-300 dark:mix-blend-screen dark:brightness-110 dark:contrast-125 dark:opacity-90"
+    priority
+  />
+</div>
                 
                 {/* Caption */}
                 <div className="mt-4 text-center pb-2">

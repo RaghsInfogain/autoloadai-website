@@ -1,0 +1,183 @@
+.target-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.target-modal-content {
+  background: var(--db-bg-body);
+  border-radius: 8px;
+  max-width: min(560px, calc(100vw - 1rem));
+  width: 100%;
+  max-height: calc(100vh - 1rem);
+  overflow: hidden;
+  box-shadow: 0 0px 13px #c0602bd4;;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.target-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid #e8e8e8;
+  flex-shrink: 0;
+}
+
+.target-modal-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--db-text-main);
+  line-height: 1.2;
+}
+
+.target-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.35rem;
+  color: var(--report-gray);
+  cursor: pointer;
+  padding: 0 0.25rem;
+  line-height: 1;
+}
+
+.target-modal-close:hover {
+  color: var(--report-ink);
+}
+
+.target-modal-subtitle {
+  padding: 0.35rem 1rem 0.4rem;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--report-gray);
+  flex-shrink: 0;
+}
+
+.target-modal-loading {
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--report-gray);
+  font-size: 0.8125rem;
+}
+
+.target-modal-form {
+  padding: 0 1rem 0.35rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 0.85rem;
+  flex-shrink: 0;
+}
+
+.target-field.target-field-full {
+  grid-column: 1 / -1;
+}
+
+.target-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.target-field label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--db-text-main);
+
+  line-height: 1.2;
+}
+
+.target-field input {
+  padding: 0.32rem 0.45rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--db-text-main);
+}
+
+.target-field input:focus {
+  outline: none;
+  border-color: #6c5ce7;
+  box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.2);
+}
+
+.target-hint {
+  font-size: 0.65rem;
+  color: #888;
+  line-height: 1.25;
+  margin-top: 0.05rem;
+}
+
+.target-modal-error {
+  margin: 0 1rem 0.35rem;
+  padding: 0.35rem 0.5rem;
+  background: #fee;
+  color: #c33;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.target-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-top: 1px solid #e8e8e8;
+  flex-shrink: 0;
+}
+
+.target-btn-cancel {
+  padding: 0.38rem 0.85rem;
+  border: 1px solid #ccc;
+  background: var(--report-paper);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: #555;
+}
+
+.target-btn-cancel:hover {
+  background: var(--report-paper);
+}
+
+.target-btn-confirm {
+  padding: 0.38rem 0.9rem;
+  border: none;
+  background: #6c5ce7;
+  color: #fff;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.target-btn-confirm:hover:not(:disabled) {
+  background: #5a4fcf;
+}
+
+.target-btn-confirm:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Very short viewport: allow inner scroll so content is not clipped */
+@media (max-height: 500px) {
+  .target-modal-content {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

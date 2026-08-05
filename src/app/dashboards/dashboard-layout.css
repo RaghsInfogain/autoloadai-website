@@ -1,0 +1,393 @@
+/* Main Wrapper */
+.dashboard-wrapper{
+min-height:100vh;
+width:100%;
+background:var(--db-bg-body);
+}
+
+/* Sidebar */
+.dashboard-sider {
+  overflow: auto;
+  height: 100vh;
+  position: fixed !important;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background-color: #ffffff !important;
+  border-right: 1px solid #f0f0f0;
+}
+
+/* Content Area */
+.dashboard-content{
+display:grid;
+grid-template-rows:auto 1fr;
+min-height:calc(100vh - 64px);
+}
+
+/* Collapsed State */
+.content-collapsed {
+  margin-left: 80px;
+  width: calc(100% - 80px);
+}
+
+/* Expanded State */
+.content-expanded {
+  margin-left: 200px;
+  width: calc(100% - 200px);
+}
+
+
+/* Dashboard Specific Theme System */
+
+/* Root variables for Dashboard (Default Dark as per your photo) */
+/* Dashboard Specific Theme Variables */
+.dashboard-wrapper1 {
+  /* Light Theme Variables */
+  --sb-active-color: #7c3aed;          /* Thoda dark violet light mode ke liye */
+  --db-bg-body: #f4f7fe;
+  --db-bg-sidebar: #ffffff;
+  --db-bg-card: #ffffff;
+  --db-text-main: #1b2559;
+  --db-text-muted: #a3aed0;
+  --db-border: #e2e8f0;
+  /* --db-accent: #4318ff; */
+  --db-menu-hover: #f7faff;
+  --db-accent: #008ca0; 
+  --db-accent-glow: rgba(0, 140, 160, 0.1);
+  --db-bg-selected: #f0faff;
+  --db-grey-bg: linear-gradient(
+    135deg,
+    #d8dce8 0%,
+    #fbfbfb 100%
+  );
+  --summary-blue-bg: linear-gradient(135deg, #ffffff 45%, rgba(59, 130, 246, 0.12) 100%);
+  --summary-blue-border: rgba(59, 130, 246, 0.2);
+  --summary-blue-glow: 37, 99, 235; /* Thoda dark blue for light mode */
+
+  /* Green */
+  --summary-green-bg: linear-gradient(135deg, #ffffff 45%, rgba(34, 197, 94, 0.12) 100%);
+  --summary-green-border: rgba(34, 197, 94, 0.2);
+  --summary-green-glow: 22, 163, 74;
+
+  /* Purple */
+  --summary-purple-bg: linear-gradient(135deg, #ffffff 45%, rgba(168, 85, 247, 0.12) 100%);
+  --summary-purple-border: rgba(168, 85, 247, 0.2);
+  --summary-purple-glow: 147, 51, 234;
+
+  /* Orange */
+  --summary-orange-bg: linear-gradient(135deg, #ffffff 45%, rgba(249, 115, 22, 0.12) 100%);
+  --summary-orange-border: rgba(249, 115, 22, 0.2);
+  --summary-orange-glow: 234, 88, 12;
+}
+
+.dashboard-wrapper1.dark {
+  --summary-blue-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(59, 130, 246, 0.25) 100%);
+  --summary-blue-border: rgba(59, 130, 246, 0.4);
+  --summary-blue-glow: 59, 130, 246;
+
+  /* Green Card - Success */
+  --summary-green-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(34, 197, 94, 0.25) 100%);
+  --summary-green-border: rgba(34, 197, 94, 0.4);
+  --summary-green-glow: 34, 197, 94;
+
+  /* Purple Card - Users */
+  --summary-purple-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(168, 85, 247, 0.25) 100%);
+  --summary-purple-border: rgba(168, 85, 247, 0.4);
+  --summary-purple-glow: 168, 85, 247;
+
+  /* Orange/Red Card - Errors */
+  --summary-orange-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(249, 115, 22, 0.25) 100%);
+  --summary-orange-border: rgba(249, 115, 22, 0.4);
+  --summary-orange-glow: 249, 115, 22;
+  /* Dark Theme Variables (Aapki image wala look) */
+  --sb-active-color: #a78bfa; 
+  --db-bg-body: #000000;      /* Main content bg */
+  --db-bg-sidebar: #050b15;   /* Sidebar bg */
+  --db-bg-card: #0d142d;      /* Cards bg */
+  --db-text-main: #ffffff;    /* White text */
+  --db-text-muted: #8f9bba;   /* Greyish text */
+  --db-border: #06b6d4;       /* Subtle border */
+  /* --db-accent: #7551ff;      */
+  --db-menu-hover: #1a234a;
+  --db-accent: #00bcd4;           /* Screenshot wala Neon Teal */
+  --db-accent-glow: rgba(0, 188, 212, 0.15); 
+  --db-bg-selected: rgba(0, 188, 212, 0.1); /* Item highlight */
+  --db-bg-graph:rgba(26, 31, 38, 0.8);
+  --db-grey-bg: linear-gradient(
+    135deg,
+    #111318 0%,
+    #161921 100%
+  );
+}
+
+.dashboard-wrapper {
+  /* ========================================== */
+  /* ✨ LIGHT THEME VARIABLES (No Blue Allowed) */
+  /* ========================================== */
+  
+  /* Layout & Backgrounds */
+  --db-bg-body: #f8fafc;        /* क्लीन, सॉफ़्ट ऑफ-वाइट (नो ब्लू) */
+  --db-bg-sidebar: #ffffff;     /* प्योर वाइट साइडबार */
+  --db-bg-card: #ffffff;        /* प्योर वाइट कार्ड्स */
+  --db-grey-bg: linear-gradient(135deg, #f1f5f9 0%, #ffffff 100%); /* क्लीन स्लेट ग्रेडिएंट */
+  --db-bg-selected: #f1f5f9;    /* सेलेक्टेड आइटम बैकग्राउंड */
+  --db-menu-hover: #f8fafc;      /* होवर इफ़ेक्ट */
+  
+  /* Text & Borders */
+  --db-text-main: #0f172a;      /* गहरा चारकोल (बेहतरीन रीडेबिलिटी) */
+  --db-text-muted: #64748b;     /* म्यूटेड स्लेट ग्रे */
+  --db-border: #e2e8f0;         /* बहुत हल्की और क्लीन बॉर्डर */
+  
+  /* Accents & Brand Colors */
+  --sb-active-color: #7c3aed;   /* वायलेट एक्टिव स्टेट */
+ --db-accent: #2563eb;               /* तगड़ा इलेक्ट्रिक सफायर */
+  --db-accent-glow: rgba(37, 99, 235, 0.08);
+  --card-grad-accent: linear-gradient(135deg, #ffffff 60%, rgba(37, 99, 235, 0.06) 100%);
+  --progress-grad-accent: linear-gradient(90deg, #60a5fa, #2563eb);
+
+  /* 📊 Component & Table Layouts */
+  --db-table-header: #f1f5f9;   /* टेबल हेडर बैकग्राउंड */
+  --db-table-row-hover: #f8fafc;/* टेबल रो होवर */
+  
+  /* 🎨 Premium Cards Gradients Mixture (Light) */
+  --card-grad-primary: linear-gradient(135deg, #ffffff 60%, rgba(124, 58, 237, 0.06) 100%);
+  --card-grad-accent: linear-gradient(135deg, #ffffff 60%, rgba(0, 140, 160, 0.06) 100%);
+  
+  /* ⚡ Status & Progress Bars (Soft for Light Mode) */
+  --status-success: #16a34a;       /* हरा */
+  --status-success-bg: #dcfce7;
+  --status-warning: #ea580c;       /* ऑरेंज/पीला */
+  --status-warning-bg: #ffedd5;
+  --status-danger: #dc2626;        /* लाल */
+  --status-danger-bg: #fee2e2;
+  
+  /* 📈 Progress Bar Fill Gradients (Light) */
+  --progress-grad-success: linear-gradient(90deg, #4ade80, #16a34a);
+  --progress-grad-danger: linear-gradient(90deg, #fca5a5, #dc2626);
+  --progress-grad-warning: linear-gradient(90deg, #fdba74, #ea580c);
+  --progress-grad-accent: linear-gradient(90deg, #22d3ee, #008ca0);
+
+
+  --summary-blue-bg: linear-gradient(135deg, #ffffff 45%, rgba(59, 130, 246, 0.12) 100%);
+  --summary-blue-border: rgba(59, 130, 246, 0.2);
+  --summary-blue-glow: 37, 99, 235; /* Thoda dark blue for light mode */
+
+  /* Green */
+  --summary-green-bg: linear-gradient(135deg, #ffffff 45%, rgba(34, 197, 94, 0.12) 100%);
+  --summary-green-border: rgba(34, 197, 94, 0.2);
+  --summary-green-glow: 22, 163, 74;
+
+  /* Purple */
+  --summary-purple-bg: linear-gradient(135deg, #ffffff 45%, rgba(168, 85, 247, 0.12) 100%);
+  --summary-purple-border: rgba(168, 85, 247, 0.2);
+  --summary-purple-glow: 147, 51, 234;
+
+  /* Orange */
+  --summary-orange-bg: linear-gradient(135deg, #ffffff 45%, rgba(249, 115, 22, 0.12) 100%);
+  --summary-orange-border: rgba(249, 115, 22, 0.2);
+  --summary-orange-glow: 234, 88, 12;
+}
+
+.dashboard-wrapper.dark {
+
+  --summary-blue-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(59, 130, 246, 0.25) 100%);
+  --summary-blue-border: rgba(59, 130, 246, 0.4);
+  --summary-blue-glow: 59, 130, 246;
+
+  /* Green Card - Success */
+  --summary-green-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(34, 197, 94, 0.25) 100%);
+  --summary-green-border: rgba(34, 197, 94, 0.4);
+  --summary-green-glow: 34, 197, 94;
+
+  /* Purple Card - Users */
+  --summary-purple-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(168, 85, 247, 0.25) 100%);
+  --summary-purple-border: rgba(168, 85, 247, 0.4);
+  --summary-purple-glow: 168, 85, 247;
+
+  /* Orange/Red Card - Errors */
+  --summary-orange-bg: linear-gradient(135deg, rgb(22, 27, 34) 45%, rgba(249, 115, 22, 0.25) 100%);
+  --summary-orange-border: rgba(249, 115, 22, 0.4);
+  --summary-orange-glow: 249, 115, 22;
+  /* ========================================== */
+  /* 🌙 DARK THEME VARIABLES (Aapki Image Wala Look) */
+  /* ========================================== */
+  
+  /* Layout & Backgrounds */
+  --db-bg-body: #090a0f;        /* डीप प्योर डार्क (नो ब्लू-टिंट) */
+  --db-bg-sidebar: #11131a;     /* थोड़ा सॉफ़्ट डार्क साइडबार */
+  --db-bg-card: #151821;        /* सॉलिड प्रीमियम डार्क कार्ड्स */
+  --db-bg-graph: rgba(21, 24, 33, 0.84);
+  --db-grey-bg: linear-gradient(135deg, #0e1015 0%, #1a1d26 100%); /* डार्क मैट ग्रेडिएंट */
+  --db-bg-selected: rgba(0, 188, 212, 0.12);
+  --db-menu-hover: #1c1f2a;
+  
+  /* Text & Borders */
+  --db-text-main: #ffffff;      /* क्रिस्प वाइट टेक्स्ट */
+  --db-text-muted: #94a3b8;     /* लाइट स्लेट ग्रे */
+  --db-border: #272a37;         /* डार्क/मैट बॉर्डर जो आंखों को न चुभे */
+  
+  /* Accents & Brand Colors */
+  --sb-active-color: #a78bfa;   /* नियॉन वायलेट */
+  --db-accent: #00bcd4;         /* स्क्रीनशॉट वाला नियॉन टील */
+  --db-accent-glow: rgba(0, 188, 212, 0.18);
+
+  /* 📊 Component & Table Layouts */
+  --db-table-header: #1c1f2a;
+  --db-table-row-hover: #181b24;
+  
+  /* 🎨 Premium Cards Gradients Mixture (Dark) */
+  --card-grad-primary: linear-gradient(135deg, #151821 50%, rgba(167, 139, 250, 0.1) 100%);
+  --card-grad-accent: linear-gradient(135deg, #151821 50%, rgba(0, 188, 212, 0.1) 100%);
+  
+  /* ⚡ Status & Progress Bars (Neon/Pop for Dark Mode) */
+  --status-success: #4ade80;       /* नियॉन ग्रीन */
+  --status-success-bg: rgba(74, 222, 128, 0.1);
+  --status-warning: #fb923c;       /* नियॉन ऑरेंज */
+  --status-warning-bg: rgba(251, 146, 60, 0.1);
+  --status-danger: #f87171;        /* नियॉन रेड */
+  --status-danger-bg: rgba(248, 113, 113, 0.1);
+  
+  /* 📈 Progress Bar Fill Gradients (Dark) */
+  --progress-grad-success: linear-gradient(90deg, #22c55e, #4ade80);
+  --progress-grad-danger: linear-gradient(90deg, #ef4444, #f87171);
+  --progress-grad-warning: linear-gradient(90deg, #f97316, #fb923c);
+  --progress-grad-accent: linear-gradient(90deg, #00bcd4, #67e8f9);
+}
+.ant-drawer .ant-drawer-content-wrapper{
+    padding:0;
+    background-color: var(--db-bg-sidebar) !important;
+}
+
+.main-content-layout {
+  transition: margin-left 0.2s ease-in-out; /* Smooth transition */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Jab Sidebar poora khula ho (Default Desktop) */
+.main-content-layout.is-expanded {
+  margin-left: 260px;
+}
+
+/* Jab Sidebar chota ho */
+.main-content-layout.is-collapsed {
+  margin-left: 80px;
+}
+
+/* Mobile View */
+.main-content-layout.is-mobile {
+  margin-left: 0 !important;
+}
+
+/* 💡 Refresh Shift Fix: 
+   Browser ko batana ki agar screen badi hai toh by default 260px jagah reserve rakhe */
+@media (min-width: 768px) {
+  .main-content-layout {
+    margin-left: 260px;
+  }
+}
+
+/* --- Layout Base Styles --- */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--db-bg-body);
+  color: var(--db-text-main);
+  transition: background-color 0.3s ease;
+}
+
+/* Sidebar Specific */
+.db-sidebar {
+  background-color: var(--db-bg-sidebar);
+  border-right: 1px solid var(--db-border);
+  /* transition: all 0.3s ease; */
+}
+
+/* Content Area */
+.db-main-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+/* Common Card Style (Graphs/Tables ke liye) */
+/* .db-card {
+  background-color: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  margin-bottom: 20px;
+} */
+.db-card{
+background:var(--db-bg-card);
+border:1px solid var(--db-border);
+border-radius:12px;
+padding:20px;
+}
+/* Typography Helpers */
+.db-title { color: var(--db-text-main); font-weight: 700; font-size: 1.5rem; }
+.db-subtitle { color: var(--db-text-muted); font-size: 0.875rem; }
+
+
+/* Unique Skeleton Loader CSS */
+.layout-skeleton-screen {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: #0f172a; /* Dark background matches your theme */
+  overflow: hidden;
+}
+
+.skeleton-sider {
+  width: 260px;
+  background: rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.skeleton-main {
+  flex: 1;
+  padding: 20px;
+}
+
+.skeleton-header-top {
+  height: 60px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  margin-bottom: 30px;
+}
+
+.skeleton-content-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.skeleton-card-large {
+  grid-column: span 2;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  animation: pulse-shimmer 1.5s infinite linear;
+}
+
+.skeleton-card-small {
+  height: 200px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  animation: pulse-shimmer 1.5s infinite linear;
+}
+
+/* 💡 Smooth Shimmer Effect */
+@keyframes pulse-shimmer {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+/* Mobile responsive skeleton */
+@media (max-width: 768px) {
+  .skeleton-sider { display: none; }
+  .skeleton-content-grid { grid-template-columns: 1fr; }
+}

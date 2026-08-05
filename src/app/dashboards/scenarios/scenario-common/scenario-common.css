@@ -1,0 +1,69 @@
+.scenario-script-select ,.error-handle-select {
+    background-color: var(--db-accent-glow) !important;
+    color: var(--db-text-main) !important;
+    border:1px solid var(--db-border) !important;
+}
+/* .scenario-script-select .ant-select-open .ant-select-content, .error-handle-select .ant-select-open .ant-select-content{
+color: var(--db-text-main) !important;
+} */
+ .ant-select-open .ant-select-content{
+    color: var(--db-text-main) !important;
+ }
+ .scenario-script-select.ant-select:hover .ant-select-selector {
+    border-color: var(--db-accent) !important;
+    background-color: var(--db-bg-card) !important;
+    box-shadow: 0 0 8px var(--db-accent-glow) !important;
+}
+
+ .error-handle-select.ant-select:hover .ant-select-selector {
+    border-color: var(--db-accent) !important;
+    background-color: var(--db-bg-card) !important;
+    box-shadow: 0 0 8px var(--db-accent-glow) !important;
+}
+
+.caching-checkbox-group .ant-checkbox-inner {
+  border-color: var(--db-border);
+  background-color: transparent;
+}
+
+/* ✅ Checked state */
+.caching-checkbox-group .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: var(--db-accent);
+  border-color: var(--db-accent);
+  box-shadow: 0 0 6px var(--db-accent-glow);
+}
+
+/* ✅ Tick color */
+/* .caching-checkbox-group .ant-checkbox-checked .ant-checkbox-inner::after {
+  border-color: #fff;
+} */
+
+/* ✅ Hover */
+.caching-checkbox-group .ant-checkbox-wrapper:hover .ant-checkbox-inner,
+.caching-checkbox-group .ant-checkbox:hover .ant-checkbox-inner {
+  border-color: var(--db-accent);
+}
+
+/* ✅ Checked + Hover */
+.caching-checkbox-group .ant-checkbox-checked:hover .ant-checkbox-inner {
+  background-color: var(--db-accent);
+  border: var(--db-accent);
+}
+
+/* ✅ Label text color */
+.caching-checkbox-group .ant-checkbox-wrapper {
+  color: var(--db-text-main);
+}
+
+/* ✅ Checked label highlight (optional 🔥) */
+.caching-checkbox-group .ant-checkbox-wrapper-checked {
+  color: var(--db-accent);
+}
+
+.scenarios-inputs , .scenarios-inputs:focus , .scenarios-inputs:hover {
+    background-color: var(--db-accent-glow) !important;
+  border:1px solid var(--db-accent);
+    color: var(--db-text-main);
+  box-shadow: 0 0 6px var(--db-accent-glow);
+}
+

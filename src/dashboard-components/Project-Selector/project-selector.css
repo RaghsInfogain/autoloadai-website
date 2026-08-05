@@ -1,0 +1,56 @@
+/* Container Box */
+.project-selector-dropdown{
+  background-color: var(--db-bg-sidebar) !important; /* Wahi background jo sidebar ka hai */
+  border: 1px solid var(--db-border) !important;      /* Global border variable */
+  border-radius: 8px !important;
+  height: 38px !important;
+  transition: all 0.3s ease !important;
+}
+
+/* Hover State - Existing Violet color */
+.project-selector-dropdown:hover {
+  /* border-color: var(--sb-active-color) !important;  */
+  border:2px solid var(--db-border);
+  box-shadow: 0 0 8px var(--sb-indicator-glow) !important;
+  color: var(--db-text-main);
+}
+
+/* Selected Text */
+.project-selector-dropdown{
+  color: var(--db-text-main) !important;
+  font-weight: 500;
+  line-height: 36px !important;
+}
+
+/* Dropdown Popup Menu */
+.ant-select-dropdown {
+  /* background-color: var(--db-bg-sidebar) !important; */
+  border: 1px solid var(--db-border) !important;
+  padding: 4px !important;
+}
+
+/* Program Header (The bold violet title) */
+.program-header {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--sb-active-color); /* Wahi violet jo sidebar active item ka hai */
+  padding: 8px 12px 4px;
+  text-transform: uppercase;
+}
+
+/* Options Hover & Selected */
+.ant-select-item-option-active {
+  background-color: var(--sb-item-bg) !important; /* Sidebar wala hover background */
+}
+
+.ant-select-item-option-selected {
+  background-color: var(--sb-item-bg) !important;
+  color: var(--sb-active-color) !important;
+  font-weight: 600;
+}
+
+/* Arrow & Placeholder */
+.project-selector-dropdown .ant-select-arrow,
+.project-selector-dropdown .ant-select-selection-placeholder {
+  color: var(--db-text-muted) !important;
+}

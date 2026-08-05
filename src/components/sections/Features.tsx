@@ -159,7 +159,7 @@ function Features() {
   const [activeFeature, setActiveFeature] = useState(features[0]);
 
   return (
-    <section className="py-20 lg:py-32 bg-white relative">
+    <section className="py-20 lg:py-32 bg-mesh relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Achieve Peak Performance - Hero + visual + 8 cards (reference style) */}
         <motion.div
@@ -171,14 +171,14 @@ function Features() {
           {/* Hero row: headline + subtext left, illustration right */}
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center mb-14">
             <div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground tracking-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white tracking-tight">
                 Achieve Peak Performance, Effortlessly.
               </h2>
-              <p className="mt-4 text-lg text-foreground-muted max-w-xl leading-relaxed">
+              <p className="mt-4 text-lg text-gray-400 max-w-xl leading-relaxed">
                 Unify your testing workflow with a platform designed for end-to-end visibility and confident, high-quality releases. Streamline every stage, from intelligent scripting to advanced AI insights.
               </p>
             </div>
-            <div className="rounded-2xl overflow-hidden border border-border bg-gradient-to-br from-violet-100 to-violet-200/80 aspect-[4/3] max-h-[320px] flex items-center justify-center">
+            <div className="rounded-2xl overflow-hidden border border-zinc-700 bg-gradient-to-br from-violet-900 to-violet-950 aspect-[4/3] max-h-[320px] flex items-center justify-center">
               <svg className="w-full h-full object-cover opacity-90" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
                 <defs>
                   <pattern id="hexagons" x="0" y="0" width="28" height="32" patternUnits="userSpaceOnUse">

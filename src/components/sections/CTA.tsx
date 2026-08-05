@@ -12,9 +12,9 @@ import { ArrowRight, Calendar, FileText, Zap } from 'lucide-react';
 
 function CTA() {
   return (
-    <section className="py-20 lg:py-32 relative overflow-hidden">
+    <section className="py-20 lg:py-32 relative overflow-hidden bg-zinc-900">
       {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary-hover to-secondary" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-zinc-900 to-secondary/20" />
       
       {/* Pattern Overlay */}
       <div className="absolute inset-0 opacity-10">

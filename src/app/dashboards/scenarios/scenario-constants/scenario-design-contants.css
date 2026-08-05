@@ -1,0 +1,16 @@
+.table-first-column {
+    width: 290px;
+}
+
+.remove-button,
+.scenario-add-button {
+    font-size: 14px;
+    border: none;
+    color: white;
+    height: 32px;
+    padding: 2px 10px;
+}
+
+.remove-button {
+    background-color: rgb(218, 8, 165) !important;
+}

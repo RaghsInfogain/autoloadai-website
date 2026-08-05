@@ -1,0 +1,285 @@
+/* ============================================================================
+   CLIENT DASHBOARD SYSTEM - INTEGRATED WITH EXACT APPLICATION ROOT VARIABLES
+   ============================================================================ */
+
+/* Main Root Layout */
+.client-dashboard-root {
+  display: flex;
+  width: 100%;
+  /* height:100%; */
+/* height: calc(100vh - 64px); */
+  background-color: var(--db-bg-body);
+  color: var(--db-text-main);
+  gap: 16px;
+  /* padding: 8px; */
+  /* overflow: hidden; */
+  /* flex:1; */
+  /* min-height:0; */
+  box-sizing: border-box;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Sidebar Area Wrapper */
+/* .client-sidebar-wrapper {
+  width: 295px;
+  flex-shrink: 0;
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  background-color: var(--db-bg-sidebar);
+  border-radius: 8px;
+  height: 100%;
+  border: 1px solid var(--db-border);
+  overflow: hidden;
+} */
+ .client-sidebar-wrapper {
+  width: 295px;
+  /* flex-shrink: 0; */
+  
+
+  max-height: calc(100vh - 80px);
+  overflow: hidden !important;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--db-bg-sidebar);
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+
+  position:sticky;
+    top:70px;
+    align-self:flex-start;
+  /* left:0; */
+  
+  /* top: 0; */
+}
+
+/* Main Workspace Canvas */
+/* .client-main-workspace {
+  flex: 1;
+  display: flex;
+  height: 100%; 
+  overflow-y: auto;
+  flex-direction: column;
+  min-width: 0; 
+  gap: 16px;
+  scroll-behavior: smooth;
+} */
+ .client-main-workspace {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  min-height:0;
+
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+
+  padding-right: 8px;
+  /* padding-bottom: 20px; */
+}
+
+/* Custom Scrollbar for Main Workspace Only */
+.client-main-workspace::-webkit-scrollbar {
+  width: 6px;
+}
+
+.client-main-workspace::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.client-main-workspace::-webkit-scrollbar-thumb {
+  background: var(--db-border, rgba(255, 255, 255, 0.2));
+  border-radius: 4px;
+}
+
+.client-main-workspace::-webkit-scrollbar-thumb:hover {
+  background: var(--db-text-muted, #94a3b8);
+}
+
+/* ============================================================================
+   CARD PANELS SYSTEM
+   ============================================================================ */
+
+.client-card-panel {
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  /* height: calc(40vh); */
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Optional Mesh or Gradient Touch for Header Cards */
+.client-card-panel.client-card-gradient {
+  background: var(--card-grad-accent);
+}
+
+/* ============================================================================
+   LIVE INDICATOR BADGE & STATUS ELEMENTS
+   ============================================================================ */
+
+.client-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger);
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+}
+
+.client-live-dot {
+  height: 8px;
+  width: 8px;
+  background-color: var(--status-danger);
+  border-radius: 50%;
+  animation: clientBlink 1.2s infinite ease-in-out;
+  box-shadow: 0 0 6px var(--status-danger);
+}
+
+@keyframes clientBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+}
+
+/* ============================================================================
+   TABLE STYLING & ANTD DARK/LIGHT THEME SYNC
+   ============================================================================ */
+
+.client-dashboard-table {
+  width: 100%;
+}
+
+.client-dashboard-table .ant-table {
+  background: transparent !important;
+  color: var(--db-text-main) !important;
+}
+
+/* Table Header */
+.client-dashboard-table .ant-table-thead > tr > th {
+  background-color: var(--db-table-header) !important;
+  color: var(--db-text-main) !important;
+  border-bottom: 1px solid var(--db-border) !important;
+  font-weight: 600;
+}
+
+/* Table Body Cells */
+.client-dashboard-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--db-border) !important;
+  color: var(--db-text-main) !important;
+  background-color: transparent !important;
+}
+
+/* Table Row Hover State */
+.client-dashboard-table .ant-table-tbody > tr:hover > td {
+  background-color: var(--db-table-row-hover) !important;
+}
+
+/* Pagination Text Sync */
+.client-dashboard-table .ant-pagination {
+  color: var(--db-text-muted) !important;
+}
+
+.client-dashboard-table .ant-pagination-item-active {
+  border-color: var(--db-accent) !important;
+  background: var(--db-bg-selected) !important;
+}
+
+.client-dashboard-table .ant-pagination-item-active a {
+  color: var(--db-accent) !important;
+}
+
+/* ============================================================================
+   KPI & SUMMARY CARDS CUSTOM VARIATIONS (SUPPORTING YOUR VARIABLES)
+   ============================================================================ */
+
+.summary-card-blue {
+  background: var(--summary-blue-bg);
+  border: 1px solid var(--summary-blue-border);
+}
+
+.summary-card-green {
+  background: var(--summary-green-bg);
+  border: 1px solid var(--summary-green-border);
+}
+
+.summary-card-purple {
+  background: var(--summary-purple-bg);
+  border: 1px solid var(--summary-purple-border);
+}
+
+.summary-card-orange {
+  background: var(--summary-orange-bg);
+  border: 1px solid var(--summary-orange-border);
+}
+
+/* Text Muted Helper */
+.text-muted {
+  color: var(--db-text-muted) !important;
+}
+
+
+/* ============================================================================
+   CUSTOM SMOOTH SCROLLBAR FOR MAIN WORKSPACE
+   ============================================================================ */
+/* 
+.client-main-workspace::-webkit-scrollbar,
+.client-sidebar-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.client-main-workspace::-webkit-scrollbar-track,
+.client-sidebar-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.client-main-workspace::-webkit-scrollbar-thumb,
+.client-sidebar-wrapper::-webkit-scrollbar-thumb {
+  background: var(--db-border);
+  border-radius: 4px;
+}
+
+.client-main-workspace::-webkit-scrollbar-thumb:hover,
+.client-sidebar-wrapper::-webkit-scrollbar-thumb:hover {
+  background: var(--db-text-muted);
+} */
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================================ */
+
+@media screen and (max-width: 1024px) {
+  .client-dashboard-root {
+    flex-direction: column;
+  }
+
+  .client-sidebar-wrapper {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .client-dashboard-root {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  .client-card-panel {
+    padding: 12px 14px;
+  }
+}

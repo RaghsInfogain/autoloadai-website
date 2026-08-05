@@ -1,0 +1,47 @@
+.insight-panel-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.insights-alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.insight-alert-item {
+  border-radius: 6px;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+}
+
+.insight-alert-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-headline {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.alert-body-desc {
+  font-size: 11px;
+  margin: 4px 0 0 22px;
+  line-height: 1.4;
+}
+
+/* Colors configurations mapping exactly matching image_8e1ce3.jpg alerts profiles */
+.alert-danger { background: rgba(239, 68, 68, 0.04); border-color: #ef4444; }
+.alert-danger .alert-headline { color: #fca5a5; }
+.alert-danger .alert-body-desc { color: #f87171; }
+
+.alert-warning { background: rgba(245, 158, 11, 0.04); border-color: #f59e0b; }
+.alert-warning .alert-headline { color: #fde047; }
+.alert-warning .alert-body-desc { color: #eab308; }
+
+.alert-success { background: rgba(16, 185, 129, 0.04); border-color: #10b981; }
+.alert-success .alert-headline { color: #a7f3d0; }
+.alert-success .alert-body-desc { color: #34d399; }

@@ -1,0 +1,25 @@
+.monitoring-container {
+  /* display: flex;
+  align-items: center;
+  justify-items: center;
+  gap: 10px; */
+  width: 115px;
+}
+
+.monitoring-drawer .ant-drawer-body {
+  padding: 16px !important; /* reduce default spacing */
+}
+
+.monitoring-form .ant-form-item {
+  margin-bottom: 14px; /* tighter spacing */
+}
+
+.monitoring-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.cancel-btn {
+  margin-right: 8px;
+}

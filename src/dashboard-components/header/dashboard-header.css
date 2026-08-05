@@ -1,0 +1,601 @@
+/* Container Layout */
+/* .header{
+height:64px;
+background:var(--db-bg-sidebar);
+border-bottom:1px solid var(--db-border);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 24px;
+position:sticky;
+top:0;
+z-index:30;
+backdrop-filter:blur(20px);
+}
+
+.header-left{
+display:flex;
+align-items:center;
+gap:12px;
+flex:1;
+}
+
+.mobile-menu-btn{
+padding:8px;
+border-radius:8px;
+background:none;
+border:none;
+cursor:pointer;
+color:var(--db-text-muted);
+}
+
+.dashboard-controls{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.project-selector{
+height:36px;
+padding:0 12px;
+border-radius:8px;
+border:1px solid var(--db-border);
+background:transparent;
+color:var(--db-text-main);
+}
+
+.toggle-container{
+display:flex;
+border:1px solid var(--db-border);
+border-radius:8px;
+overflow:hidden;
+}
+
+.toggle-btn{
+display:flex;
+align-items:center;
+gap:6px;
+padding:6px 12px;
+font-size:12px;
+background:none;
+border:none;
+cursor:pointer;
+color:var(--db-text-muted);
+}
+
+.toggle-btn.active{
+background:var(--db-accent);
+color:white;
+}
+
+.search-box{
+position:relative;
+max-width:280px;
+}
+
+.search-icon{
+position:absolute;
+left:10px;
+top:50%;
+transform:translateY(-50%);
+}
+
+.search-input{
+padding:6px 10px 6px 30px;
+width:100%;
+border:1px solid var(--db-border);
+border-radius:8px;
+background:transparent;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.quick-btn{
+display:flex;
+align-items:center;
+gap:6px;
+padding:8px 14px;
+background:var(--db-accent);
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.quick-dropdown{
+position:absolute;
+right:0;
+margin-top:8px;
+width:200px;
+background:var(--db-bg-card);
+border:1px solid var(--db-border);
+border-radius:10px;
+padding:8px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+.quick-item{
+display:flex;
+align-items:center;
+gap:8px;
+padding:8px;
+border-radius:6px;
+text-decoration:none;
+color:var(--db-text-main);
+}
+
+.quick-item:hover{
+background:var(--db-menu-hover);
+}
+
+.theme-btn{
+padding:10px;
+border-radius:8px;
+border:1px solid var(--db-border);
+background:var(--db-bg-body);
+cursor:pointer;
+}
+
+.user-profile{
+display:flex;
+align-items:center;
+gap:10px;
+padding-left:12px;
+border-left:1px solid var(--db-border);
+}
+
+.avatar{
+width:36px;
+height:36px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--db-accent),purple);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+font-size:12px;
+}
+
+.user-text{
+display:flex;
+flex-direction:column;
+}
+
+.user-name{
+font-size:14px;
+font-weight:600;
+color:var(--db-text-main);
+}
+
+.user-role{
+font-size:10px;
+text-transform:uppercase;
+color:var(--db-text-muted);
+} */
+
+.header{
+height:60px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 20px;
+background:var(--db-bg-sidebar);
+border-bottom:1px solid var(--db-border);
+position:sticky;
+top:0;
+z-index:40;
+flex-wrap:nowrap; /* 🔥 important */
+}
+
+.header-left{
+display:flex;
+align-items:center;
+gap:12px;
+/* flex:1; */
+  min-width:0; /* 🔥 overflow fix */
+}
+
+/* .mobile-menu-btn{
+display:none;
+padding:8px;
+border-radius:8px;
+border:1px solid transparent;
+background:none;
+cursor:pointer;
+} */
+ .mobile-menu-btn{
+  display:none;
+  padding:8px;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:none;
+  cursor:pointer;
+  flex-shrink:0;
+}
+
+.mobile-menu-btn:hover{
+  border-color:var(--db-border);
+}
+
+/* .mobile-menu-btn:hover{
+border-color:var(--db-border);
+} */
+
+.dashboard-controls{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.project-selector{
+height:36px;
+padding:0 12px;
+border-radius:8px;
+border:1px solid transparent;
+background:var(--db-bg-body);
+color:var(--db-text-main);
+font-size:13px;
+cursor:pointer;
+}
+
+.project-selector:hover{
+border-color:var(--db-border);
+}
+
+.toggle-container{
+display:flex;
+border:1px solid var(--db-border);
+border-radius:8px;
+overflow:hidden;
+}
+
+.toggle-btn{
+display:flex;
+align-items:center;
+gap:6px;
+padding:6px 12px;
+font-size:12px;
+background:none;
+border:none;
+cursor:pointer;
+color:var(--db-text-muted);
+}
+
+.toggle-btn.active{
+background:var(--db-accent);
+color:white;
+}
+
+.release-selector
+ {
+  color: var(--db-text-main) !important;
+  font-size: 16px !important;
+    background-color: var(--db-bg-sidebar) !important;
+    border: 1px solid var(--db-border) !important;
+    border-radius: 8px !important;
+    /* height: 38px !important; */
+    transition: all .3s !important;
+}
+.release-selector .ant-dropdown-menu-item .ant-select-content{
+  color: var(--db-text-main) !important;
+}
+.release-selector .ant-select-selection-placeholder {
+  color: var(--db-text-main) !important;
+}
+
+.search-box{
+position:relative;
+width:240px;
+  transition:all 0.2s;
+  align-items: center;
+    width: 30%;
+/* color: var(--db-text-main) !important; */
+}
+
+.search-icon{
+position:absolute;
+left:10px;
+top:50%;
+transform:translateY(-50%);
+color:var(--db-text-muted);
+pointer-events:none;
+}
+
+.search-input{
+width:100%;
+padding:7px 10px 7px 32px;
+border-radius:8px;
+border:1px solid var(--db-accent);
+background:var(--db-bg-body);
+font-size:13px;
+color: var(--db-text-main) !important;
+}
+.search-input::placeholder {
+    color: var(--db-text-main) !important; /* Ya koi bhi specific color jaise #a78bfa */
+    opacity: 1; /* Firefox ke liye */
+background:var(--db-bg-body);
+}
+
+/* .search-input{ 
+border:3px solid var(--db-border);
+transition:border-color 0.2s;
+} */
+
+.search-box .ant-input-outlined:hover{
+border:2px solid var(--db-border)!important;
+transition: border-color 0.2s;
+box-shadow: 0 0 15px var(--db-border);
+border-radius: 9px;
+background-color:var(--db-bg-body) !important;
+}
+
+.header-right{
+display:flex;
+align-items:center;
+gap:14px;
+  flex-shrink:0; /* 🔥 prevent shrink */
+}
+
+/* .quick-actions{
+position:relative;
+} */
+
+.quick-btn{
+display:flex;
+align-items:center;
+gap:6px;
+padding:8px 14px;
+background:var(--db-accent);
+color:white;
+border-radius:8px;
+border:1px solid transparent;
+font-size:13px;
+cursor:pointer;
+}
+
+.quick-btn:hover{
+opacity:.9;
+}
+.custom-quick-dropdown .ant-dropdown-menu-css-var{
+    /* Background hamesha Card ya Sidebar wala hona chahiye */
+    background-color: var(--db-bg-card) !important; 
+    border: 2px solid var(--db-border) !important; 
+    border-radius: 8px;
+    padding: 8px !important;
+}
+
+.custom-quick-dropdown .ant-dropdown-menu-item {
+    transition: all 0.2s ease;
+}
+
+/* Hover karne par halka highlight */
+.custom-quick-dropdown .ant-dropdown-menu-item:hover {
+    background-color: var(--db-bg-selected) !important;
+}
+
+.custom-quick-dropdown .ant-dropdown-menu-item span {
+    /* Text color main white/dark hona chahiye */
+    color: var(--db-text-main) !important;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.quick-item-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    /* Link ka color main text variable se uthao */
+    color: var(--db-text-main);
+    text-decoration: none;
+    width: 100%;
+}
+/* .quick-dropdown{
+position:absolute;
+right:0;
+top:110%;
+width:200px;
+background:var(--db-bg-card);
+border:1px solid var(--db-border);
+border-radius:10px;
+padding:6px;
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+} */
+
+/* .quick-item{
+display:flex;
+align-items:center;
+gap:8px;
+padding:8px;
+border-radius:6px;
+font-size:13px;
+text-decoration:none;
+color:var(--db-text-main);
+}
+
+.quick-item:hover{
+background:var(--db-menu-hover);
+} */
+
+.theme-btn{
+padding:9px;
+border-radius:8px;
+border:1px solid transparent;
+background:var(--db-bg-body);
+cursor:pointer;
+}
+
+.theme-btn:hover{
+border-color:var(--db-accent);
+}
+.user-dropdown .ant-dropdown-menu-css-var{
+    /* Background hamesha Card ya Sidebar wala hona chahiye */
+    background-color: var(--db-bg-body) !important; 
+    border: 2px solid var(--db-border) !important;
+    color: var(--db-text-main);
+}
+
+.user-dropdown .ant-dropdown-menu-item {
+    transition: all 0.2s ease;
+}
+
+.user-dropdown .ant-dropdown-menu-item:hover {
+    background-color: var(--db-bg-selected) !important;
+}
+.user-dropdown .ant-dropdown-menu-item span {
+    /* Text color main white/dark hona chahiye */
+    color: var(--db-text-main);
+    font-size: 14px;
+    font-weight: 500;
+}
+.user-profile{
+display:flex;
+align-items:center;
+gap:10px;
+color: var(--db-text-main);
+padding-left:12px;
+border-left:1px solid var(--db-border);
+}
+
+.avatar{
+width:36px;
+height:36px;
+border-radius:50%;
+background:linear-gradient(135deg,var(--db-accent),purple);
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-size:14px;
+font-weight:bold;
+}
+
+.user-text{
+display:flex;
+flex-direction:column;
+}
+
+.user-name{
+  margin: 0;
+font-size:13px;
+font-weight:600;
+}   
+
+.user-role{
+  margin: 0;
+font-size:12px;
+font-weight: 500;
+color:var(--db-accent);
+background-color: rgba(0, 255, 255, 0.21);
+padding: 2px 6px;
+border-radius: 8px;
+/* text-transform:uppercase; */
+}
+
+/* ---------- TABLET ---------- */
+
+@media (max-width:1024px){
+
+  .search-box{
+    width:160px;
+  }
+
+}
+/* ================= MOBILE PERFECT LAYOUT ================= */
+
+@media (max-width:768px){
+
+  /* 🔥 HEADER WRAP */
+  .header{
+    flex-wrap:wrap;
+    height:auto;
+    padding:10px 12px;
+    gap:10px;
+  }
+
+  /* 🔥 TOP ROW */
+  .header-left{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  /* 🔥 MENU BUTTON ALWAYS VISIBLE */
+  .mobile-menu-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    background:var(--db-bg-body);
+    border:1px solid var(--db-border);
+  }
+
+  /* 🔥 RIGHT SECTION COMPACT */
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  /* 🔥 USER TEXT HIDE */
+  .user-text{
+    display:none;
+  }
+
+  /* 🔥 SECOND ROW (CONTROLS) */
+  .dashboard-controls{
+    width:100%;
+    display:grid;
+    grid-template-columns: 1fr 1fr; /* 2 column layout */
+    gap:8px;
+    margin-top:6px;
+  }
+
+  /* 🔥 PROJECT SELECTOR FULL */
+  .project-selector{
+    width:100%;
+  }
+
+  /* 🔥 TOGGLE FULL */
+  .toggle-container{
+    width:100%;
+    justify-content:space-between;
+  }
+
+  /* 🔥 SEARCH FULL WIDTH */
+  .search-box{
+    grid-column: span 2; /* full row */
+    width:100%;
+  }
+
+  /* 🔥 SEARCH INPUT STYLE */
+  .search-input{
+    width:100%;
+  }
+
+  /* 🔥 QUICK BUTTON COMPACT */
+  .quick-btn{
+    padding:6px 10px;
+    font-size:12px;
+  }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width:480px){
+
+  .dashboard-controls{
+    grid-template-columns: 1fr; /* single column */
+  }
+
+  .search-box{
+    grid-column: span 1;
+  }
+
+}

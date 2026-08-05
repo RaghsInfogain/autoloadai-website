@@ -1,0 +1,128 @@
+/* --- Root Variables for Glow Neon Teal --- */
+/* :root {
+  --db-bg-card: #111c44;
+  --db-border: #1a234a;
+  --db-accent: #00bcd4;          
+  --db-accent-glow: rgba(0, 188, 212, 0.25); 
+  --db-text-main: #ffffff;
+  --db-text-muted: #8f9bba;
+} */
+
+/* --- Card Styling --- */
+.scenario-design-card-content {
+    /* height: 50vh; */
+  background-color: var(--db-bg-card) !important;
+  /* border: 1px solid var(--db-border) !important; */
+  border-radius: 12px !important;
+  /* box-shadow: 0 2px 15px var(--db-border) !important; */
+  overflow: hidden;
+  height: auto;
+  transition: all 0.3s ease;
+}
+.scenario-design-card-content .ant-card-body {
+    background-color: var(--db-bg-body);
+}
+/* .scenario-design-card-content .ant-card-body:hover {
+    background-color: var(--db-bg-body);
+} */
+/* Card hover par halka sa teal aura */
+.scenario-design-card-content:hover {
+  border-color: rgba(0, 188, 212, 0.4) !important;
+  box-shadow: 0 0 15px var(--db-accent-glow) !important;
+}
+
+/* --- Table Container --- */
+.scenrio-design-table-container {
+  width: 100%;
+  background: var(--db-bg-body);
+}
+
+/* AntD Table Overrides */
+.scenrio-design-table-container .ant-table {
+  background: transparent !important;
+  color: var(--db-text-main) !important;
+}
+.scenrio-design-table-container .ant-table-body .ant-table-tbody :hover {
+  /* background: var(--db-bg-body) !important; */
+  color: var(--db-text-main) !important;
+}
+
+/* Table Header (Glow Effect) */
+.scenrio-design-table-container .ant-table-thead > tr > th {
+  background: rgba(0, 188, 212, 0.05) !important; /* Tint effect */
+  color: var(--db-text-main) !important; /* Neon Teal Text */
+  border-bottom: none;
+  /* text-transform: uppercase; */
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 12px 16px !important;
+  text-shadow: 0 0 5px var(--db-accent-glow); /* Glowing Text */
+}
+.scenrio-design-table-container .ant-table-tbody:hover{
+    background: var(--db-bg-body) !important;
+}
+.scenrio-design-table-container .ant-table-tbody, .ant-table-cell{
+    background: var(--db-bg-body) !important;
+    color: var(--db-text-main) !important;
+}
+/* Table Rows */
+.scenrio-design-table-container .ant-table-tbody > tr > td {
+  /* background: transparent !important; */
+  border-bottom: .1px solid var(--db-border) !important;
+  color: var(--db-text-main) !important;
+  /* padding: 10px 16px !important; */
+}
+
+/* Row Hover Glow */
+.scenrio-design-table-container .ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.02) !important;
+}
+
+/* --- Specific Table Type Colors (Tints) --- */
+.script-table .ant-table-thead > tr > th {
+  /* background: rgba(167, 139, 250, 0.08) !important;  */
+  /* border-bottom-color: #a78bfa !important; */
+  color: var(--db-text-main) !important;
+}
+
+.location-table .ant-table-thead > tr > th {
+  background: rgba(0, 188, 212, 0.08) !important; /* Teal Tint */
+  border-bottom-color: var(--db-accent) !important;
+}
+
+/* --- Custom Add Button (Glow Button) --- */
+.scenario-add-button {
+  background: rgba(0, 188, 212, 0.1) !important;
+  border: 1px solid var(--db-accent) !important;
+  color: var(--db-accent) !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  transition: all 0.3s !important;
+  box-shadow: 0 0 5px var(--db-accent-glow);
+}
+
+.scenario-add-button:hover {
+  background: var(--db-accent) !important;
+  color: #000 !important;
+  box-shadow: 0 0 15px var(--db-accent) !important;
+}
+
+/* --- Empty/Loading State --- */
+.ant-table-placeholder .ant-empty-description {
+  color: var(--db-text-muted) !important;
+}
+
+.ant-spin-dot-item {
+  background-color: var(--db-accent) !important;
+}
+
+/* Mobile Responsiveness Fix */
+@media (max-width: 768px) {
+  .scenrio-design-table-container {
+    overflow-x: auto;
+  }
+  .scenario-design-card-content {
+    margin-bottom: 16px;
+  }
+}

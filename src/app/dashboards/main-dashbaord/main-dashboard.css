@@ -1,0 +1,121 @@
+/* ==========================================
+   PURE PAGE DASHBOARD CONTENT STYLES
+   ========================================== */
+.dashboard-page-container {
+  width: 100%;
+  background-color: var(--db-bg-body, var(--background-dark));
+  min-height: 100vh;
+}
+
+/* Header & Tabs Row */
+.dashboard-top-nav {
+  background: var(--db-bg-card);
+  border-bottom: 1px solid var(--db-border);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left-tabs {
+  display: flex;
+  align-items: center;
+}
+
+/* 4 Navigation Tabs */
+.dashboard-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--db-bg-sidebar);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--db-border);
+}
+
+.tab-item {
+  background: transparent;
+  border: none;
+  color: var(--db-text-muted);
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-item:hover {
+  color: var(--db-text-main);
+}
+
+.tab-item.active {
+  background: var(--db-bg-card);
+  color: var(--secondary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Actions Right */
+.header-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.live-monitor-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--status-danger-bg);
+  border: 1px solid var(--accent-red);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-red);
+}
+
+.btn-header-action {
+  background: var(--db-bg-sidebar) !important;
+  border-color: var(--db-border) !important;
+  color: var(--db-text-main) !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+}
+
+.btn-new-test {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px var(--db-accent-glow) !important;
+}
+
+/* Breadcrumb Bar */
+.dashboard-breadcrumb-bar {
+  padding: 12px 24px;
+  background: var(--db-bg-sidebar);
+  border-bottom: 1px solid var(--db-border);
+}
+
+.dashboard-breadcrumb-bar .ant-breadcrumb-link {
+  color: var(--db-text-main) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Content Body */
+.dashboard-content-body {
+  padding: 24px;
+}
+
+.placeholder-card {
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  border-radius: 12px;
+  padding: 60px;
+  text-align: center;
+  color: var(--db-text-muted);
+  font-size: 16px;
+  font-weight: 600;
+}

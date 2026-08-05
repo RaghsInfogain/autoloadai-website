@@ -1,0 +1,299 @@
+/* .scenario-design-content{
+    gap: 2%;
+    height: calc(100vh - 64px);
+    width: 100%;
+    display: flex;
+
+}
+.scenario-design-main-content{
+    overflow: scroll;
+} */
+
+/* ================= ROOT LAYOUT ================= */
+
+.scenario-design-content {
+  display: flex;
+  height: calc(100vh - 90px);
+  width: 100%;
+  gap: 16px;
+  background: var(--db-bg-body);
+  color: var(--db-text-main);
+  transition: all 0.3s ease;
+}
+
+/* ================= SIDEBAR ================= */
+
+.scenario-left-sidebar {
+  width: 20%;
+  background: var(--db-bg-sidebar);
+  border-right: 1px solid var(--db-border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 0 0 transparent;
+  transition: all 0.3s ease;
+}
+
+/* ================= MAIN CONTENT ================= */
+
+.scenario-design-main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 6px;
+}
+
+/* ================= HEADER ================= */
+
+.scenario-design-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--db-accent);
+  border-radius: 15px;
+  box-shadow: 0 0 20px var(--db-accent-glow);
+  margin-bottom: 16px;  
+
+}
+.scenario-header-left{
+  display: flex;
+   flex-direction: column;
+}
+.scenario-header-title{
+  color: var(--db-text-main);
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.scenario-header-title h2 {
+  color: var(--db-text-main); /* Jo aapka default white/gray hai */
+  transition: all 0.3s ease-in-out;
+  margin: 0;
+}
+
+/* 2. Hover state: Jab mouse PURE header area (.scenario-design-header) par ho */
+.scenario-design-header:hover .scenario-header-title h2 {
+  color: var(--sb-active-color) !important; /* Aapka purple/accent color */
+}
+.layers-outlined-scenario{
+  color: var(--sb-active-color);
+  font-size: 20px;
+  padding: 5px;
+  width: fit-content;
+  background-color: rgb(168 85 247 / 0.2);
+  border-radius: 6px;
+}
+/* ================= BUTTON ================= */
+
+.scenario-save-button {
+  background: var(--db-accent);
+  border: none;
+  box-shadow: 0 0 10px var(--db-accent-glow);
+  transition: all 0.25s ease;
+}
+
+.scenario-save-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px var(--db-accent-glow);
+}
+
+/* ================= CARDS ================= */
+
+.scenario-design-content-card {
+    display: flex;
+    width: 100%;
+    height: calc(50vh - 94px);
+  background: var(--db-bg-card);
+  border-radius: 16px;
+  justify-content: space-between;
+  padding: 0 10px;
+  box-shadow: 0 4px 20px var(--db-border) !important;
+  transition: all 0.3s ease;
+}
+.scenario-design-script-table-conten{
+    width:49.5%;
+}
+.scenario-design-tab-container .ant-tabs-nav-list{
+  width: 50% !important;
+  /* display: flex !important; */
+
+}
+.scenario-design-tab-container .ant-tabs-tab{
+font-size: 16px;
+font-weight: 600;
+color: var(--db-text-main);
+}
+ 
+.ant-tabs-nav .ant-tabs-tab {
+  color: var(--db-text-main);
+}
+.ant-tabs-nav .ant-tabs-tab:hover {
+  color: var(--db-text-main);
+}
+.ant-tabs-tab-active .ant-tabs-tab-btn{
+  color: var(--db-accent) !important;
+}
+.scenario-design-tab-container .ant-tabs-nav{
+  margin: 0 !important;
+  color: var(--db-text-main);
+}
+.scenario-design-tab-container .ant-tabs-nav .ant-tabs-nav-wrap{
+  height:40px !important;
+}
+.scenario-design-tab-container .ant-tabs-tab{
+  flex: 1 !important;
+  justify-content:space-between !important;
+  margin: 0 !important; /* Extra gaps hatane ke liye */
+  padding: 12px 0 !important;
+  transition: all 0.3s ease;
+}
+.dashboard-wrapper.dark .scenario-design-content-card {
+  box-shadow: 0 0 25px rgba(0, 188, 212, 0.08);
+}
+
+/* ================= TABLE SECTION ================= */
+
+.script-table-heading {
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 600;
+  /* margin-bottom: 10px; */
+  color: var(--db-text-main);
+}
+
+/* ================= TABS ================= */
+
+/* .ant-tabs {
+  color: var(--db-text-main);
+} */
+ .scenario-setting{
+    width: 49.5%;
+ }
+.scenario-setting .ant-tabs-nav .ant-tabs-tab {
+  color: var(--db-text-main);
+}
+.scenario-setting .ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: var(--db-border) !important;
+}
+
+.scenario-setting .ant-tabs-nav-list {
+  width: 100% !important;
+  display: flex !important;
+}
+
+/* 2. Har ek individual tab ko barabar ka hissa (flex: 1) do */
+.scenario-setting .ant-tabs-tab {
+  flex: 1 !important;
+  justify-content: center !important; /* Text center mein rahega */
+  margin: 0 !important; /* Extra gaps hatane ke liye */
+  padding: 12px 0 !important;
+  transition: all 0.3s ease;
+}
+.scenario-setting .ant-tabs-nav{
+    margin-bottom: 0;
+}
+.ant-tabs-ink-bar {
+  background: var(--db-accent,) !important;
+  height: 4px !important;
+  box-shadow: var(--db-accent-glow); /* Isse wo select hone pe chamkegi */
+}
+
+.script-table{
+    height: calc(50vh - 155px);
+}
+/* .ant-tabs-tab-active {
+  color: var(--db-accent) !important;
+} */
+
+/* .ant-tabs-ink-bar {
+  background: var(--db-accent);
+  height: 3px;
+  border-radius: 2px;
+} */
+
+/* ================= GRAPH CONTAINER ================= */
+
+.scenario-design-tab-container {
+  margin-top: 16px;
+  background: var(--db-bg-card);
+  height:calc(50vh - 94px);
+  border-radius: 16px;
+  padding: 0 10px;
+  border: 1px solid var(--db-border);
+}
+
+/* ================= TABLE CUSTOM LOOK ================= */
+
+.ant-table {
+  background: transparent !important;
+  color: var(--db-text-main);
+}
+
+.ant-table-thead > tr > th {
+  background: transparent !important;
+  color: var(--db-text-muted);
+  border-bottom: 1px solid var(--db-border);
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--db-border);
+}
+
+/* .ant-table-tbody > tr:hover > td {
+  background: var(--db-menu-hover) !important;
+} */
+
+/* ================= SCROLLBAR ================= */
+
+.scenario-design-main-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scenario-design-main-content::-webkit-scrollbar-thumb {
+  background: var(--db-accent);
+  border-radius: 10px;
+}
+
+/* ================= GLOW EFFECT (DARK MODE ONLY) ================= */
+
+.dashboard-wrapper.dark .scenario-left-sidebar {
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.05);
+}
+
+.dashboard-wrapper.dark .scenario-design-tab-container {
+  box-shadow: 0 0 20px rgba(0, 188, 212, 0.08);
+}
+
+/* ================= HOVER EFFECTS ================= */
+
+.scenario-design-content-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+  /* .scenario-left-sidebar {
+    display: none;
+  } */
+
+  .scenario-design-main-content {
+    padding: 10px;
+  }
+}
+
+.scenario-name-inputs{
+  color: var(--db-text-main);
+  background-color: var(--db-bg-card);
+  border: 1px solid var(--db-accent);
+  /* width: 25%; */
+}
+.scenario-name-inputs::placeholder{
+  color: var(--db-text-main) !important;
+}
+
+.scenario-name-inputs:hover, .scenario-name-inputs:focus {
+  border-color: var(--db-accent) !important;  
+  background-color: var(--db-bg-card) !important;
+  box-shadow: 0 0 8px var(--db-accent-glow) !important;
+}

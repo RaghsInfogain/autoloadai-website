@@ -1,0 +1,324 @@
+/* .vitals-card{
+  min-height:420px;
+}
+
+.vitals-title{
+  font-size:18px;
+  font-weight:700;
+  color:white;
+  margin-bottom:24px;
+}
+
+.vitals-grid{
+  display:grid;
+  grid-template-columns:
+  repeat(2,1fr);
+
+  gap:18px;
+} */
+
+/* .vital-item{
+  padding:18px;
+
+  border-radius:18px;
+
+  background:
+    rgba(255,255,255,.03);
+
+  border:
+    1px solid
+    rgba(255,255,255,.06);
+} */
+
+/* 
+.vital-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  margin-bottom:12px;
+
+  color:#cbd5e1;
+
+  font-size:13px;
+  font-weight:700;
+}
+
+.pass{
+  color:#22c55e;
+}
+
+.fail{
+  color:#ef4444;
+}
+
+.vital-value{
+  font-size:28px;
+  font-weight:800;
+  color:white;
+}
+
+.vital-target{
+  margin-top:6px;
+
+  color:#94a3b8;
+
+  font-size:12px;
+}
+
+.vital-progress{
+  margin-top:18px;
+
+  height:8px;
+
+  border-radius:20px;
+
+  overflow:hidden;
+
+  background:
+    rgba(255,255,255,.08);
+}
+
+.vital-progress-fill{
+  height:100%;
+  border-radius:20px;
+
+  transition:.4s;
+}
+
+.vital-gauge{
+  margin-top:14px;
+  display:flex;
+  justify-content:center;
+}
+
+.gauge-circle{
+  width:72px;
+  height:72px;
+
+  border-radius:50%;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  position:relative;
+
+  font-size:14px;
+  font-weight:700;
+
+  backdrop-filter:blur(10px);
+
+  transition:.3s ease;
+}
+
+.gauge-circle:hover{
+  transform:scale(1.05);
+}
+
+.gauge-circle.success{
+  background:
+    conic-gradient(
+      #22c55e 0deg,
+      #22c55e 280deg,
+      rgba(255,255,255,.08) 280deg
+    );
+
+  box-shadow:
+    0 0 20px rgba(34,197,94,.35);
+}
+
+.gauge-circle.danger{
+  background:
+    conic-gradient(
+      #ef4444 0deg,
+      #ef4444 220deg,
+      rgba(255,255,255,.08) 220deg
+    );
+
+  box-shadow:
+    0 0 20px rgba(239,68,68,.35);
+}
+
+.gauge-circle::before{
+  content:"";
+
+  position:absolute;
+
+  inset:8px;
+
+  border-radius:50%;
+
+  background:#0f172a;
+}
+
+.gauge-circle span{
+  position:relative;
+  z-index:2;
+  color:white;
+} */
+/* 
+.radar-chart-card {
+  background: #0b1329;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.radar-wrapper {
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.radar-chart-card .recharts-responsive-container {
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+} */
+
+.vitals-master-right-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* --- Top Category Pills Alignment Layout --- */
+.top-categories-pills-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.category-pill-card {
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill-meta-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.pill-label {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.pill-score-val {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.total-sub {
+  font-size: 10px;
+  color: #475569;
+}
+
+/* --- Core Web Vitals Box Styles --- */
+.core-vitals-container-box {
+  background: #0b1120;
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.vitals-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.vitals-box-title {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.view-all-btn {
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --- 6 Items Cards Sub-Grid System --- */
+.vitals-cards-six-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.vital-micro-box {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.vital-micro-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.vital-micro-name {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.vital-micro-value {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.vital-micro-status {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Track Lines */
+.vital-micro-track {
+  height: 3px;
+  background: #1e293b;
+  border-radius: 2px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.vital-micro-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+/* --- Status Color Direct Syncs matching Mockup --- */
+.poor-red { color: #ef4444 !important; }
+.vital-micro-fill.poor-red { background-color: #ef4444; width: 30%; }
+
+.need-amber { color: #f59e0b !important; }
+.vital-micro-fill.need-amber { background-color: #f59e0b; width: 60%; }
+
+.good-green { color: #10b981 !important; }
+.vital-micro-fill.good-green { background-color: #10b981; width: 100%; }

@@ -1,0 +1,81 @@
+.radar-card-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+}
+
+/* Chart frame container matching SLA setup sizing */
+.radar-chart-frame {
+  width: 100%;
+  height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* --- Legend Row Layout --- */
+.radar-legend-footer {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #131c2e;
+}
+
+.radar-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radar-legend-line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+.radar-legend-line.line-purple { background-color: #6366f1; }
+.radar-legend-line.line-dashed { border-top: 2px dashed #475569; }
+
+.radar-legend-txt {
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* --- Premium Tooltip Popup UI --- */
+.radar-custom-tooltip {
+  background-color: #0b1329 !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 6px;
+  padding: 10px 14px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+}
+
+.radar-tooltip-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.radar-tooltip-divider {
+  height: 1px;
+  background-color: #1e293b;
+  margin: 6px 0;
+}
+
+.radar-tooltip-value, .radar-tooltip-status {
+  font-size: 11px;
+  color: #94a3b8;
+  margin: 4px 0 0 0;
+}
+.radar-legend-line.line-dashed-red {
+  border-top: 2px dashed #ef4444;
+}
+
+.highlight-neon { color: #38bdf8; font-weight: 700; }
+.txt-good { color: #10b981; font-weight: 600; }
+.txt-poor { color: #ef4444; font-weight: 600; }

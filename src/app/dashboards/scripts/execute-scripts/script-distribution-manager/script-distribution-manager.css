@@ -1,0 +1,198 @@
+/* Container Box */
+.distribution-container {
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Header Section */
+.dist-header-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.distribution-title {
+  color: var(--db-text-main);
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.info-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.dist-badge {
+  background: var(--db-bg-selected);
+  color: var(--db-accent);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--db-border);
+}
+
+/* Table Header Row */
+.dist-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--db-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 4px;
+}
+
+/* Row Styling */
+.dist-row-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--db-bg-body);
+  border: 1px solid var(--db-border);
+  transition: border-color 0.2s ease;
+}
+
+.dist-row-container.row-has-error {
+  border-color: rgba(255, 77, 79, 0.4);
+}
+
+/* Form Controls Column Layout */
+.col-type {
+  width: 100px;
+}
+
+.col-flex-main {
+  flex: 1;
+}
+
+.col-percent {
+  width: 90px;
+}
+
+.col-action {
+  width: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Dropdowns & Inputs */
+.dist-select,
+.dist-input {
+  width: 100%;
+  height: 32px;
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  color: var(--db-text-main);
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 12px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.dist-select:focus,
+.dist-input:focus {
+  border-color: var(--db-accent);
+}
+
+.dist-select option {
+  background: var(--db-bg-card);
+  color: var(--db-text-main);
+}
+
+.input-invalid {
+  border-color: var(--status-danger) !important;
+}
+
+/* Percentage Input Wrapper */
+.percent-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.percent-wrapper .dist-input {
+  padding-right: 20px;
+}
+
+.percent-symbol {
+  position: absolute;
+  right: 8px;
+  color: var(--db-text-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+/* Action Delete Button */
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--db-text-muted);
+  font-size: 18px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  transition: all 0.2s;
+}
+
+.delete-btn:hover {
+  color: var(--status-danger);
+  background: rgba(255, 77, 79, 0.1);
+}
+
+/* Footer Section */
+.dist-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--db-border);
+}
+
+.add-lg-btn {
+  background: transparent;
+  border: 1px dashed var(--db-accent);
+  color: var(--db-accent);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-lg-btn:hover {
+  background: var(--db-accent-glow);
+}
+
+/* Status Indicators */
+.total-status {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-valid {
+  color: var(--status-success);
+}
+
+.status-invalid {
+  color: var(--status-danger);
+}

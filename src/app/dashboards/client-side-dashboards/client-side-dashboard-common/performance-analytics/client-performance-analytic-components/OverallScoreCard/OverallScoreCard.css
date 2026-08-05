@@ -1,0 +1,106 @@
+/* .overall-score-card{
+  min-height:420px;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+
+.overall-title{
+  font-size:16px;
+  font-weight:700;
+  color:#cbd5e1;
+  margin-bottom:30px;
+}
+
+.score-circle{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.score-number{
+  font-size:48px;
+  font-weight:800;
+  color:white;
+  line-height:1;
+}
+
+.score-grade{
+  font-size:18px;
+  margin-top:8px;
+  font-weight:700;
+}
+
+.score-footer{
+  margin-top:30px;
+}
+
+.score-status{
+  font-size:18px;
+  font-weight:700;
+} */
+
+.overall-score-card-container {
+  background: #0b1329;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 260px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.card-mini-title {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  align-self: flex-start;
+  margin: 0;
+}
+
+.gauge-wrapper {
+  margin: 15px 0;
+}
+
+.gauge-internal-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.gauge-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.gauge-total {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.status-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Ant Design Dashboard Arc Correction override */
+.overall-score-card-container .ant-progress-dashboard-trail {
+  stroke-linecap: round !important;
+}

@@ -1,0 +1,232 @@
+/* Full release-management.css placeholder with themed sections */
+
+
+/* ==========================================================
+   PAGE
+========================================================== */
+.release-id-contents {
+    padding: 24px;
+    background: var(--db-bg-body);
+    min-height: 100vh
+}
+
+.release-id-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px 24px;
+    background: var(--card-grad-primary);
+    border: 1px solid var(--db-border);
+    border-radius: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08)
+}
+
+.header-title {
+    display: flex;
+    flex-direction: column
+}
+
+.header-title span {
+    font-size: 28px;
+    font-weight: 800;
+    background: var(--progress-grad-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent
+}
+
+.header-title::after {
+    content: "Manage releases for your project";
+    margin-top: 6px;
+    color: var(--db-text-muted);
+    font-size: 14px
+}
+
+.release-header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap
+}
+
+.release-header-right .ant-input-affix-wrapper,
+.release-header-right>.ant-input {
+    width: 340px;
+    height: 48px;
+    border-radius: 14px;
+    border: 1px solid var(--db-border);
+    background: var(--db-bg-card);
+    color: var(--db-text-main)
+}
+
+.release-header-right .ant-input {
+    background: transparent
+}
+
+.release-header-right .ant-input::placeholder {
+    color: var(--db-text-muted)
+}
+
+.release-header-right .ant-input:hover,
+.release-header-right .ant-input-affix-wrapper:hover {
+    border-color: var(--db-accent) !important
+}
+
+.release-header-right .ant-input:focus,
+.release-header-right .ant-input-affix-wrapper-focused {
+    border-color: var(--db-accent) !important;
+    box-shadow: 0 0 0 3px var(--db-accent-glow) !important
+}
+
+.release-header-right .ant-btn {
+    height: 48px;
+    border-radius: 14px;
+    font-weight: 700;
+    background: var(--progress-grad-accent) !important;
+    border: none
+}
+
+/* CARD/TABLE */
+.release-id-body {
+    background: var(--db-bg-card) !important;
+    border: 1px solid var(--db-border) !important;
+    border-radius: 18px !important;
+    overflow: hidden
+}
+
+.table-content .ant-table {
+    background: transparent
+}
+
+.table-content .ant-table-thead>tr>th {
+    background: var(--card-grad-accent) !important;
+    color: var(--db-text-main) !important;
+    font-weight: 700;
+    border-bottom: 1px solid var(--db-border) !important
+}
+
+.table-content .ant-table-tbody>tr>td {
+    background: var(--db-bg-card);
+    color: var(--db-text-main);
+    border-bottom: 1px solid var(--db-border) !important;
+    padding: 14px 16px
+}
+
+.table-content .ant-table-tbody>tr:hover>td {
+    background: var(--db-table-row-hover) !important
+}
+
+.action-button {
+    display: flex;
+    justify-content: center;
+    gap: 8px
+}
+
+.action-button .ant-btn {
+    border-radius: 10px
+}
+
+.ant-pagination {
+    padding: 16px
+}
+
+/* DRAWER */
+.create-release-drawer .ant-drawer-content,
+.create-release-drawer .ant-drawer-header {
+    background: var(--db-bg-card)
+}
+
+.create-release-drawer .ant-drawer-header {
+    border-bottom: 1px solid var(--db-border)
+}
+
+.create-release-drawer .ant-drawer-title {
+    color: var(--db-text-main);
+    font-size: 20px;
+    font-weight: 700
+}
+
+.release-drawer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 10px
+}
+
+.drawer-form-field {
+    display: flex;
+    flex-direction: column
+}
+
+.drawer-form-field label {
+    margin-bottom: 8px;
+    color: var(--db-text-main);
+    font-weight: 600
+}
+
+.drawer-form-field .ant-input {
+    height: 46px;
+    border-radius: 12px;
+    background: var(--db-bg-body);
+    border: 1px solid var(--db-border);
+    color: var(--db-text-main)
+}
+
+.drawer-form-field .ant-input:hover,
+.drawer-form-field .ant-input:focus,
+.drawer-form-field .ant-input-focused {
+    border-color: var(--db-accent) !important;
+    box-shadow: 0 0 0 3px var(--db-accent-glow) !important
+}
+
+.error-message {
+    margin-top: 6px;
+    color: var(--status-danger);
+    font-size: 13px
+}
+
+.create-release-btn {
+    width: 100%;
+    height: 46px;
+    margin-top: 28px;
+    border: none;
+    border-radius: 12px;
+    background: var(--progress-grad-accent) !important;
+    font-weight: 700
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+    .release-id-contents {
+        padding: 14px
+    }
+
+    .release-id-header {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+    .header-title {
+        text-align: center
+    }
+
+    .header-title span {
+        font-size: 24px
+    }
+
+    .release-header-right {
+        flex-direction: column
+    }
+
+    .release-header-right>.ant-input,
+    .release-header-right .ant-input-affix-wrapper,
+    .release-header-right .ant-btn {
+        width: 100%
+    }
+
+    .table-content {
+        overflow: auto
+    }
+}   
