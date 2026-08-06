@@ -2247,35 +2247,59 @@ function ScriptEditorInner() {
   }, [scriptViewDataSource, pageNavDataSource, selectedValue]);
 
   // Fetch Data
-  const getUiFlowScriptById = useCallback((targetId: string) => {
-    setLoading(true);
+  // const getUiFlowScriptById = useCallback((targetId: string) => {
+  //   setLoading(true);
+  //   const projectId = getProjectId();
+  //   const url = END_POINTS.GET_ALL__PERF_BOT_SCRIPT_API;
+  //   axios.get(`${url}/${projectId}/${targetId}`)
+  //     .then((res:any) => {
+  //       if (res?.data?.data) {
+  //         const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
+  //           ...item,
+  //           key: item.id || idx + 1
+  //         }));
+  //         setScriptViewDataSource(dataWithKeys);
+  //       } else {
+  //         setScriptViewDataSource([]);
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error loading UI Flow Steps:", err);
+  //       setScriptViewDataSource([]);
+  //     })
+  //     .finally(() => setLoading(false));
+  // }, []);
+
+  const getUiFlowScriptById = useCallback(async (targetId: string) => {
+  setLoading(true);
+  try {
     const projectId = getProjectId();
     const url = END_POINTS.GET_ALL__PERF_BOT_SCRIPT_API;
-    axios.get(`${url}/${projectId}/${targetId}`)
-      .then((res:any) => {
-        if (res?.data?.data) {
-          const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
-            ...item,
-            key: item.id || idx + 1
-          }));
-          setScriptViewDataSource(dataWithKeys);
-        } else {
-          setScriptViewDataSource([]);
-        }
-      })
-      .catch((err) => {
-        console.error("Error loading UI Flow Steps:", err);
-        setScriptViewDataSource([]);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+    const res = await axios.get(`${url}/${projectId}/${targetId}`);
+
+    if (res?.data?.data) {
+      const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
+        ...item,
+        key: item.id || idx + 1
+      }));
+      setScriptViewDataSource(dataWithKeys);
+    } else {
+      setScriptViewDataSource([]);
+    }
+  } catch (err) {
+    console.error("Error loading UI Flow Steps:", err);
+    setScriptViewDataSource([]);
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
   const getPageNavScriptById = useCallback((targetId: string) => {
     setLoading(true);
     const projectId = getProjectId();
     const url = END_POINTS.GET_PERF_BOT_PGE_NAV_API;
     axios.get(`${url}/${projectId}/${targetId}`)
-      .then((res) => {
+      .then((res:any) => {
         if (res?.data?.data) {
           const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
             ...item,
@@ -2297,7 +2321,7 @@ function ScriptEditorInner() {
     const projectId = getProjectId();
     const url = END_POINTS.PERF_BOT_SCRIPT_GET_API;
     axios.get(`${url}/${projectId}/${targetId}`)
-      .then((res) => {
+      .then((res:any) => {
         if (res?.data?.data) {
           setTestName(res.data.data.name || '');
           setCreatedAt(res.data.data.createdAt);
@@ -2309,7 +2333,7 @@ function ScriptEditorInner() {
     const projectId = getProjectId();
     const url = END_POINTS.PERF_BOT_PAGE_NAV_SCRIPT_GET_API;
     axios.get(`${url}/${projectId}/${targetId}`)
-      .then((res) => {
+      .then((res:any) => {
         if (res?.data?.data) {
           setTestName(res.data.data.name || '');
           setCreatedAt(res.data.data.createdAt);
