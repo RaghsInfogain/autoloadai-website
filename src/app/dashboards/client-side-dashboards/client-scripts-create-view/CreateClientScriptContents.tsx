@@ -2252,7 +2252,7 @@ function ScriptEditorInner() {
     const projectId = getProjectId();
     const url = END_POINTS.GET_ALL__PERF_BOT_SCRIPT_API;
     axios.get(`${url}/${projectId}/${targetId}`)
-      .then((res) => {
+      .then((res:any) => {
         if (res?.data?.data) {
           const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
             ...item,
