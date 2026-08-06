@@ -2296,28 +2296,52 @@ function ScriptEditorInner() {
     });
 }, []);
 
-  const getPageNavScriptById = useCallback((targetId: string) => {
-    setLoading(true);
+  // const getPageNavScriptById = useCallback((targetId: string) => {
+  //   setLoading(true);
+  //   const projectId = getProjectId();
+  //   const url = END_POINTS.GET_PERF_BOT_PGE_NAV_API;
+  //   axios.get(`${url}/${projectId}/${targetId}`)
+  //     .then((res:any) => {
+  //       if (res?.data?.data) {
+  //         const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
+  //           ...item,
+  //           key: item.id || idx + 1
+  //         }));
+  //         setPageNavDataSource(dataWithKeys);
+  //       } else {
+  //         setPageNavDataSource([]);
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       console.error("Error loading Page Nav Steps:", err);
+  //       setPageNavDataSource([]);
+  //     })
+  //     .finally(() => setLoading(false));
+  // }, []);
+
+  const getPageNavScriptById = useCallback(async (targetId: string) => {
+  setLoading(true);
+  try {
     const projectId = getProjectId();
     const url = END_POINTS.GET_PERF_BOT_PGE_NAV_API;
-    axios.get(`${url}/${projectId}/${targetId}`)
-      .then((res:any) => {
-        if (res?.data?.data) {
-          const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
-            ...item,
-            key: item.id || idx + 1
-          }));
-          setPageNavDataSource(dataWithKeys);
-        } else {
-          setPageNavDataSource([]);
-        }
-      })
-      .catch((err) => {
-        console.error("Error loading Page Nav Steps:", err);
-        setPageNavDataSource([]);
-      })
-      .finally(() => setLoading(false));
-  }, []);
+    const res: any = await axios.get(`${url}/${projectId}/${targetId}`);
+
+    if (res?.data?.data) {
+      const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
+        ...item,
+        key: item.id || idx + 1
+      }));
+      setPageNavDataSource(dataWithKeys);
+    } else {
+      setPageNavDataSource([]);
+    }
+  } catch (err) {
+    console.error("Error loading Page Nav Steps:", err);
+    setPageNavDataSource([]);
+  } finally {
+    setLoading(false);
+  }
+}, []);
 
   const getScriptData = useCallback((targetId: string) => {
     const projectId = getProjectId();
