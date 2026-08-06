@@ -2270,28 +2270,30 @@ function ScriptEditorInner() {
   //     .finally(() => setLoading(false));
   // }, []);
 
-  const getUiFlowScriptById = useCallback(async (targetId: string) => {
+  const getUiFlowScriptById = useCallback((targetId: string) => {
   setLoading(true);
-  try {
-    const projectId = getProjectId();
-    const url = END_POINTS.GET_ALL__PERF_BOT_SCRIPT_API;
-    const res = await axios.get(`${url}/${projectId}/${targetId}`);
-
-    if (res?.data?.data) {
-      const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
-        ...item,
-        key: item.id || idx + 1
-      }));
-      setScriptViewDataSource(dataWithKeys);
-    } else {
+  const projectId = getProjectId();
+  const url = END_POINTS.GET_ALL__PERF_BOT_SCRIPT_API;
+  axios.get(`${url}/${projectId}/${targetId}`)
+    .then((res: any) => {
+      if (res?.data?.data) {
+        const dataWithKeys = res.data.data.map((item: ScriptStepRow, idx: number) => ({
+          ...item,
+          key: item.id || idx + 1
+        }));
+        setScriptViewDataSource(dataWithKeys);
+      } else {
+        setScriptViewDataSource([]);
+      }
+    })
+    .catch((err: any) => {
+      console.error("Error loading UI Flow Steps:", err);
       setScriptViewDataSource([]);
-    }
-  } catch (err) {
-    console.error("Error loading UI Flow Steps:", err);
-    setScriptViewDataSource([]);
-  } finally {
-    setLoading(false);
-  }
+    })
+    .then(() => {
+      // Runs regardless of success or error (acts as .finally)
+      setLoading(false);
+    });
 }, []);
 
   const getPageNavScriptById = useCallback((targetId: string) => {
