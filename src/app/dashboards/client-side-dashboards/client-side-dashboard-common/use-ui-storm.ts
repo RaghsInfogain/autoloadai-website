@@ -25,10 +25,11 @@ const useUIStorm = () => {
   const [testedUrlCount, setTestedUrlCount] = useState(0);
 //   const [projectId, setProjectId] =
 //   useState(getProjectId());
-const [projectId, setProjectId] =
-  useState<string | null>(
-    getProjectId()
-  );
+// const [projectId, setProjectId] =
+//   useState<string | null>(
+//     getProjectId()
+//   );
+const [projectId, setProjectId] = useState<string | null>(null);
   const [runId, setRunId] = useState<any>(null);
 //   const [runIdOption, setRunIdOption] = useState([]);
 const [runIdOption, setRunIdOption] =
@@ -328,7 +329,7 @@ if (
   reportTriggered.current.add(currentRun.runId);
 
   try {
-    await axios.post("http://localhost:8000/api/reports/generate-from-db",
+    await axios.post(`${END_POINTS.REPORT_ANALYZER_GENERATE}`,
       {
         run_id: currentRun.runId,
         source: "bot",

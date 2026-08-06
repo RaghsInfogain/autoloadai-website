@@ -1,4 +1,4 @@
-
+"use client";
 // import StromCrawlerDashboardPage from "./client-side-dashboards/page";
 import UIStormDashboardV2 from "./client-side-dashboards/strom-crawler/UIStormDashboardV2";
 import UiLiveDashboardContainer from "./client-side-dashboards/ui-live-dashboard/live-dashboard/client-live-dashboard";

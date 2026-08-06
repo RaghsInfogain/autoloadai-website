@@ -33,7 +33,8 @@ const RunSetMonitoringBot = forwardRef(
     // ---- Fetch machines ----
     const fetchMachines = useCallback(async () => {
       try {
-        const res = await axios.get(END_POINTS.GET_MACHINES);
+        // const res = await axios.get(END_POINTS.GET_MACHINES);
+        const res = await axios.get("");
         const list = Array.isArray(res.data) ? res.data : [];
 
         const hasLocalhost = list.some((m: any) => m.value === "localhost");
