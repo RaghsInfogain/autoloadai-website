@@ -926,33 +926,33 @@ const SideBar: React.FC<SideBarProps> = ({
     onClick: () => url ? router.push(url) : null,
   });
 
-  const getDashboardItems = () => {
-    const subItems = [];
-    const common = [
-      getItem("Performance Bot Dashboard", "bot-db", "/dashboards/performance-bot", <Bot size={16} />),
-      getItem("Engineer", "engineer-db", ROUTES.ENGINEER_DASHBOARD, <Zap size={16} />),
-    ];
+  // const getDashboardItems = () => {
+  //   const subItems = [];
+  //   const common = [
+  //     getItem("Performance Bot Dashboard", "bot-db", "/dashboards/performance-bot", <Bot size={16} />),
+  //     getItem("Engineer", "engineer-db", ROUTES.ENGINEER_DASHBOARD, <Zap size={16} />),
+  //   ];
 
-    if (role === ROLES.PROGRAM_MANAGER) {
-      subItems.push(
-        getItem("Project", "project-db", ROUTES.PROJECT_DASHBOARD, <BarChart size={16} />),
-        getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
-        ...common,
-        getItem("Licence Module", "licence", "/dashboards/licence", <Key size={16} />)
-      );
-    } else if (role === ROLES.PROJECT_MANAGER) {
-      subItems.push(
-        getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
-        ...common
-      );
-    } else {
-      subItems.push(...common);
-    }
-    return subItems;
-  };
+  //   if (role === ROLES.PROGRAM_MANAGER) {
+  //     subItems.push(
+  //       getItem("Project", "project-db", ROUTES.PROJECT_DASHBOARD, <BarChart size={16} />),
+  //       getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
+  //       ...common,
+  //       getItem("Licence Module", "licence", "/dashboards/licence", <Key size={16} />)
+  //     );
+  //   } else if (role === ROLES.PROJECT_MANAGER) {
+  //     subItems.push(
+  //       getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
+  //       ...common
+  //     );
+  //   } else {
+  //     subItems.push(...common);
+  //   }
+  //   return subItems;
+  // };
 
   const items = [
-    getItem("Dashboard", "dashboard-parent", undefined, <LayoutDashboard size={18} />, getDashboardItems()),
+    getItem("Dashboard", "dashboard-parent", ROUTES.MAIN_DASHBOARD, <LayoutDashboard size={18} />, ),
     getItem("Live-Test", "live-test", ROUTES.LIVE_DASHBOARD, <Activity size={18} />),
     getItem("Results", "reports-parent", undefined, <FileText size={18} />, [
       getItem("Upload Result", "upload", ROUTES.UPLOAD_RESULTS, <Upload size={14} />),

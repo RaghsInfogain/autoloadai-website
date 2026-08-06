@@ -1,18 +1,22 @@
 export const BASE_URL = {
-    MAIN_API: "https://autoloadai.com:8082/",
+    // MAIN_API: "https://autoloadai.com:8082/",
+    MAIN_API: "https://stage.autoloadai.com:9443/engine/", //8082
     // MAIN_API: "http://localhost:8082/",
     // MAIN_API :"http://autoloadai-engine:8080/",
-    MANAGEMENT_API: "https://autoloadai.com:8084/api/v1/",
+    // MANAGEMENT_API: "https://autoloadai.com:8084/api/v1/",
+     MANAGEMENT_API: "https://stage.autoloadai.com:9443/engine/api/v1/", //8084
     // MANAGEMENT_API: "http://localhost:8084/api/v1/",
-    MANAGEMENT_API_LOGIN: "https://autoloadai.com:8084/",
-    // MANAGEMENT_API_LOGIN: "https://localhost:8084/",
-    PERFORMANCE_API: "https://autoloadai.com:8083/api/perf/",
+    // MANAGEMENT_API_LOGIN: "https://autoloadai.com:8084/",
+    MANAGEMENT_API_LOGIN: "https://stage.autoloadai.com:9443/engine/", //8084
+    // PERFORMANCE_API: "https://autoloadai.com:8083/api/perf/",
+    PERFORMANCE_API: "https://stage.autoloadai.com:9443/performance-bot/api/perf/", //8083
     // PERFORMANCE_API: "http://localhost:8083/api/perf/",
     LOCALHOST_API: "http://localhost:8084/api/perf/",
 
     // WEBSOCKET_BASE_URI: "wss://autoloadai.com:8082/",
-    WEBSOCKET_BASE_URI: "wss://localhost:8082/",
-    REPORT_ANALYTICS_API: "https://autoloadai.com:8087/",
+    // WEBSOCKET_BASE_URI: "wss://localhost:8082/",
+     WEBSOCKET_BASE_URI: "wss://stage.autoloadai.com:9443/engine/", //8082
+    // REPORT_ANALYTICS_API: "https://autoloadai.com:8087/",
 
     ////monitoring bot////
     ////system health monitoring////
@@ -24,6 +28,8 @@ export const BASE_URL = {
     JMX_MONITORING_BOT_GRAPHS_API: "https://autoloadai.com:8089/jvm/graph/",
 
     LOCAL_HOST_API: "http://localhost:8082/",
+
+    ANALYZER_API: "https://autoloadai.com:8087",
 }
 
 export const END_POINTS = {
@@ -290,7 +296,8 @@ PERF_BOT_PAGE_NAV_SCRIPT_TESTCASE_DELETE_API:BASE_URL.PERFORMANCE_API + "perform
 PERF_BOT_PAGE_NAV_CREATE_SCRIPT_API_SAVE: BASE_URL.PERFORMANCE_API + "performance-bot-page-nav-script/save",
 // PAGE_NAV_RESULT_GET_API:BASE_URL.PERFORMANCE_API + "performance-bot-page-nav-script/get-all",
 /// locac testing api
-PERF_BOT_EXECUTE_API: "https://autoloadai.com:8085/api/perf-bot-executor/execute",  
+// PERF_BOT_EXECUTE_API: "https://autoloadai.com:8085/api/perf-bot-executor/execute", 
+    PERF_BOT_EXECUTE_API: "https://stage.autoloadai.com:9443/performance-bot/api/perf-bot-executor/execute", //8085
 // PERF_BOT_EXECUTE_API: "http://localhost:8085/api/perf-bot-executor/execute", 
 PERF_BOT_URL_CRAWLER_API: BASE_URL.PERFORMANCE_API + "performance-bot-url-crawler/get-all/{runId}",
 PERF_BOT_UI_STORM_REPORT_DATA_API: BASE_URL.PERFORMANCE_API + "performance-bot-page-nav-report/get-all/{runId}",
@@ -421,4 +428,7 @@ GET_CDP_SCRIPT_UPDATE_ALL: BASE_URL.PERFORMANCE_API + "update-all",
     VM_CONFIG_DELETE_API: BASE_URL.MAIN_API + "cloud-vm-config/delete",
 
     PERFORMANCE_LIVE_DASHBOARD_EXPORT_AND_UPLOAD: BASE_URL.LOCAL_HOST_API + "performance-live-dashboard/export-and-upload",
+
+    /// reports ananlyzer
+    REPORT_ANALYZER_GENERATE: BASE_URL.ANALYZER_API + "/api/reports/generate-from-db",
 };

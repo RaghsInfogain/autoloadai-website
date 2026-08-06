@@ -8,6 +8,7 @@ export const ROUTES = {
   SIGNUP: `${APP}sign-up`,
   REPORTS_RESULTS: `${APP}dashboards/reports-results`,
   RELEASE_MANAGEMENT: `${APP}dashboards/release-managements`,
+  MAIN_DASHBOARD: `${APP}dashboards/main-dashboard`,
 
   ENGINEER_DASHBOARD: `${APP}dashboards/engineer`,
   PROJECT_DASHBOARD: `${APP}dashboards/project-manager`,

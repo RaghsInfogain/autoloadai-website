@@ -42,19 +42,55 @@ min-height:calc(100vh - 64px);
 /* Root variables for Dashboard (Default Dark as per your photo) */
 /* Dashboard Specific Theme Variables */
 .dashboard-wrapper1 {
+  
+  /* ==========================================
+     PREMIUM WARM LIGHT (BEIGE & CREAM) THEME
+     ========================================== */
+     
+  /* Dashboard Core Tokens - Warm Backgrounds */
+  --db-bg-body: #f4f1ea;          /* Soft creamy warm beige background */
+  --db-bg-sidebar: #faf8f5;       /* Elevated light cream for sidebar */
+  --db-bg-card: #ffffff;          /* Crisp white for cards (creates natural elevation) */
+  --db-grey-bg: linear-gradient(135deg, #efece6 0%, #ffffff 100%);
+  --db-bg-selected: #eae5dc;      /* Warm beige highlight for active states */
+  --db-menu-hover: #f1ede5;       /* Soft warm hover effect */
+  
+  /* Text & Borders - Warm Contrast Tones */
+  --db-text-main: #1c1917;        /* Deep warm espresso/slate for crisp readability */
+  --db-text-muted: #78716c;       /* Muted warm stone grey */
+  --db-border: #e2ded4;           /* Soft beige-tinted border */
+  
+  /* Accents & Brand Colors - Enhanced for Cream BG */
+  --sb-active-color: #7c3aed;
+  --db-accent: #2563eb;
+  --db-accent-glow: rgba(37, 99, 235, 0.1);
+  --card-grad-accent: linear-gradient(135deg, #ffffff 50%, #f1ede5 100%);
+  --progress-grad-accent: linear-gradient(90deg, #3b82f6, #1d4ed8);
+
+  /* Component & Table Layouts */
+  --db-table-header: #ede8df;
+  --db-table-row-hover: #f6f3ed;
+  
+  /* Status & Progress Bars (Slightly deeper contrast for light bg) */
+  --status-success: #15803d;
+  --status-success-bg: #dcfce7;
+  --status-warning: #c2410c;
+  --status-warning-bg: #ffedd5;
+  --status-danger: #b91c1c;
+  --status-danger-bg: #fee2e2;
   /* Light Theme Variables */
-  --sb-active-color: #7c3aed;          /* Thoda dark violet light mode ke liye */
+  /* --sb-active-color: #7c3aed;       
   --db-bg-body: #f4f7fe;
   --db-bg-sidebar: #ffffff;
   --db-bg-card: #ffffff;
   --db-text-main: #1b2559;
   --db-text-muted: #a3aed0;
   --db-border: #e2e8f0;
-  /* --db-accent: #4318ff; */
+  
   --db-menu-hover: #f7faff;
   --db-accent: #008ca0; 
   --db-accent-glow: rgba(0, 140, 160, 0.1);
-  --db-bg-selected: #f0faff;
+  --db-bg-selected: #f0faff; */
   --db-grey-bg: linear-gradient(
     135deg,
     #d8dce8 0%,

@@ -105,9 +105,9 @@
 }
 
 /* Content Body */
-.dashboard-content-body {
+/* .dashboard-content-body {
   padding: 24px;
-}
+} */
 
 .placeholder-card {
   background: var(--db-bg-card);

@@ -30,8 +30,6 @@ import { liveReportRunId } from "@/constants/constant";
 import { RunTargets, saveRunTargets } from "@/constants/analyzer-constant";
 import TargetValuesModal from "../summary-reports/ai-analysis-reports/ai-analysis-reports-common/target-values-modal";
 import { useReleaseStore } from "@/store/releaseStore";
-import ReleaseDashboardContents from "../release-dashboard/release-dashboard-contents/release-dashboard-contents";
-import ProjectDashboard from "../project-dashboard/project-dashboard";
 
 /* =========================
    TYPES
@@ -263,7 +261,8 @@ const [savedTargets, setSavedTargets] =
 
   // Generate report from DB
   await axios.post(
-    "http://127.0.0.1:8000/api/reports/generate-from-db",
+    // "http://127.0.0.1:8000/api/reports/generate-from-db",
+    `${END_POINTS.REPORT_ANALYZER_GENERATE}`,
     {
       run_id: runId,
       source: "autometer",
@@ -529,8 +528,6 @@ const [savedTargets, setSavedTargets] =
             </div>
           </div>
         </Card>
-        {/* <ReleaseDashboardContents/> */}
-        <ProjectDashboard/>
       </div>
       <TargetValuesModal
        mode="draft"

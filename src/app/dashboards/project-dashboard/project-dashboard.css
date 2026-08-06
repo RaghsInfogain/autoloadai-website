@@ -5,7 +5,7 @@
   background-color: var(--db-bg-body, var(--background-dark));
   color: var(--db-text-main, var(--foreground));
   min-height: 100vh;
-  padding: 24px;
+  /* padding: 24px; */
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 

@@ -169,36 +169,76 @@
                    radial-gradient(at 80% 0%, hsla(174,60%,40%,0.1) 0px, transparent 50%),
                    radial-gradient(at 0% 50%, hsla(221,83%,53%,0.05) 0px, transparent 50%);
 
-  /* Dashboard Core Tokens */
-  --db-bg-body: #f8fafc;
+  
+  /* --db-bg-body: #f8fafc;
   --db-bg-sidebar: #ffffff;
   --db-bg-card: #ffffff;
   --db-grey-bg: linear-gradient(135deg, #f1f5f9 0%, #ffffff 100%);
   --db-bg-selected: #f1f5f9;
   --db-menu-hover: #f8fafc;
   
-  /* Text & Borders */
-  --db-text-main: #0f172a;      /* High contrast charcoal */
-  --db-text-muted: #64748b;     /* Visible muted slate */
+  
+  --db-text-main: #0f172a;      
+  --db-text-muted: #64748b;     
   --db-border: #e2e8f0;
   
-  /* Accents & Brand Colors */
+  
   --sb-active-color: #7c3aed;
   --db-accent: #2563eb;
   --db-accent-glow: rgba(37, 99, 235, 0.08);
   --card-grad-accent: linear-gradient(135deg, #ffffff 60%, rgba(37, 99, 235, 0.06) 100%);
   --progress-grad-accent: linear-gradient(90deg, #60a5fa, #2563eb);
 
-  /* Component & Table Layouts */
+ 
   --db-table-header: #f1f5f9;
   --db-table-row-hover: #f8fafc;
   
-  /* Status & Progress Bars */
+  
   --status-success: #16a34a;
   --status-success-bg: #dcfce7;
   --status-warning: #ea580c;
   --status-warning-bg: #ffedd5;
   --status-danger: #dc2626;
+  --status-danger-bg: #fee2e2; */
+  
+  /* ==========================================
+     PREMIUM WARM LIGHT (BEIGE & CREAM) THEME
+     ========================================== */
+     
+  /* ==========================================
+     PREMIUM WARM LIGHT (BEIGE & CREAM) THEME
+     ========================================== */
+     
+  /* Dashboard Core Tokens - Warm Backgrounds */
+  --db-bg-body: #f4f1ea;          /* Soft creamy warm beige background */
+  --db-bg-sidebar: #faf8f5;       /* Elevated light cream for sidebar */
+  --db-bg-card: #ffffff;          /* Crisp white for cards (creates natural elevation) */
+  --db-grey-bg: linear-gradient(135deg, #efece6 0%, #ffffff 100%);
+  --db-bg-selected: #eae5dc;      /* Warm beige highlight for active states */
+  --db-menu-hover: #f1ede5;       /* Soft warm hover effect */
+  
+  /* Text & Borders - Warm Contrast Tones */
+  --db-text-main: #1c1917;        /* Deep warm espresso/slate for crisp readability */
+  --db-text-muted: #78716c;       /* Muted warm stone grey */
+  --db-border: #e2ded4;           /* Soft beige-tinted border */
+  
+  /* Accents & Brand Colors - Enhanced for Cream BG */
+  --sb-active-color: #7c3aed;
+  --db-accent: #2563eb;
+  --db-accent-glow: rgba(37, 99, 235, 0.1);
+  --card-grad-accent: linear-gradient(135deg, #ffffff 50%, #f1ede5 100%);
+  --progress-grad-accent: linear-gradient(90deg, #3b82f6, #1d4ed8);
+
+  /* Component & Table Layouts */
+  --db-table-header: #ede8df;
+  --db-table-row-hover: #f6f3ed;
+  
+  /* Status & Progress Bars (Slightly deeper contrast for light bg) */
+  --status-success: #15803d;
+  --status-success-bg: #dcfce7;
+  --status-warning: #c2410c;
+  --status-warning-bg: #ffedd5;
+  --status-danger: #b91c1c;
   --status-danger-bg: #fee2e2;
 
   /* Summary Cards Light Variables */

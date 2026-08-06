@@ -1662,40 +1662,16 @@
 import React, { Key, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import './scenario-design-content.css';
-// import ScenarioDesignContentCard from '../scenario-design-common/scenario-design-table-common/scenario-design-table';
-// import {
-//   SCENARIO_DESIGN_BASIC_CUSTOM_DETAILS_COLUMNS,
-//   SCENARIO_DESIGN_BASIC_CUSTOM_DETAILS_DATASOURCES,
-//   SCENARIO_DESIGN_CHANNEL_TABLE_COLUMNS,
-//   SCENARIO_DESIGN_CUSTOM_DETAILS_COLUMNS,
-//   SCENARIO_DESIGN_CUSTOM_DETAILS_DATASOURCES,
-//   SCENARIO_DESIGN_GENERAL_SETTING_COLUMNS,
-//   SCENARIO_DESIGN_GENERAL_SETTING_DATASOURCES,
-//   SCENARIO_DESIGN_LOCATION_TABLE_COLUMNS,
-//   SCENARIO_DESIGN_SCRIPT_TABLE_COLUMNS,
-//   SCENARIO_DESIGN_SCRIPT_TABLE_DATASOURCES,
-//   SCENARIO_DESIGN_UNIFORM_CUSTOM_DETAILS_COLUMNS,
-//   SCENARIO_DESIGN_UNIFORM_CUSTOM_DETAILS_DATASOURCES,
-// } from '../scenario-design-constants/scenario-design-constants';
-// import scriptTablebgm from "../../assets/images/eng-img-b.svg";
-// import scenDsgnBasicimg from "../../assets/images/scen-desgn-basicimg.svg";
-// import scenDsgnUnifStressimg from "../../assets/images/scen-desgn-stressimg.svg";
-// import scenDsgnCustomDeatilsimg from "../../assets/images/scen-desgn-customimg.svg";
 import { CopyOutlined, DatabaseOutlined, PlayCircleFilled, PlusCircleOutlined, PlusOutlined, SaveOutlined, SettingOutlined } from '@ant-design/icons';
 import { Button, Input, Modal, Switch, Tabs, Tooltip, message } from 'antd';
-// import { GetScenarioDesignCustomGraph, getScenarioDesignBasicGraph, getScenarioDesignUniformStressGraph } from '../../../utilities/graph-utils';
+
 import axios from 'axios';
 import { useParams } from 'next/navigation';
 import { getProjectId, getEmail } from '@/lib/auth';
 import { END_POINTS } from '@/constants/EndPoints';
 import { TABLE_ACTION_TYPE } from '@/constants/constant';
-// import ScenarioDistributionManager from '../scenario-design-common/scenario-load-ditribution/scenario-distribution-manager';
-// import ScenarioHeaderSearch from '../scenario-design-common/scenario-header-search/scenario-header-search';
-// import ExecuteScenario from '../../engineering-dashboard/execute-scenario/execute-scenario';
-// import RunSetMonitoringBot from "../../monitoring-bots-agents/jmx-monitoring-bot/jmx-monitoring-bot-content/jmx-monitoring-bot-constant/set-monitoring-bot/scenario-set-monitoring-bot/scenario-set-monitoring-bot";
-// import ScenarioDesignGraphTabCard from '../scenario-design-common/scnario-design-graph-coomon/scenario-design-graph-tab-card';
 import ScenarioDesignContentCard from '../scenario-common/scenario-design-table-common/scenario-design-table';
-// import { SCENARIO_DESIGN_BASIC_CUSTOM_DETAILS_COLUMNS, SCENARIO_DESIGN_BASIC_CUSTOM_DETAILS_DATASOURCES, SCENARIO_DESIGN_CHANNEL_TABLE_COLUMNS, SCENARIO_DESIGN_CHANNEL_TABLE_COLUMNS, SCENARIO_DESIGN_CUSTOM_DETAILS_COLUMNS, SCENARIO_DESIGN_CUSTOM_DETAILS_DATASOURCES, SCENARIO_DESIGN_CUSTOM_DETAILS_DATASOURCES, SCENARIO_DESIGN_GENERAL_SETTING_COLUMNS, SCENARIO_DESIGN_GENERAL_SETTING_DATASOURCES, SCENARIO_DESIGN_SCRIPT_TABLE_COLUMNS, SCENARIO_DESIGN_UNIFORM_CUSTOM_DETAILS_COLUMNS, SCENARIO_DESIGN_UNIFORM_CUSTOM_DETAILS_DATASOURCES } from '../scenario-constants/scenario-design-constants';
+
 import ScenarioDistributionManager from '../scenario-common/scenario-load-ditribution/scenario-distribution-manager';
 import ScenarioDesignGraphTabCard from '../scenario-common/scnario-design-graph-coomon/scenario-design-graph-tab-card';
 import { SCENARIO_DESIGN_BASIC_CUSTOM_DETAILS_COLUMNS, SCENARIO_DESIGN_BASIC_CUSTOM_DETAILS_DATASOURCES, SCENARIO_DESIGN_CHANNEL_TABLE_COLUMNS, SCENARIO_DESIGN_CUSTOM_DETAILS_COLUMNS, SCENARIO_DESIGN_CUSTOM_DETAILS_DATASOURCES, SCENARIO_DESIGN_GENERAL_SETTING_COLUMNS, SCENARIO_DESIGN_GENERAL_SETTING_DATASOURCES, SCENARIO_DESIGN_SCRIPT_TABLE_COLUMNS, SCENARIO_DESIGN_UNIFORM_CUSTOM_DETAILS_COLUMNS, SCENARIO_DESIGN_UNIFORM_CUSTOM_DETAILS_DATASOURCES } from '../scenario-constants/scenario-design-constants';
@@ -2767,32 +2743,7 @@ const handleSelect = (id: number | string | null) => {
 
         </div>
         <div className="scenario-design-main-content">
-      {/* <div className="scenario-design-header">
-       
-        <div className="scenario-actions" style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-          {(scenarioType !== TABLE_ACTION_TYPE.VIEW || isDirty) && (
-            <Tooltip placement="left" title={isDirty ? "Please save your changes before executing the test" : ""}>
-              <Button
-                className="scenario-save-button"
-                onClick={addNewScenario}
-                type="primary"
-                danger={isDirty}
-              >
-                <SaveOutlined /> {isDirty ? "Save Changes" : "Save"}
-              </Button>
-            </Tooltip>
-          )}
 
-          {scenarioType === TABLE_ACTION_TYPE.VIEW && (
-            <div style={{ cursor: isDirty ? 'not-allowed' : 'pointer' }}>
-              <ExecuteScenario
-                disabled={isDirty}
-                row={{ id: scenarioId, scenarioName: scenarioName }}
-              />
-            </div>
-          )}
-        </div>
-      </div> */}
       <div className="scenario-design-header" style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 15px',}}>
   <div className="scenario-header-left">
    {!scenarioId ? (

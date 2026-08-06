@@ -3250,7 +3250,8 @@ axios
           await new Promise((resolve) => setTimeout(resolve, 3000));
 
           await axios.post(
-            "http://127.0.0.1:8000/api/reports/generate-from-db",
+            // "http://127.0.0.1:8000/api/reports/generate-from-db",
+            `${END_POINTS.REPORT_ANALYZER_GENERATE}`,
             {
               run_id: selectedRunId,
               source: "autometer",
