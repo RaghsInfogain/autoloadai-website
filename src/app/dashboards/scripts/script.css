@@ -112,6 +112,12 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+.repo-header-actions{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 /* Card Grid & List Views */
 .card-grid {
   display: grid;

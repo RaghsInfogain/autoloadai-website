@@ -190,12 +190,15 @@ position:sticky;
 top:0;
 z-index:40;
 flex-wrap:nowrap; /* 🔥 important */
+gap:15px;
+width:100%;
 }
 
 .header-left{
 display:flex;
 align-items:center;
-gap:12px;
+gap:15px;
+width: 50%;
 /* flex:1; */
   min-width:0; /* 🔥 overflow fix */
 }
@@ -293,7 +296,7 @@ position:relative;
 width:240px;
   transition:all 0.2s;
   align-items: center;
-    width: 30%;
+    width: 20%;
 /* color: var(--db-text-main) !important; */
 }
 

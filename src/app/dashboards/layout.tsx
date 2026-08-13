@@ -653,7 +653,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 height: "100vh",
                 zIndex: 1000,
                 // ✅ MODIFICATION 4: Container expands to 260px on hover without pushing main content
-                width: isEffectiveCollapsed ? 80 : 260,
+                width: isEffectiveCollapsed ? 80 : 240,
                 // ✅ MODIFICATION 5: Smooth 300ms transition curve
                 transition: "width 300ms cubic-bezier(0.2, 0, 0, 1)"
               }}
@@ -662,7 +662,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 trigger={null}
                 collapsible
                 collapsed={isEffectiveCollapsed}
-                width={260}
+                width={240}
                 collapsedWidth={80}
                 theme={isDarkMode ? "dark" : "light"}
                 style={{
@@ -711,7 +711,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             style={{
               // ✅ MODIFICATION 7: Fixed `marginLeft` tied directly to permanent `collapsed` state.
               // When sidebar is collapsed (80px) and expanded via hover, marginLeft remains strictly at 80px so main content NEVER shifts/pushes.
-              marginLeft: isMobile ? 0 : (collapsed ? 80 : 260),
+              marginLeft: isMobile ? 0 : (collapsed ? 80 : 240),
               transition: "margin-left 300ms cubic-bezier(0.2, 0, 0, 1)",
               background: "var(--db-bg-body)",
               minHeight: "100vh"

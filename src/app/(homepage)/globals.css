@@ -135,8 +135,11 @@
 
 :root {
   /* Primary Brand Colors - Blue */
-  --primary: #2563EB;
-  --primary-hover: #1D4ED8;
+ --primary: linear-gradient(135deg, #3B82F6 0%, #6366F1 50%, #8B5CF6 100%);
+  --primary-hover: linear-gradient(135deg, #60A5FA 0%, #818CF8 50%, #A78BFA 100%);
+  --primary-active: linear-gradient(135deg, #2563EB 0%, #4F46E5 50%, #7C3AED 100%);
+  /* --primary: #2563EB;
+  --primary-hover: #1D4ED8; */
   --primary-light: #DBEAFE;
   --primary-dark: #1E40AF;
   
@@ -162,7 +165,10 @@
   --border-dark: #334155;
   
   /* Gradients */
-  --gradient-primary: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  /* --gradient-primary: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); */
+  --gradient-primary: linear-gradient(135deg, #3B82F6 0%, #6366F1 50%, #8B5CF6 100%);
+  --gradient-primary-hover: linear-gradient(135deg, #60A5FA 0%, #818CF8 50%, #A78BFA 100%);
+  --gradient-glow: 0 4px 20px rgba(99, 102, 241, 0.4);
   --gradient-secondary: linear-gradient(135deg, #14B8A6 0%, #0D9488 100%);
   --gradient-dark: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
   --gradient-mesh: radial-gradient(at 40% 20%, hsla(221,83%,53%,0.1) 0px, transparent 50%),
@@ -224,7 +230,8 @@
   
   /* Accents & Brand Colors - Enhanced for Cream BG */
   --sb-active-color: #7c3aed;
-  --db-accent: #2563eb;
+  /* --db-accent: #2563eb; */
+  --db-accent: linear-gradient(135deg, #3B82F6 0%, #6366F1 50%, #8B5CF6 100%);
   --db-accent-glow: rgba(37, 99, 235, 0.1);
   --card-grad-accent: linear-gradient(135deg, #ffffff 50%, #f1ede5 100%);
   --progress-grad-accent: linear-gradient(90deg, #3b82f6, #1d4ed8);
@@ -261,7 +268,8 @@
 
 [data-theme="dark"] {
   /* 🛠️ Primary Brand Colors - Adjusted for Dark Surface */
-  --primary: #3b82f6;
+  /* --primary: #3b82f6; */
+  --primary: linear-gradient(145deg,rgba(51, 181, 170, 1) 0%, rgba(39, 50, 255, 0.63) 100%);
   --primary-hover: #60a5fa;
   --primary-light: rgba(59, 130, 246, 0.15);
   --primary-dark: #1d4ed8;
@@ -311,7 +319,8 @@
   
   /* Accents & Brand Colors */
   --sb-active-color: #a78bfa;
-  --db-accent: #00bcd4;
+  /* --db-accent: #00bcd4; */
+  --db-accent: linear-gradient(135deg, #00F2FE 0%, #00C6FF 50%, #0072FF 100%);
   --db-accent-glow: rgba(0, 188, 212, 0.18);
   --card-grad-accent: linear-gradient(135deg, #151821 60%, rgba(0, 188, 212, 0.08) 100%);
   --progress-grad-accent: linear-gradient(90deg, #00bcd4, #2563eb);
@@ -595,4 +604,22 @@ body {
 .container-wide {
   max-width: 1400px;
   margin: 0 auto;
+}
+
+.ant-select-suffix{
+  color:var(--db-text-main)!important;
+}
+
+/* Global Text Selection Styles */
+
+/* Modern Browsers (Chrome, Edge, Safari, Firefox) */
+::selection {
+  background-color: var(--secondary, #00bcd4) !important; /* Text select hone par background cyan/blue hoga */
+  color: #ffffff !important; /* Selected text hamesha White chamkega */
+}
+
+/* Firefox Specific */
+::-moz-selection {
+  background-color: var(--secondary, #00bcd4) !important;
+  color: #ffffff !important;
 }

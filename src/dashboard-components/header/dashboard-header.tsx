@@ -536,10 +536,327 @@
 
 // }
 
+// 'use client'
+
+// import { useEffect, useState } from 'react'
+// import { usePathname, useRouter } from 'next/navigation'
+// import {
+//   Search, Plus, ChevronDown,
+//   Play, FileCode2, Layers, Activity,
+//   Menu, Server, Monitor
+// } from 'lucide-react'
+
+// import { cn } from '@/lib/utils'
+// import { useUIStore, useNotificationStore } from '@/store'
+
+// import './dashboard-header.css'
+// import { Button, Dropdown, Input, MenuProps, Select, Tooltip } from 'antd'
+// import ProjectSelector from '../Project-Selector/project-selector'
+// import { ROUTES } from '@/lib/routes'
+// import { LogoutOutlined, SunOutlined, MoonOutlined } from "@ant-design/icons"
+// import { END_POINTS } from '@/constants/EndPoints'
+// import axios from 'axios'
+// import { useReleaseStore } from '@/store/releaseStore'
+
+// interface User {
+//   name?: string
+//   role?: string
+//   email?: string
+// }
+
+// interface HeaderProps {
+//   isDarkMode: boolean
+//   toggleTheme: () => void
+// }
+// interface Release {
+//   releaseId: string;
+//   deleted?: boolean;
+// }
+
+// const quickActions = [
+//   { name: 'New Test Run', icon: Play, iconColor: '#22c55e', href: '/execution/new' },
+//   { name: 'Create Script', icon: FileCode2, iconColor: '#3b82f6', href: '/scripts/new' },
+//   { name: 'New Scenario', icon: Layers, iconColor: '#8b5cf6', href: '/scenarios/new' },
+//   { name: 'Live Monitor', icon: Activity, iconColor: '#10b981', href: '/monitoring' },
+// ]
+
+// export function Header({ isDarkMode, toggleTheme }: HeaderProps) {
+//   const pathname = usePathname()
+//   const isDashboard = pathname.includes('/dashboard')
+//   const router = useRouter()
+
+//   const [quickActionsOpen, setQuickActionsOpen] = useState(false)
+//   const [userDropdownOpen, setUserDropdownOpen] = useState(false)
+
+//   const [user, setUser] = useState<User>({})
+//   const [releaseData, setReleaseData] =
+//     useState<Release[]>([]);
+//   const [selectedRelease, setSelectedRelease] =
+//     useState<string>();
+//   const setReleaseId = useReleaseStore(
+//     (state) => state.setReleaseId
+//   );
+
+//   const {
+//     setMobileMenuOpen,
+//     dashboardType,
+//     dashboardSearch,
+//     setDashboardType,
+//     setDashboardSearch,
+//   } = useUIStore()
+
+//   const { unreadCount } = useNotificationStore()
+
+//   // ✅ Load user safely
+//   useEffect(() => {
+//     try {
+//       const storedUser = localStorage.getItem("currentUser")
+//       if (storedUser) {
+//         setUser(JSON.parse(storedUser))
+//       }
+//     } catch {
+//       setUser({})
+//     }
+//   }, [])
+//   useEffect(() => {
+//   const projectId = localStorage.getItem("projectId");
+
+//   if (projectId) {
+//     loadReleases(Number(projectId));
+//   }
+// }, []);
+// const loadReleases = async (projectId: number) => {
+//   const url = `${END_POINTS.GET_ALL_RELEASE_API}/${projectId}`;
+
+//   const res = await axios.get(url);
+
+//   const releases = res.data.data.filter(
+//     (item: any) => !item.deleted
+//   );
+
+//   setReleaseData(releases);
+
+//   if (releases.length > 0) {
+//     setSelectedRelease(releases[0].releaseId);
+
+//     useReleaseStore
+//       .getState()
+//       .setReleaseId(releases[0].releaseId);
+//   }
+// };
+
+//   // ✅ Project change trigger
+//   const handleProjectUpdate = async (id: number) => {
+//     localStorage.setItem("projectId", id.toString())
+//     // release item
+//     await loadReleases(id);
+//     // const url = `${END_POINTS.GET_ALL_RELEASE_API}/${id}`;
+
+//     // const res = await axios.get(url);
+
+//     // const releases = res.data.data.filter(
+//     //   (item: any) => !item.deleted
+//     // );
+
+//     // setReleaseData(releases);
+
+//     // if (releases.length > 0) {
+//     //   setSelectedRelease(releases[0].releaseId);
+//     //   setReleaseId(releases[0].releaseId);
+//     // }
+//     window.dispatchEvent(new Event("projectChanged"))
+//   }
+
+//   // ✅ Quick actions dropdown items
+//   const quickActionItems: MenuProps["items"] = quickActions.map((action) => {
+//     const Icon = action.icon
+//     return {
+//       key: action.name,
+//       label: (
+//         <div
+//           onClick={() => router.push(action.href)}
+//           className="quick-item-link"
+//         >
+//           <Icon size={16} color={action.iconColor} />
+//           <span>{action.name}</span>
+//         </div>
+//       ),
+//     }
+//   })
+
+//   const profileItems: MenuProps["items"] = [
+//     { key: "account", label: "My Account" },
+//     { key: "email", label: user.email || "", disabled: true },
+//     { key: "settings", label: "Settings" },
+//     { type: "divider" },
+//     {
+//       key: "logout",
+//       label: (
+//         <span style={{ color: "#ff4d4f" }}>
+//           <LogoutOutlined style={{ marginRight: 6 }} />
+//           Logout
+//         </span>
+//       ),
+//     },
+//   ]
+
+//   const handleProfileClick: MenuProps["onClick"] = ({ key }) => {
+//     if (key === "logout") {
+//       localStorage.removeItem("currentUser")
+//       localStorage.removeItem("token")
+//       router.push(ROUTES.LOGIN)
+//     }
+//   }
+
+//   const name = user.name || "User"
+//   const role = user.role || ""
+
+//   return (
+//     <header className="header">
+//       {/* LEFT */}
+//       <div className="header-left">
+//         <button
+//           onClick={() => setMobileMenuOpen(true)}
+//           className="mobile-menu-btn"
+//         >
+//           <Menu size={20} />
+//         </button>
+
+//         {isDashboard && (
+//           <div className="dashboard-controls">
+
+//             <ProjectSelector onProjectChange={handleProjectUpdate} />
+//             <Select
+//               className="release-selector"
+//               placeholder="Select Release"
+//               value={selectedRelease}
+//               // onChange={(value) => {
+//               //   setSelectedRelease(value);
+//               //   setReleaseId(value);
+
+//               //   window.dispatchEvent(
+//               //     new Event("releaseChanged")
+//               //   );
+//               // }}
+//               onChange={(value) => {
+//                 setSelectedRelease(value);
+//                 setReleaseId(value);
+//               }}
+//               style={{ width: 200 }}
+//               options={releaseData.map((item) => ({
+//                 label: item.releaseId,
+//                 value: item.releaseId,
+//               }))}
+//             />
+
+//             {/* Toggle */}
+//             <div className="toggle-container">
+//               <button
+//                 onClick={() => setDashboardType('server')}
+//                 className={cn("toggle-btn", dashboardType === 'server' && "active")}
+//               >
+//                 <Server size={14} /> Server
+//               </button>
+
+//               <button
+//                 onClick={() => setDashboardType('client')}
+//                 className={cn("toggle-btn", dashboardType === 'client' && "active")}
+//               >
+//                 <Monitor size={14} /> Client
+//               </button>
+//             </div>
+
+//           </div>
+//         )}
+//       </div>
+//       {/* // search box for the hole console search */}
+// <div className="search-box">
+//               <Search className="search-icon" />
+//               <Input
+//                 placeholder="Search metrics..."
+//                 value={dashboardSearch}
+//                 onChange={(e) => setDashboardSearch(e.target.value)}
+//                 className="search-input"
+//               />
+//             </div>
+
+//       {/* RIGHT */}
+//       <div className="header-right">
+
+//         {/* Quick Actions */}
+//         <Dropdown
+//           menu={{ items: quickActionItems }}
+//           trigger={['click']}
+//           placement="bottomRight"
+//           onOpenChange={(open) => setQuickActionsOpen(open)}
+//           classNames={{ root: 'custom-quick-dropdown' }}
+//         >
+//           <div className="quick-btn">
+//             <Plus size={16} />
+//             Quick Actions
+//             <ChevronDown
+//               size={14}
+//               style={{
+//                 transform: quickActionsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+//                 transition: '0.3s'
+//               }}
+//             />
+//           </div>
+//         </Dropdown>
+
+//         {/* Theme Toggle */}
+//         <Tooltip title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}>
+//           <Button
+//             onClick={toggleTheme}
+//             type="text"
+//             icon={
+//               isDarkMode ? (
+//                 <SunOutlined style={{ color: "#fadb14", fontSize: 22 }} />
+//               ) : (
+//                 <MoonOutlined style={{ fontSize: 22 }} />
+//               )
+//             }
+//           />
+//         </Tooltip>
+
+//         {/* User Dropdown */}
+//         <Dropdown
+//           menu={{ items: profileItems, onClick: handleProfileClick }}
+//           trigger={["click"]}
+//           placement="bottomRight"
+//           onOpenChange={(open) => setUserDropdownOpen(open)}
+//           classNames={{ root: 'user-dropdown' }}
+//         >
+//           <div className="user-profile">
+//             <div className="avatar">
+//               {(name || "U").slice(0, 2).toUpperCase()}
+//             </div>
+
+//             <div className="user-text">
+//               <p className="user-name">{name}</p>
+//               <p className="user-role">{role}</p>
+//             </div>
+
+//             <ChevronDown
+//               size={18}
+//               style={{
+//                 transform: userDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+//                 transition: '0.3s'
+//               }}
+//             />
+//           </div>
+//         </Dropdown>
+
+//       </div>
+//     </header>
+//   )
+// }
+
+
 'use client'
 
 import { useEffect, useState } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation' // 👈 Next.js App Router Hook
 import {
   Search, Plus, ChevronDown,
   Play, FileCode2, Layers, Activity,
@@ -573,33 +890,54 @@ interface Release {
   deleted?: boolean;
 }
 
-const quickActions = [
-  { name: 'New Test Run', icon: Play, iconColor: '#22c55e', href: '/execution/new' },
-  { name: 'Create Script', icon: FileCode2, iconColor: '#3b82f6', href: '/scripts/new' },
-  { name: 'New Scenario', icon: Layers, iconColor: '#8b5cf6', href: '/scenarios/new' },
-  { name: 'Live Monitor', icon: Activity, iconColor: '#10b981', href: '/monitoring' },
+// 🎯 Step 1: Aap bas yahan apne exact URLs/Routes set kar do:
+const quickActionsConfig = [
+  { 
+    name: 'Live Monitor', 
+    icon: Activity, 
+    iconColor: '#10b981', 
+    serverRoute: '/dashboards/live-monitor-dashboard', // 👈 Aapka Server URL
+    clientRoute: '/dashboards/live-monitor-dashboard'     // 👈 Aapka Client URL
+  },
+  { 
+    name: 'New Test Run', 
+    icon: Play, 
+    iconColor: '#22c55e', 
+    serverRoute: '/dashboards/summary-reports', // 👈 Aapka Server URL
+    clientRoute: '/execution/client-new'  // 👈 Aapka Client URL
+  },
+  { 
+    name: 'Create Script', 
+    icon: FileCode2, 
+    iconColor: '#3b82f6', 
+    serverRoute: '/dashboards/scripts',
+    clientRoute: '/dashboards/client-side-dashboards/client-scripts-create-view'
+  },
+  { 
+    name: 'New Scenario', 
+    icon: Layers, 
+    iconColor: '#8b5cf6', 
+    serverRoute: '/dashboards/scenarios', 
+    clientRoute: '/scenarios/client-create' 
+  },
 ]
 
 export function Header({ isDarkMode, toggleTheme }: HeaderProps) {
   const pathname = usePathname()
   const isDashboard = pathname.includes('/dashboard')
-  const router = useRouter()
+  const router = useRouter() // 👈 Next.js App Router Initialize
 
   const [quickActionsOpen, setQuickActionsOpen] = useState(false)
   const [userDropdownOpen, setUserDropdownOpen] = useState(false)
 
   const [user, setUser] = useState<User>({})
-  const [releaseData, setReleaseData] =
-    useState<Release[]>([]);
-  const [selectedRelease, setSelectedRelease] =
-    useState<string>();
-  const setReleaseId = useReleaseStore(
-    (state) => state.setReleaseId
-  );
+  const [releaseData, setReleaseData] = useState<Release[]>([]);
+  const [selectedRelease, setSelectedRelease] = useState<string>();
+  const setReleaseId = useReleaseStore((state) => state.setReleaseId);
 
   const {
     setMobileMenuOpen,
-    dashboardType,
+    dashboardType, // 'server' or 'client'
     dashboardSearch,
     setDashboardType,
     setDashboardSearch,
@@ -607,7 +945,6 @@ export function Header({ isDarkMode, toggleTheme }: HeaderProps) {
 
   const { unreadCount } = useNotificationStore()
 
-  // ✅ Load user safely
   useEffect(() => {
     try {
       const storedUser = localStorage.getItem("currentUser")
@@ -618,67 +955,60 @@ export function Header({ isDarkMode, toggleTheme }: HeaderProps) {
       setUser({})
     }
   }, [])
+
   useEffect(() => {
-  const projectId = localStorage.getItem("projectId");
+    const projectId = localStorage.getItem("projectId");
+    if (projectId) {
+      loadReleases(Number(projectId));
+    }
+  }, []);
 
-  if (projectId) {
-    loadReleases(Number(projectId));
-  }
-}, []);
-const loadReleases = async (projectId: number) => {
-  const url = `${END_POINTS.GET_ALL_RELEASE_API}/${projectId}`;
+  const loadReleases = async (projectId: number) => {
+    const url = `${END_POINTS.GET_ALL_RELEASE_API}/${projectId}`;
+    const res = await axios.get(url);
+    const releases = res.data.data.filter((item: any) => !item.deleted);
+    setReleaseData(releases);
 
-  const res = await axios.get(url);
+    if (releases.length > 0) {
+      setSelectedRelease(releases[0].releaseId);
+      useReleaseStore.getState().setReleaseId(releases[0].releaseId);
+    }
+  };
 
-  const releases = res.data.data.filter(
-    (item: any) => !item.deleted
-  );
-
-  setReleaseData(releases);
-
-  if (releases.length > 0) {
-    setSelectedRelease(releases[0].releaseId);
-
-    useReleaseStore
-      .getState()
-      .setReleaseId(releases[0].releaseId);
-  }
-};
-
-  // ✅ Project change trigger
   const handleProjectUpdate = async (id: number) => {
     localStorage.setItem("projectId", id.toString())
-    // release item
     await loadReleases(id);
-    // const url = `${END_POINTS.GET_ALL_RELEASE_API}/${id}`;
-
-    // const res = await axios.get(url);
-
-    // const releases = res.data.data.filter(
-    //   (item: any) => !item.deleted
-    // );
-
-    // setReleaseData(releases);
-
-    // if (releases.length > 0) {
-    //   setSelectedRelease(releases[0].releaseId);
-    //   setReleaseId(releases[0].releaseId);
-    // }
     window.dispatchEvent(new Event("projectChanged"))
   }
 
-  // ✅ Quick actions dropdown items
-  const quickActionItems: MenuProps["items"] = quickActions.map((action) => {
+  // 🎯 Step 2: router.push() Navigation Function
+  const handleActionClick = (action: typeof quickActionsConfig[0]) => {
+    // Current Dashboard Mode check karenge ('server' vs 'client')
+    const targetUrl = dashboardType === 'server' ? action.serverRoute : action.clientRoute;
+
+    // Direct router.push se navigate karenge
+    if (targetUrl) {
+      router.push(targetUrl);
+    }
+  }
+
+  // 🎯 Dropdown menu options render function
+  const quickActionItems: MenuProps["items"] = quickActionsConfig.map((action) => {
     const Icon = action.icon
+
     return {
       key: action.name,
       label: (
         <div
-          onClick={() => router.push(action.href)}
+          onClick={() => handleActionClick(action)}
           className="quick-item-link"
+          style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 4px', cursor: 'pointer' }}
         >
           <Icon size={16} color={action.iconColor} />
           <span>{action.name}</span>
+          <span style={{ fontSize: '10px', color: '#8c8c8c', marginLeft: 'auto', textTransform: 'uppercase' }}>
+            ({dashboardType})
+          </span>
         </div>
       ),
     }
@@ -724,20 +1054,11 @@ const loadReleases = async (projectId: number) => {
 
         {isDashboard && (
           <div className="dashboard-controls">
-
             <ProjectSelector onProjectChange={handleProjectUpdate} />
             <Select
               className="release-selector"
               placeholder="Select Release"
               value={selectedRelease}
-              // onChange={(value) => {
-              //   setSelectedRelease(value);
-              //   setReleaseId(value);
-
-              //   window.dispatchEvent(
-              //     new Event("releaseChanged")
-              //   );
-              // }}
               onChange={(value) => {
                 setSelectedRelease(value);
                 setReleaseId(value);
@@ -765,25 +1086,24 @@ const loadReleases = async (projectId: number) => {
                 <Monitor size={14} /> Client
               </button>
             </div>
-
           </div>
         )}
       </div>
-      {/* // search box for the hole console search */}
-<div className="search-box">
-              <Search className="search-icon" />
-              <Input
-                placeholder="Search metrics..."
-                value={dashboardSearch}
-                onChange={(e) => setDashboardSearch(e.target.value)}
-                className="search-input"
-              />
-            </div>
+
+      {/* SEARCH BOX */}
+      <div className="search-box">
+        <Search className="search-icon" />
+        <Input
+          placeholder="Search metrics..."
+          value={dashboardSearch}
+          onChange={(e) => setDashboardSearch(e.target.value)}
+          className="search-input"
+        />
+      </div>
 
       {/* RIGHT */}
       <div className="header-right">
-
-        {/* Quick Actions */}
+        {/* Quick Actions Dropdown */}
         <Dropdown
           menu={{ items: quickActionItems }}
           trigger={['click']}
@@ -846,7 +1166,6 @@ const loadReleases = async (projectId: number) => {
             />
           </div>
         </Dropdown>
-
       </div>
     </header>
   )

@@ -486,6 +486,7 @@ const [savedTargets, setSavedTargets] =
               
             </div>
 <Button
+className="configure-target"
   onClick={() =>
     setTargetModalOpen(true)
   }

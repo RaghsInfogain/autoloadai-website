@@ -3,7 +3,7 @@
   background: var(--db-bg-card);
   border: 1px solid var(--db-border);
   border-radius: 8px;
-  padding: 14px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -162,8 +162,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 6px;
-  padding-top: 8px;
+  /* margin-top: 6px;
+  padding-top: 8px; */
   border-top: 1px dashed var(--db-border);
 }
 

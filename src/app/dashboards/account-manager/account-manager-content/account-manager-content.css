@@ -1,0 +1,303 @@
+.account-manager-dashboard {
+  padding: 24px;
+  background-color: var(--db-bg-body);
+  background-image: var(--gradient-mesh);
+  min-height: 100vh;
+  color: var(--db-text-main);
+}
+
+/* Header Section */
+.dash-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.status-pill-online {
+  font-size: 12px;
+  color: var(--status-success);
+  background: var(--status-success-bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--status-success-bg);
+}
+
+.dash-title {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 8px 0 4px 0;
+  color: var(--db-text-main);
+}
+
+.dash-subtitle {
+  color: var(--db-text-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.dash-header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-secondary-dark {
+  background: var(--db-bg-card) !important;
+  border: 1px solid var(--db-border) !important;
+  color: var(--db-text-muted) !important;
+  border-radius: 8px !important;
+}
+
+/* Summary Metrics Grid (4 Column Layout) */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.metric-card {
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+}
+
+.metric-card.purple-theme {
+  background: var(--summary-purple-bg);
+  border: 1px solid var(--summary-purple-border);
+  box-shadow: 0 4px 20px rgba(var(--summary-purple-glow), 0.12);
+}
+
+.metric-card.blue-theme {
+  background: var(--summary-blue-bg);
+  border: 1px solid var(--summary-blue-border);
+  box-shadow: 0 4px 20px rgba(var(--summary-blue-glow), 0.12);
+}
+
+.metric-card.green-theme {
+  background: var(--summary-green-bg);
+  border: 1px solid var(--summary-green-border);
+  box-shadow: 0 4px 20px rgba(var(--summary-green-glow), 0.12);
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--db-text-muted);
+  letter-spacing: 0.5px;
+}
+
+.metric-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.metric-icon-box.purple { background: var(--summary-purple-bg); color: var(--sb-active-color); }
+.metric-icon-box.blue { background: var(--primary-light); color: var(--primary); }
+.metric-icon-box.green { background: var(--status-success-bg); color: var(--status-success); }
+
+.metric-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--db-text-main);
+  margin: 12px 0 4px 0;
+}
+
+.metric-subtext {
+  font-size: 12px;
+  color: var(--db-text-muted);
+}
+
+.metric-subtext .highlight-active {
+  color: var(--status-success);
+  font-weight: 600;
+}
+
+/* Program Oversight Section */
+.program-oversight-section {
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.section-title-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title-wrapper h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--db-text-main);
+  margin: 0;
+}
+
+.expand-tip {
+  font-size: 12px;
+  color: var(--db-text-muted);
+}
+
+/* Table Custom Styling */
+.program-expandable-table .ant-table {
+  background: transparent !important;
+  color: var(--db-text-main) !important;
+}
+
+.program-expandable-table .ant-table-thead > tr > th {
+  background: var(--db-table-header) !important;
+  color: var(--db-text-muted) !important;
+  border-bottom: 1px solid var(--db-border) !important;
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.program-expandable-table .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--db-border) !important;
+  color: var(--db-text-main) !important;
+}
+
+.program-table-name {
+  font-weight: 600;
+  color: var(--db-text-main);
+}
+
+/* Expand Plus/Minus Buttons */
+.expand-btn {
+  background: var(--db-bg-sidebar) !important;
+  border: 1px solid var(--db-border) !important;
+  color: var(--primary) !important;
+  border-radius: 6px !important;
+  width: 26px !important;
+  height: 26px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.2s ease;
+}
+
+.expand-btn:hover {
+  background: var(--primary-light) !important;
+  border-color: var(--primary) !important;
+}
+
+.expand-btn.expanded {
+  color: var(--accent-red) !important;
+}
+
+/* Nested Project Table */
+.nested-projects-container {
+  background: var(--db-bg-sidebar);
+  border: 1px solid var(--db-border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+}
+
+.nested-header {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--db-text-muted);
+  margin-bottom: 10px;
+}
+
+.nested-project-title {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.status-badge.status-active {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.status-badge.status-inactive {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+/* ==========================================
+   TABLES GRID & HEADER LAYOUT (FLEX)
+   ========================================== */
+
+/* Both tables side-by-side in flex layout */
+.tables-grid {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+  width: 100%;
+  margin-top: 24px;
+}
+
+/* Individual table wrapper box */
+.table-card-wrapper {
+  flex: 1;
+  min-width: 0; /* Flexbox text-overflow fix */
+  background: var(--db-bg-card, #1f1f1f);
+  border: 1px solid var(--db-border, #303030);
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Table Header Flexbox - Heading + Action Button Single Line */
+.table-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--db-border, #303030);
+  width: 100%;
+}
+
+.table-card-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--db-text-main, #ffffff);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Action Cell inside Table Rows */
+.table-action-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Responsive adjustment for small screens */
+@media (max-width: 992px) {
+  .tables-grid {
+    flex-direction: column;
+  }
+}

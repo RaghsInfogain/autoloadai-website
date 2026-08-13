@@ -119,18 +119,36 @@ export default function ProjectDashboard() {
       .catch(() => setPassPercentageSpinner(false));
   };
 
-  const getTransactionProject = (id: string | number) => {
-    setTransactionProjectSpinner(true);
-    const url = END_POINTS.PROJECT_TRANSACTION_PROJECT_API;
-    const headers = { "Content-Type": "application/json; charset=utf-8" };
-    const params = { "projectId": id };
-    axios.get(url, { headers, params })
-      .then((res) => {
-        setTransactionProjectSpinner(false);
-        setTransactionProjectData(res.data);
-      })
-      .catch(() => setTransactionProjectSpinner(false));
+ const getTransactionProject = (id: string | number) => {
+  setTransactionProjectSpinner(true);
+
+  const url = END_POINTS.PROJECT_TRANSACTION_PROJECT_API;
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
   };
+  const params = { projectId: id };
+
+  axios
+    .get(url, { headers, params })
+    .then((res) => {
+      setTransactionProjectSpinner(false);
+
+      const data = Array.isArray(res.data)
+        ? res.data
+        : Array.isArray(res.data?.data)
+          ? res.data.data
+          : Array.isArray(res.data?.content)
+            ? res.data.content
+            : [];
+
+      setTransactionProjectData(data);
+    })
+    .catch((error) => {
+      console.error("PROJECT_TRANSACTION_PROJECT_API error:", error);
+      setTransactionProjectData([]);
+      setTransactionProjectSpinner(false);
+    });
+};
 
   return (     
     <div className="dark-theme-wrapper">

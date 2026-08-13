@@ -37,7 +37,7 @@
 }
 
 .brand-desc {
-  color: #94a3b8;
+  color: var(--db-text-main)!important;
   font-size: 11px;
   line-height: 1.5;
   margin: 0;
@@ -60,14 +60,14 @@
 }
 
 .anomaly-header h3 {
-  color: #f8fafc;
+  color: var(--db-text-main)!important;;
   font-size: 15px;
   font-weight: 800;
   margin: 0;
 }
 
 .anomaly-header p {
-  color: #64748b;
+  color:var(--db-text-main)!important;
   font-size: 11px;
   margin: 2px 0 0 0;
 }
@@ -83,7 +83,7 @@
 
 .view-diag-btn:hover {
   background: rgba(255, 255, 255, 0.1) !important;
-  color: #ffffff !important;
+  color: var(--db-text-main)!important;
 }
 
 /* Grid Layout for Anomaly Cards */
@@ -127,7 +127,7 @@
 .blue-icon { color: #3b82f6; }
 
 .item-title-group h4 {
-  color: #f1f5f9;
+  color:var(--db-text-main)!important;
   font-size: 12px;
   font-weight: 800;
   margin: 0;

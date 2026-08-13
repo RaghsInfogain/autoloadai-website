@@ -391,7 +391,7 @@ function Header() {
               whileTap={{ scale: 0.98 }}
             >
               <Image
-                src="/side-logo-small.svg"
+                src="/images/side-logo-small.svg"
                 alt="Autoload.AI"
                 width={180}
                 height={40}

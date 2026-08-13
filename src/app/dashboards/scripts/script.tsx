@@ -832,6 +832,7 @@ import ExecuteScript from "./execute-scripts/execute-scripts";
 import UiLiveDashboardContainer from "../client-side-dashboards/ui-live-dashboard/live-dashboard/client-live-dashboard";
 import PerfBotScripts from "../client-side-dashboards/client-side-scripts/PerfBotScripts";
 import { useUIStore } from "@/store";
+import CreateScript from "./create-script/create-script";
 
 interface ScriptData {
   id: string | number;
@@ -862,7 +863,7 @@ const RecentScript: React.FC = () => {
   
   // Controls States
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('list');
   const [sortKey, setSortKey] = useState<'name' | 'date' | 'id'>('date');
   const [filterType, setFilterType] = useState<string>('ALL');
 
@@ -1155,6 +1156,7 @@ const { dashboardType } = useUIStore();
             Download All
           </Button>
           <UploadScript onSuccess={onCreateUploadSuccess} />
+          <CreateScript onSuccess={onCreateUploadSuccess}/>
         </div>
       </div>
 

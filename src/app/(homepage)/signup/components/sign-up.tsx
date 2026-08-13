@@ -89,7 +89,7 @@ export default function SignUp() {
           <Link href="/">
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
               <Image
-                src="/side-logo.svg"
+                src="/images/side-logo.svg"
                 alt="Autoload.AI"
                 width={180}
                 height={50}

@@ -874,6 +874,277 @@
 
 // export default SideBar;
 
+// "use client";
+
+// import React, { useState, useEffect } from "react";
+// import { Menu } from "antd";
+// import { useRouter, usePathname } from "next/navigation";
+// import {
+//   LayoutDashboard, Activity, FileText, Code2,
+//   Terminal, BarChart3, Settings, Bot, Zap,
+//   Calendar, FileJson, Download, Upload, Cpu,
+//   HardDrive, Key, BarChart
+// } from "lucide-react";
+// import "./sidebar.css";
+
+// const getCurrentUser = () => {
+//   if (typeof window === "undefined") return {};
+//   const user = localStorage.getItem('currentUser');
+//   return user ? JSON.parse(user) : {};
+// };
+
+// const getRole = () => getCurrentUser()?.role;
+
+// import { ROLES } from "@/lib/role-config";
+// import { ROUTES } from "@/lib/routes";
+// import { useUIStore } from "@/store";
+
+// interface SideBarProps {
+//   collapsed: boolean;
+//   isDarkMode: boolean;
+//   toggleTheme: () => void;
+// }
+
+// const SideBar: React.FC<SideBarProps> = ({
+//   collapsed,
+//   isDarkMode,
+//   toggleTheme
+// }) => {
+//   const router = useRouter();
+//   const pathname = usePathname();
+//   const [role, setRole] = useState<string>("");
+
+//   useEffect(() => {
+//     const currentRole = getRole();
+//     if (currentRole) setRole(currentRole);
+//   }, []);
+
+//   const getItem = (label: any, key: string, url?: string, icon?: any, children?: any) => ({
+//     key: url ? url : key,
+//     icon,
+//     children,
+//     label,
+//     onClick: () => url ? router.push(url) : null,
+//   });
+
+//   // const getDashboardItems = () => {
+//   //   const subItems = [];
+//   //   const common = [
+//   //     getItem("Performance Bot Dashboard", "bot-db", "/dashboards/performance-bot", <Bot size={16} />),
+//   //     getItem("Engineer", "engineer-db", ROUTES.ENGINEER_DASHBOARD, <Zap size={16} />),
+//   //   ];
+
+//   //   if (role === ROLES.PROGRAM_MANAGER) {
+//   //     subItems.push(
+//   //       getItem("Project", "project-db", ROUTES.PROJECT_DASHBOARD, <BarChart size={16} />),
+//   //       getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
+//   //       ...common,
+//   //       getItem("Licence Module", "licence", "/dashboards/licence", <Key size={16} />)
+//   //     );
+//   //   } else if (role === ROLES.PROJECT_MANAGER) {
+//   //     subItems.push(
+//   //       getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
+//   //       ...common
+//   //     );
+//   //   } else {
+//   //     subItems.push(...common);
+//   //   }
+//   //   return subItems;
+//   // };
+// const { dashboardType } = useUIStore();
+//   const items = [
+//     getItem("Dashboard", "dashboard-parent", ROUTES.MAIN_DASHBOARD, <LayoutDashboard size={18} />, ),
+
+//     // dashboardType === 'server' &&
+//     getItem("Live-Test", "live-test", ROUTES.LIVE_DASHBOARD, <Activity size={18} />),
+//     // : getItem("Live Dashboard", "bot-live", "/dashboards/client-side-dashboards/ui-live-dashboard/live-dashboard", <FileText size={14} />),
+
+//     getItem("Results", "reports-parent", undefined, <FileText size={18} />, [
+//       getItem("Upload Result", "upload", ROUTES.UPLOAD_RESULTS, <Upload size={14} />),
+//       getItem("Reports Results", "reports-results", ROUTES.REPORTS_RESULTS, <Code2 size={18} />),
+//     ]), 
+
+//     // dashboardType === 'server'
+//   getItem("Scripts", "script", ROUTES.SCRIPTS, <Code2 size={18} />),
+//   getItem("Client Scripts", "client-script", "/dashboards/client-side-dashboards/client-side-scripts", <FileText size={14} />),
+
+//     getItem("Scenarios", "scenario", ROUTES.SCENARIOS, <Terminal size={18} />),
+//     // getItem("All Results", "results", "/dashboards/results", <FileJson size={18} />),
+//     getItem("Utility", "utility-parent", undefined, <Settings size={18} />, [
+//       // getItem("Download Recorder", "rec", "/utility/recorder", <Download size={14} />),
+//       // getItem("Load Generator", "gen", "/utility/generator", <Cpu size={14} />),
+//       getItem("Release Management", "rel-mg", ROUTES.RELEASE_MANAGEMENT, <HardDrive size={14} />),
+//       // getItem("Execution Scheduler", "sched", "/utility/scheduler", <Calendar size={14} />),
+//     ]),
+//     getItem("Storm Crawler", "ui-storm", "/dashboards/client-side-dashboards/strom-crawler", <FileText size={14} />),
+//     // getItem("Live Dashboard", "bot-live", "/dashboards/client-side-dashboards/ui-live-dashboard/live-dashboard", <FileText size={14} />), 
+//     getItem("Scripts View", "script-view", "/dashboards/client-side-dashboards/client-scripts-create-view", <Code2 size={14} />),
+
+//     // getItem("Performance Bot", "bot-parent", undefined, <Bot size={18} />, [
+//     //   getItem("Live Dashboard", "bot-live", "/bot/live", <Activity size={14} />),
+//     //   getItem("Report Dashboard", "bot-rep", "/bot/reports", <FileText size={14} />),
+//     //   getItem("Performance Scenario", "bot-scen", "/bot/scenarios", <BarChart3 size={14} />),
+//     //   getItem("Scripts View", "script-view", "/dashboards/client-side-dashboards/client-scripts-create-view", <Code2 size={14} />),
+//     // ]),
+
+//   ];
+
+//   return (
+//     <div className={`h-full flex flex-col ${
+//       isDarkMode ? "bg-[#050B15] border-r border-gray-800" : "bg-white border-r border-gray-200"
+//     }`}>
+//       <div className={`p-4 border-b flex items-center gap-3 ${isDarkMode ? "border-gray-800" : "border-gray-200"}`}>
+//         <div className="w-9 h-9 rounded-lg flex items-center justify-center ">
+//          <img src="/side-logo-small.svg " alt="Logo" className="w-8 h-8" />
+//         </div>
+//         {!collapsed && (
+//           <span className={`font-bold text-lg whitespace-nowrap ${isDarkMode ? "text-white" : "text-gray-800"}`}>
+//             Autoload.AI
+//           </span>
+//         )}
+//       </div>
+
+//       <div className="flex-1 overflow-y-auto pt-4 pb-12">
+//         <Menu
+//           key={role + (isDarkMode ? 'dark' : 'light')}
+//           mode="inline"
+//           theme={isDarkMode ? "dark" : "light"}
+//           selectedKeys={[pathname]}
+//           defaultOpenKeys={['dashboard-parent']}
+//           items={items}
+//           inlineCollapsed={collapsed}
+//           className="bg-transparent border-none"
+//         />
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default SideBar;
+
+// "use client";
+
+// import React, { useState, useEffect } from "react";
+// import { Menu } from "antd";
+// import { useRouter, usePathname } from "next/navigation";
+// import {
+//   LayoutDashboard, Activity, FileText, Code2,
+//   Terminal, Settings, Upload, HardDrive
+// } from "lucide-react";
+// import "./sidebar.css";
+
+// const getCurrentUser = () => {
+//   if (typeof window === "undefined") return {};
+//   const user = localStorage.getItem('currentUser');
+//   return user ? JSON.parse(user) : {};
+// };
+
+// const getRole = () => getCurrentUser()?.role;
+
+// import { ROUTES } from "@/lib/routes";
+// import { useUIStore } from "@/store";
+
+// interface SideBarProps {
+//   collapsed: boolean;
+//   isDarkMode: boolean;
+//   toggleTheme: () => void;
+// }
+
+// const SideBar: React.FC<SideBarProps> = ({
+//   collapsed,
+//   isDarkMode
+// }) => {
+//   const router = useRouter();
+//   const pathname = usePathname();
+//   const [role, setRole] = useState<string>("");
+
+//   useEffect(() => {
+//     const currentRole = getRole();
+//     if (currentRole) setRole(currentRole);
+//   }, []);
+
+//   const getItem = (label: any, key: string, url?: string, icon?: any, children?: any) => ({
+//     key: url || key,
+//     icon,
+//     children,
+//     label,
+//     onClick: () => url ? router.push(url) : null,
+//   });
+
+//   const { dashboardType } = useUIStore();
+
+//   const items = [
+//     getItem("Dashboard", "dashboard-parent", ROUTES.MAIN_DASHBOARD, <LayoutDashboard size={18} />),
+//     getItem("Live-Test", "live-test", ROUTES.LIVE_DASHBOARD, <Activity size={18} />),
+//     getItem("Results", "reports-parent", undefined, <FileText size={18} />, [
+//       getItem("Upload Result", "upload", ROUTES.UPLOAD_RESULTS, <Upload size={14} />),
+//       getItem("Reports Results", "reports-results", ROUTES.REPORTS_RESULTS, <Code2 size={18} />),
+//     ]), 
+//     getItem("Scripts", "script", ROUTES.SCRIPTS, <Code2 size={18} />),
+//     getItem("Client Scripts", "client-script", "/dashboards/client-side-dashboards/client-side-scripts", <FileText size={14} />),
+//     getItem("Scenarios", "scenario", ROUTES.SCENARIOS, <Terminal size={18} />),
+//     getItem("Utility", "utility-parent", undefined, <Settings size={18} />, [
+//       getItem("Release Management", "rel-mg", ROUTES.RELEASE_MANAGEMENT, <HardDrive size={14} />),
+//     ]),
+//     getItem("Storm Crawler", "ui-storm", "/dashboards/client-side-dashboards/strom-crawler", <FileText size={14} />),
+//     getItem("Scripts View", "script-view", "/dashboards/client-side-dashboards/client-scripts-create-view", <Code2 size={14} />),
+//   ];
+
+//   // Flexible Path Matching Algorithm: Current URL path check
+//   const getSelectedKeys = () => {
+//     if (!pathname) return [];
+    
+//     // Check if pathname matches any item URL directly or as a sub-path
+//     const allUrls = [
+//       ROUTES.MAIN_DASHBOARD,
+//       ROUTES.LIVE_DASHBOARD,
+//       ROUTES.UPLOAD_RESULTS,
+//       ROUTES.REPORTS_RESULTS,
+//       ROUTES.SCRIPTS,
+//       "/dashboards/client-side-dashboards/client-side-scripts",
+//       ROUTES.SCENARIOS,
+//       ROUTES.RELEASE_MANAGEMENT,
+//       "/dashboards/client-side-dashboards/strom-crawler",
+//       "/dashboards/client-side-dashboards/client-scripts-create-view"
+//     ];
+
+//     const matched = allUrls.find(url => url && (pathname === url || pathname.startsWith(url)));
+//     return matched ? [matched] : [pathname];
+//   };
+
+//   return (
+//     <div className={`h-full flex flex-col ${
+//       isDarkMode ? "bg-[#050B15] border-r border-gray-800" : "bg-white border-r border-gray-200"
+//     }`}>
+//       <div className={`p-4 border-b flex items-center gap-3 ${isDarkMode ? "border-gray-800" : "border-gray-200"}`}>
+//         <div className="w-9 h-9 rounded-lg flex items-center justify-center">
+//           <img src="/side-logo-small.svg" alt="Logo" className="w-8 h-8" />
+//         </div>
+//         {!collapsed && (
+//           <span className={`font-bold text-lg whitespace-nowrap ${isDarkMode ? "text-white" : "text-gray-800"}`}>
+//             Autoload.AI
+//           </span>
+//         )}
+//       </div>
+
+//       <div className="flex-1 overflow-y-auto pt-4 pb-12">
+//         <Menu
+//           key={role + (isDarkMode ? 'dark' : 'light')}
+//           mode="inline"
+//           theme={isDarkMode ? "dark" : "light"}
+//           selectedKeys={getSelectedKeys()}
+//           defaultOpenKeys={['reports-parent', 'utility-parent']}
+//           items={items}
+//           inlineCollapsed={collapsed}
+//           className="custom-autoload-sidebar-menu"
+//         />
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default SideBar;
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -881,9 +1152,7 @@ import { Menu } from "antd";
 import { useRouter, usePathname } from "next/navigation";
 import {
   LayoutDashboard, Activity, FileText, Code2,
-  Terminal, BarChart3, Settings, Bot, Zap,
-  Calendar, FileJson, Download, Upload, Cpu,
-  HardDrive, Key, BarChart
+  Terminal, Settings, Upload, HardDrive
 } from "lucide-react";
 import "./sidebar.css";
 
@@ -895,7 +1164,6 @@ const getCurrentUser = () => {
 
 const getRole = () => getCurrentUser()?.role;
 
-import { ROLES } from "@/lib/role-config";
 import { ROUTES } from "@/lib/routes";
 
 interface SideBarProps {
@@ -904,14 +1172,12 @@ interface SideBarProps {
   toggleTheme: () => void;
 }
 
-const SideBar: React.FC<SideBarProps> = ({
-  collapsed,
-  isDarkMode,
-  toggleTheme
-}) => {
+const SideBar: React.FC<SideBarProps> = ({ collapsed, isDarkMode }) => {
   const router = useRouter();
   const pathname = usePathname();
   const [role, setRole] = useState<string>("");
+  // Controlled state for Submenu collapse/expand to avoid automatic opening
+  const [openKeys, setOpenKeys] = useState<string[]>([]);
 
   useEffect(() => {
     const currentRole = getRole();
@@ -919,75 +1185,64 @@ const SideBar: React.FC<SideBarProps> = ({
   }, []);
 
   const getItem = (label: any, key: string, url?: string, icon?: any, children?: any) => ({
-    key: url ? url : key,
+    key: url || key,
     icon,
     children,
     label,
     onClick: () => url ? router.push(url) : null,
   });
 
-  // const getDashboardItems = () => {
-  //   const subItems = [];
-  //   const common = [
-  //     getItem("Performance Bot Dashboard", "bot-db", "/dashboards/performance-bot", <Bot size={16} />),
-  //     getItem("Engineer", "engineer-db", ROUTES.ENGINEER_DASHBOARD, <Zap size={16} />),
-  //   ];
-
-  //   if (role === ROLES.PROGRAM_MANAGER) {
-  //     subItems.push(
-  //       getItem("Project", "project-db", ROUTES.PROJECT_DASHBOARD, <BarChart size={16} />),
-  //       getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
-  //       ...common,
-  //       getItem("Licence Module", "licence", "/dashboards/licence", <Key size={16} />)
-  //     );
-  //   } else if (role === ROLES.PROJECT_MANAGER) {
-  //     subItems.push(
-  //       getItem("Release", "release-db", ROUTES.RELEASE_DASHBOARD, <Calendar size={16} />),
-  //       ...common
-  //     );
-  //   } else {
-  //     subItems.push(...common);
-  //   }
-  //   return subItems;
-  // };
-
   const items = [
-    getItem("Dashboard", "dashboard-parent", ROUTES.MAIN_DASHBOARD, <LayoutDashboard size={18} />, ),
+    getItem("Dashboard", "dashboard-parent", ROUTES.MAIN_DASHBOARD, <LayoutDashboard size={18} />),
     getItem("Live-Test", "live-test", ROUTES.LIVE_DASHBOARD, <Activity size={18} />),
     getItem("Results", "reports-parent", undefined, <FileText size={18} />, [
       getItem("Upload Result", "upload", ROUTES.UPLOAD_RESULTS, <Upload size={14} />),
       getItem("Reports Results", "reports-results", ROUTES.REPORTS_RESULTS, <Code2 size={18} />),
-    ]),
+    ]), 
     getItem("Scripts", "script", ROUTES.SCRIPTS, <Code2 size={18} />),
+    getItem("Client Scripts", "client-script", "/dashboards/client-side-dashboards/client-side-scripts", <FileText size={14} />),
     getItem("Scenarios", "scenario", ROUTES.SCENARIOS, <Terminal size={18} />),
-    getItem("All Results", "results", "/dashboards/results", <FileJson size={18} />),
     getItem("Utility", "utility-parent", undefined, <Settings size={18} />, [
-      getItem("Download Recorder", "rec", "/utility/recorder", <Download size={14} />),
-      getItem("Load Generator", "gen", "/utility/generator", <Cpu size={14} />),
       getItem("Release Management", "rel-mg", ROUTES.RELEASE_MANAGEMENT, <HardDrive size={14} />),
-      getItem("Execution Scheduler", "sched", "/utility/scheduler", <Calendar size={14} />),
     ]),
     getItem("Storm Crawler", "ui-storm", "/dashboards/client-side-dashboards/strom-crawler", <FileText size={14} />),
-    getItem("Live Dashboard", "bot-live", "/dashboards/client-side-dashboards/ui-live-dashboard/live-dashboard", <FileText size={14} />), 
-
-    getItem("Performance Bot", "bot-parent", undefined, <Bot size={18} />, [
-      getItem("Live Dashboard", "bot-live", "/bot/live", <Activity size={14} />),
-      getItem("Report Dashboard", "bot-rep", "/bot/reports", <FileText size={14} />),
-      getItem("Performance Scenario", "bot-scen", "/bot/scenarios", <BarChart3 size={14} />),
-      getItem("Scripts", "bot-script", "/bot/scripts", <Code2 size={14} />),
-    ]),
+    getItem("Scripts View", "script-view", "/dashboards/client-side-dashboards/client-scripts-create-view", <Code2 size={14} />),
   ];
 
+  const getSelectedKeys = () => {
+    if (!pathname) return [];
+    
+    const allUrls = [
+      ROUTES.MAIN_DASHBOARD,
+      ROUTES.LIVE_DASHBOARD,
+      ROUTES.UPLOAD_RESULTS,
+      ROUTES.REPORTS_RESULTS,
+      ROUTES.SCRIPTS,
+      "/dashboards/client-side-dashboards/client-side-scripts",
+      ROUTES.SCENARIOS,
+      ROUTES.RELEASE_MANAGEMENT,
+      "/dashboards/client-side-dashboards/strom-crawler",
+      "/dashboards/client-side-dashboards/client-scripts-create-view"
+    ];
+
+    const matched = allUrls.find(url => url && (pathname === url || pathname.startsWith(url)));
+    return matched ? [matched] : [pathname];
+  };
+
   return (
-    <div className={`h-full flex flex-col ${
-      isDarkMode ? "bg-[#050B15] border-r border-gray-800" : "bg-white border-r border-gray-200"
+    <div className={`h-full flex flex-col transition-colors duration-200 ${
+      isDarkMode ? "bg-[#050B15] border-r border-gray-800" : "bg-white border-r border-slate-200"
     }`}>
-      <div className={`p-4 border-b flex items-center gap-3 ${isDarkMode ? "border-gray-800" : "border-gray-200"}`}>
-        <div className="w-9 h-9 rounded-lg flex items-center justify-center ">
-         <img src="/side-logo-small.svg " alt="Logo" className="w-8 h-8" />
+      <div className={`p-3 border-b flex items-center gap-3 ${
+        isDarkMode ? "border-gray-800" : "border-slate-200"
+      }`}>
+        <div className="w-9 h-9 rounded-lg flex items-center justify-center">
+          <img  src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/side-logo-small.svg`} alt="Logo" className="w-8 h-8" />
         </div>
         {!collapsed && (
-          <span className={`font-bold text-lg whitespace-nowrap ${isDarkMode ? "text-white" : "text-gray-800"}`}>
+          <span className={`font-bold text-lg whitespace-nowrap ${
+            isDarkMode ? "text-white" : "text-slate-900"
+          }`}>
             Autoload.AI
           </span>
         )}
@@ -995,14 +1250,14 @@ const SideBar: React.FC<SideBarProps> = ({
 
       <div className="flex-1 overflow-y-auto pt-4 pb-12">
         <Menu
-          key={role + (isDarkMode ? 'dark' : 'light')}
           mode="inline"
           theme={isDarkMode ? "dark" : "light"}
-          selectedKeys={[pathname]}
-          defaultOpenKeys={['dashboard-parent']}
+          selectedKeys={getSelectedKeys()}
+          openKeys={openKeys}
+          onOpenChange={(keys) => setOpenKeys(keys as string[])}
           items={items}
           inlineCollapsed={collapsed}
-          className="bg-transparent border-none"
+          className="custom-autoload-sidebar-menu"
         />
       </div>
     </div>

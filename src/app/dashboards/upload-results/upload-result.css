@@ -124,7 +124,7 @@
 .upload-release .ant-select-selection-item{color:var(--db-text-main)!important}
 .upload-release .ant-select-arrow{color:var(--db-text-muted)!important}
 
-.upload-button .ant-btn{
+.upload-button .ant-btn, .configure-target{
   height:52px!important;
   padding:0 24px!important;
   border:none!important;
@@ -136,11 +136,13 @@
   animation:gradientMove 5s linear infinite;
   transition:.3s;
 }
-.upload-button .ant-btn:hover{
+.upload-button .ant-btn:hover, .configure-target{
   transform:translateY(-3px) scale(1.02);
   box-shadow:0 10px 24px var(--db-accent-glow);
 }
-
+.upload-progress .ant-progress-indicator{
+  color:var(--db-accent)!important;
+}
 .upload-progress{
  display:flex;
  align-items:center;
@@ -186,11 +188,12 @@
  .upload-button,
  .upload-progress,
  .upload-runid,
+ .configure-target,
  .upload-release{
    width:100%;
  }
  .upload-button .ant-btn,
- .upload-runid .ant-btn{
+ .upload-runid .ant-btn, .configure-target{
    width:100%;
  }
 }

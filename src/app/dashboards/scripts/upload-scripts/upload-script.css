@@ -29,14 +29,41 @@
 .drawer-input-field .ant-input-group-addon{
     color: var(--db-text-main);
 }
-
-.upload-drawer-button{
-    background-color: rgb(240, 122, 3);
-    border: none;
-    color: white;
-    margin-left: 10px;
+.upload-drawer-button {
+  /* Default Theme Styles */
+  background: var(--db-accent, linear-gradient(135deg, #00F2FE 0%, #00C6FF 50%, #0072FF 100%)) !important;
+  border: none !important;
+  color: var(--db-text-main, #ffffff) !important;
+  font-weight: 600;
+  border-radius: 8px !important;
+  height: 35px;
+  box-shadow: 0 4px 12px var(--db-accent-glow, rgba(0, 188, 212, 0.18));
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
 }
 
-.upload-drawer-button:focus, .upload-drawer-button:active, .upload-drawer-button:hover {
-    background-color: rgb(240, 122, 3) !important;
+/* Hover, Focus & Active States */
+.upload-drawer-button:hover,
+.upload-drawer-button:focus {
+  background: var(--db-accent, linear-gradient(135deg, #00F2FE 0%, #00C6FF 50%, #0072FF 100%)) !important;
+  color: var(--db-text-main, #ffffff) !important;
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px var(--db-accent-glow, rgba(0, 188, 212, 0.3));
+}
+
+.upload-drawer-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px var(--db-accent-glow, rgba(0, 188, 212, 0.2));
+}
+
+/* Disabled State */
+.upload-drawer-button:disabled,
+.upload-drawer-button[disabled] {
+  background: var(--db-table-header, #1c1f2a) !important;
+  color: var(--db-text-muted, #94a3b8) !important;
+  border: 1px solid var(--db-border, #272a37) !important;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
 }

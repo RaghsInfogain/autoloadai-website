@@ -19,7 +19,7 @@
 .elapsed-text {
   font-size: 14px;
   font-weight: 600;
-  color: var(--card-text-primary, #ffffff);
+  color: var(--db-text-primary)!important;
   font-family: 'JetBrains Mono', monospace; /* Timer ke liye best font */
 }
 

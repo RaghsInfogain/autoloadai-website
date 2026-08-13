@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:tomcat": "next build",
     "start": "next start",
     "lint": "eslint",
     "generate:whitepapers": "node scripts/generate-whitepapers.cjs"
@@ -12,6 +13,7 @@
   "dependencies": {
     "@stomp/stompjs": "^7.3.0",
     "antd": "^6.3.1",
+    "apexcharts": "^6.8.0",
     "axios": "^1.13.5",
     "clsx": "^2.1.1",
     "echarts": "^6.0.0",
@@ -21,6 +23,7 @@
     "moment": "^2.30.1",
     "next": "16.1.4",
     "react": "19.2.3",
+    "react-apexcharts": "^2.1.1",
     "react-circular-progressbar": "^2.2.0",
     "react-dom": "19.2.3",
     "react-router-dom": "^7.14.0",

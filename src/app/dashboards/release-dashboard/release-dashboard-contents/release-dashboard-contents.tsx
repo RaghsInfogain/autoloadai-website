@@ -1875,6 +1875,530 @@
 
 
 
+// "use client";
+
+// import React, { useEffect, useState, useMemo } from 'react';
+// import './release-dashboard-contents.css';
+// import ReleaseDashboardTable from '../release-dashboard-table/release-dashboard-tabe';
+// import ReleaseDashboardGraph from '../release-dashboard-graphs/release-dashboard-graph';
+// import { RELEASE_DASHBOARD_TABLE_COLUMNS } from '../release-dashboard-constants/release-dashboard-constants';
+// import axios from 'axios';
+// import moment from 'moment';
+// import { Select, Input, Button, Switch, Spin, Badge } from 'antd';
+// import { RobotOutlined, ThunderboltOutlined } from '@ant-design/icons';
+// import { getProjectId } from '@/lib/auth';
+// import { END_POINTS } from '@/constants/EndPoints';
+// import { getGraphDataWithoutTable, X_AXIS_TYPE } from '@/constants/graph-utils';
+// import AutonomousAnomalyDetection from '../release-dashboard-constants/AutonomousAnomalyDetection';
+// import ReleaseHealthScore from '../release-dashboard-constants/ReleaseHealthScore';
+// import LatencyHeatmap from '../release-dashboard-constants/LatencyHeatmap';
+// import { useReleaseStore } from '@/store/releaseStore';
+
+// interface ReleaseItem {
+//     releaseId: string;
+//     [key: string]: any;
+// }
+
+// export interface SummaryItem {
+//     activeUser?: number;
+//     avgThroughput?: number;
+//     fail?: number;
+//     pass?: number;
+//     totalHits?: number;
+//     totalThroughput?: number;
+//     avgHits?: number;
+//     error?: number;
+//     runId?: string;
+//     startTime?: string;
+//     endTime?: string;
+// }
+
+// interface GraphDataState {
+//     series: any[];
+//     categories: any[];
+//     width?: any;
+//     yAxis?: any;
+// }
+
+// const ReleaseDashboardContents: React.FC = () => {
+//     const [releasedata, setReleaseData] = useState<ReleaseItem[]>([]);
+//     // const [releaseId, setReleaseId] = useState<string | undefined>();
+//     const [releaseSummaryData, setReleaseSummaryData] = useState<SummaryItem[]>([]);
+
+//     // 💥 Track Current Project ID
+//     const [currentProjectId, setCurrentProjectId] = useState<string | null>(null);
+
+//     const [isAiEnabled, setIsAiEnabled] = useState<boolean>(true);
+//     const [aiQuery, setAiQuery] = useState<string>('');
+//     const [isAiAnalyzing, setIsAiAnalyzing] = useState<boolean>(false);
+//     const [customQueryInsight, setCustomQueryInsight] = useState<any>(null);
+
+//     const [avgRespTimeByTransData, setAvgRespTimeByTransData] = useState<GraphDataState>({ series: [], categories: [] });
+//     const [nintyPercentRespByTransData, setNintyPercentRespByTransData] = useState<GraphDataState>({ series: [], categories: [] });
+//     const [thrptByTransData, setThrptByTransData] = useState<GraphDataState>({ series: [], categories: [] });
+//     const [errorByTransData, setErrorByTransData] = useState<GraphDataState>({ series: [], categories: [] });
+
+//     const navigateToSummary = (runId: string) => {};
+
+//     const releaseId = useReleaseStore(
+//       (state) => state.releaseId
+//     );
+
+//     // 💥 Polling Effect to monitor projectId changes in localStorage
+//     useEffect(() => {
+//         const initialPId = getProjectId();
+//         if (initialPId) {
+//             setCurrentProjectId(initialPId);
+//             getReleaseId(initialPId);
+//         }
+
+//         const intervalId = setInterval(() => {
+//             const latestPId = getProjectId();
+
+//             setCurrentProjectId((prevId) => {
+//                 if (latestPId && latestPId !== prevId) {
+//                     // Project ID badal gaya! Fresh API hit call karo
+//                     getReleaseId(latestPId);
+//                     return latestPId;
+//                 }
+//                 return prevId;
+//             });
+//         }, 500);
+
+//         return () => clearInterval(intervalId);
+//     }, []);
+
+//     useEffect(() => {
+//         if (releasedata && releasedata.length > 0) {
+//             // setReleaseId(releasedata[0].releaseId);
+//         } else {
+//             // Agar project change hone par naye project ke paas releases nahi hain
+//             // setReleaseId(undefined);
+//             setReleaseSummaryData([]);
+//             setAvgRespTimeByTransData({ series: [], categories: [] });
+//             setNintyPercentRespByTransData({ series: [], categories: [] });
+//             setThrptByTransData({ series: [], categories: [] });
+//             setErrorByTransData({ series: [], categories: [] });
+//         }
+//     }, [releasedata]);
+
+//     useEffect(() => {
+//         if (releaseId && currentProjectId) {
+//             getReleaseSummaryData(releaseId, currentProjectId);
+//             getAvgRespTimeTransData(releaseId, currentProjectId);
+//             getNintyPercentRespByTransData(releaseId, currentProjectId);
+//             getThrptByTransData(releaseId, currentProjectId);
+//             getErrorByTransData(releaseId, currentProjectId);
+//         }
+//     }, [releaseId, currentProjectId]);
+
+//     // KPI Metrics calculation based on Real Telemetry Data
+//     const kpiMetrics = useMemo(() => {
+//         if (!releaseSummaryData || releaseSummaryData.length === 0) {
+//             return {
+//                 totalTestRuns: 0,
+//                 avgHits: '0.00',
+//                 successRateVal: 0,
+//                 successRate: '0.0%',
+//                 totalHits: '0',
+//                 peakTps: '0',
+//                 activeUsers: '0',
+//                 errorCount: '0',
+//                 avgDuration: '00:00:00'
+//             };
+//         }
+
+//         const totalTestRuns = releaseSummaryData.length;
+//         let sumPass = 0, sumFail = 0, sumTotalHits = 0, sumErrors = 0;
+//         let maxActiveUsers = 0, maxTps = 0, sumAvgHits = 0;
+//         let totalDurationMs = 0, validDurationCount = 0;
+
+//         releaseSummaryData.forEach((item) => {
+//             sumPass += item.pass || 0;
+//             sumFail += item.fail || 0;
+//             sumTotalHits += item.totalHits || 0;
+//             sumErrors += (item.error || 0) + (item.fail || 0);
+//             sumAvgHits += item.avgHits || 0;
+
+//             if ((item.activeUser || 0) > maxActiveUsers) maxActiveUsers = item.activeUser || 0;
+//             if ((item.avgThroughput || 0) > maxTps) maxTps = item.avgThroughput || 0;
+
+//             if (item.startTime && item.endTime) {
+//                 const diff = Date.parse(item.endTime) - Date.parse(item.startTime);
+//                 if (!isNaN(diff) && diff > 0) {
+//                     totalDurationMs += diff;
+//                     validDurationCount++;
+//                 }
+//             }
+//         });
+
+//         const totalPassFail = sumPass + sumFail;
+//         const rawSuccessRate = totalPassFail > 0 ? (sumPass / totalPassFail) * 100 : 0;
+//         const successRateVal = Number(rawSuccessRate.toFixed(1));
+
+//         let totalHitsFormatted = sumTotalHits.toString();
+//         if (sumTotalHits >= 1000000) totalHitsFormatted = (sumTotalHits / 1000000).toFixed(1) + 'M';
+//         else if (sumTotalHits >= 1000) totalHitsFormatted = (sumTotalHits / 1000).toFixed(1) + 'K';
+
+//         let formattedAvgDuration = 'N/A';
+//         if (validDurationCount > 0) {
+//             const dur = moment.duration(totalDurationMs / validDurationCount);
+//             const hrs = String(Math.floor(dur.asHours())).padStart(2, '0');
+//             const mins = String(dur.minutes()).padStart(2, '0');
+//             const secs = String(dur.seconds()).padStart(2, '0');
+//             formattedAvgDuration = `${hrs}:${mins}:${secs}`;
+//         }
+
+//         return {
+//             totalTestRuns,
+//             avgHits: (sumAvgHits / totalTestRuns).toFixed(2),
+//             successRateVal,
+//             successRate: `${successRateVal}%`,
+//             totalHits: totalHitsFormatted,
+//             peakTps: maxTps.toLocaleString(),
+//             activeUsers: maxActiveUsers.toLocaleString(),
+//             errorCount: sumErrors.toLocaleString(),
+//             avgDuration: formattedAvgDuration
+//         };
+//     }, [releaseSummaryData]);
+
+//     // Dynamic AI Insights Generator driven by Telemetry
+//     const dynamicAiInsights = useMemo(() => {
+//         const alerts = [];
+//         const observations = [];
+
+//         if (releaseSummaryData.length > 0) {
+//             if (kpiMetrics.successRateVal < 90) {
+//                 alerts.push({
+//                     id: 'alt-1',
+//                     risk: 'HIGH RISK',
+//                     title: 'High Failure Ratio Detected',
+//                     desc: `Current release success rate dropped to ${kpiMetrics.successRate}. Accumulated ${kpiMetrics.errorCount} total errors/failures.`
+//                 });
+//             }
+
+//             if (kpiMetrics.totalTestRuns > 1) {
+//                 observations.push({
+//                     id: 'obs-1',
+//                     risk: 'MEDIUM RISK',
+//                     title: 'Throughput Variation Across Runs',
+//                     desc: `Peak TPS reached ${kpiMetrics.peakTps} under load with ${kpiMetrics.activeUsers} Active Users.`
+//                 });
+//             }
+//         }
+
+//         if (customQueryInsight) {
+//             observations.unshift(customQueryInsight);
+//         }
+
+//         return { alerts, observations };
+//     }, [releaseSummaryData, kpiMetrics, customQueryInsight]);
+
+//     const handleAiAnalysis = () => {
+//         if (!isAiEnabled || !aiQuery.trim()) return;
+//         setIsAiAnalyzing(true);
+//         setTimeout(() => {
+//             const q = aiQuery.trim().toLowerCase();
+//             let newRisk = 'MEDIUM RISK';
+//             let title = `Query Insight: "${aiQuery}"`;
+//             let desc = `Analyzed ${kpiMetrics.totalTestRuns} test runs. Active VUs: ${kpiMetrics.activeUsers}, Peak TPS: ${kpiMetrics.peakTps}.`;
+
+//             if (q.includes('fail') || q.includes('error')) {
+//                 newRisk = 'HIGH RISK';
+//                 title = 'Error Evaluation Result';
+//                 desc = `Identified ${kpiMetrics.errorCount} total failures. Overall success rate stands at ${kpiMetrics.successRate}.`;
+//             }
+
+//             setCustomQueryInsight({ id: Date.now(), risk: newRisk, title, desc });
+//             setIsAiAnalyzing(false);
+//             setAiQuery('');
+//         }, 800);
+//     };
+
+//     // 💥 Updated API Calls with explicit projectId parameter
+//     const getReleaseId = (pId: string) => {
+//         axios.get(END_POINTS.ALL_RESULT_API, { params: { projectId: pId } })
+//             .then((res) => {
+//                 const releaseIds = new Set<string>();
+//                 const filteredData = res.data.filter((item: ReleaseItem) => {
+//                     if (!releaseIds.has(item.releaseId)) {
+//                         releaseIds.add(item.releaseId);
+//                         return true;
+//                     }
+//                     return false;
+//                 });
+//                 setReleaseData(filteredData);
+//             })
+//             .catch(() => setReleaseData([]));
+//     };
+
+//     const getReleaseSummaryData = (relId: string, pId: string) => {
+//         axios.get(END_POINTS.RELEASE_SYMMARY_API, { params: { releaseId: relId, projectId: pId } })
+//             .then((res) => setReleaseSummaryData(res.data))
+//             .catch(() => setReleaseSummaryData([]));
+//     };
+
+//     const getAvgRespTimeTransData = (relId: string, pId: string) => {
+//         axios.get(END_POINTS.AVG_RESP_TIME_BY_TRNS_API, { params: { releaseId: relId, projectId: pId } })
+//             .then((res) => setAvgRespTimeByTransData(getGraphDataWithoutTable(X_AXIS_TYPE.TRANSACTION, res.data, "#Elapsed Time(sec)")))
+//             .catch(() => setAvgRespTimeByTransData({ series: [], categories: [] }));
+//     };
+
+//     const getNintyPercentRespByTransData = (relId: string, pId: string) => {
+//         axios.get(END_POINTS.NINTY_RESP_TIME_BY_TRANS, { params: { releaseId: relId, projectId: pId } })
+//             .then((res) => setNintyPercentRespByTransData(getGraphDataWithoutTable(X_AXIS_TYPE.TRANSACTION, res.data, "#Elapsed Time(sec)")))
+//             .catch(() => setNintyPercentRespByTransData({ series: [], categories: [] }));
+//     };
+
+//     const getThrptByTransData = (relId: string, pId: string) => {
+//         axios.get(END_POINTS.THRPT_BY_TRANS_API, { params: { releaseId: relId, projectId: pId } })
+//             .then((res) => setThrptByTransData(getGraphDataWithoutTable(X_AXIS_TYPE.TRANSACTION, res.data, "#Count of Pass")))
+//             .catch(() => setThrptByTransData({ series: [], categories: [] }));
+//     };
+
+//     const getErrorByTransData = (relId: string, pId: string) => {
+//         axios.get(END_POINTS.ERROR_BY_TRANS_API, { params: { releaseId: relId, projectId: pId } })
+//             .then((res) => setErrorByTransData(getGraphDataWithoutTable(X_AXIS_TYPE.TRANSACTION, res.data, "#Count of Fail")))
+//             .catch(() => setErrorByTransData({ series: [], categories: [] }));
+//     };
+
+//     const getTotalTimeInMin = (startTime?: string, endTime?: string) => {
+//         if (!startTime) return 'N/A';
+//         const formattedEndTime = endTime ? endTime : new Date().toLocaleString();
+//         let totalTime = Date.parse(formattedEndTime) - Date.parse(startTime);
+//         let seconds: string | number = moment.duration(totalTime).seconds();
+//         seconds = seconds >= 10 ? seconds : ("0" + seconds);
+//         let minutes: string | number = moment.duration(totalTime).minutes();
+//         minutes = minutes >= 10 ? minutes : ("0" + minutes);
+//         let hours: string | number = Math.trunc(moment.duration(totalTime).asHours());
+//         hours = hours >= 10 ? hours : ("0" + hours);
+
+//         const resultTime = `${hours}:${minutes}:${seconds}`;
+//         return (hours !== '0NaN' && minutes !== '0NaN' && seconds !== '0NaN') ? resultTime : 'N/A';
+//     };
+
+//     return (
+//         <div className="release-dashboard-containers">
+//             <div className="release-dashboard-body">
+                
+//                 {/* TOOLBAR AT TOP */}
+//                 <div className="dashboard-control-toolbar">
+//                     {/* <Select
+//                         value={releaseId}
+//                         onChange={(val: string) => setReleaseId(val)}
+//                         className="execute-dropdown"
+//                         placeholder="Select Release"
+//                         options={releasedata?.map((row, idx) => ({
+//                             key: idx,
+//                             value: `${row.releaseId}`,
+//                             label: row.releaseId,
+//                         }))}
+//                     /> */}
+//                     <Input 
+//                         placeholder={isAiEnabled ? "Ask AI Engine..." : "AI Disabled"} 
+//                         prefix={<RobotOutlined />} 
+//                         value={aiQuery}
+//                         onChange={(e: any) => setAiQuery(e.target.value)}
+//                         onPressEnter={handleAiAnalysis}
+//                         className="ai-search-input"
+//                         disabled={!isAiEnabled}
+//                     />
+//                     <Button 
+//                         type="primary" 
+//                         className="ai-btn" 
+//                         icon={<ThunderboltOutlined />}
+//                         loading={isAiAnalyzing}
+//                         onClick={handleAiAnalysis}
+//                         disabled={!isAiEnabled}
+//                     >
+//                         Analyze AI
+//                     </Button>
+//                     <div className="ai-toggle-wrapper">
+//                         <span>Enable AI</span>
+//                         <Switch checked={isAiEnabled} onChange={(val: boolean) => setIsAiEnabled(val)} size="small" />
+//                     </div>
+//                 </div>
+
+//                 {/* TWO COLUMN GRID: LEFT DASHBOARD CONTENT | RIGHT SIDEBAR */}
+//                 <div className="release-dashboard-layout-grid">
+                    
+//                     {/* LEFT MAIN AREA */}
+//                     <div className="release-dashboard-main-content">
+                        
+//                         {/* KPI SUMMARY ROW */}
+//                         <div className="kpi-summary-grid">
+//                             <ReleaseHealthScore 
+//                                 score={kpiMetrics.successRateVal || 100} 
+//                                 stabilityIndex={kpiMetrics.successRateVal > 95 ? 98 : 88} 
+//                             />
+
+//                             <div className="kpi-cards-wrapper">
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">TOTAL TEST RUNS</span>
+//                                     <div className="kpi-val">{kpiMetrics.totalTestRuns}</div>
+//                                 </div>
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">AVG HITS</span>
+//                                     <div className="kpi-val">{kpiMetrics.avgHits}</div>
+//                                 </div>
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">SUCCESS RATE</span>
+//                                     <div className="kpi-val green">{kpiMetrics.successRate}</div>
+//                                 </div>
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">TOTAL HITS</span>
+//                                     <div className="kpi-val">{kpiMetrics.totalHits}</div>
+//                                 </div>
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">PEAK TPS</span>
+//                                     <div className="kpi-val">{kpiMetrics.peakTps}</div>
+//                                 </div>
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">ACTIVE VU</span>
+//                                     <div className="kpi-val">{kpiMetrics.activeUsers}</div>
+//                                 </div>
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">ERROR COUNT</span>
+//                                     <div className="kpi-val red">{kpiMetrics.errorCount}</div>
+//                                 </div>
+//                                 <div className="kpi-card">
+//                                     <span className="kpi-title">AVG DURATION</span>
+//                                     <div className="kpi-val">{kpiMetrics.avgDuration}</div>
+//                                 </div>
+//                             </div>
+//                         </div>
+
+//                         {/* GRAPHS GRID (2 BY 2) */}
+//                         <div className="release-dashboard-graph-contents">
+//                             <div className="graph-contents">
+//                                 <ReleaseDashboardGraph  
+//                                     GraphTitle="Avg Response Time by Transaction" 
+//                                     series={avgRespTimeByTransData.series} 
+//                                     categories={avgRespTimeByTransData.categories}
+//                                     yAxis={avgRespTimeByTransData.yAxis} 
+//                                     width={avgRespTimeByTransData.width}
+//                                     type="line" 
+//                                     showLegends={true}
+//                                     xAxisTitle={X_AXIS_TYPE.TRANSACTION}
+//                                     gridTop={45} gridLeft={70} gridRight={10} gridBottom={100} xAxisNameGap={90}
+//                                 />
+//                             </div>
+//                             <div className="graph-contents">
+//                                 <ReleaseDashboardGraph 
+//                                     GraphTitle="90% Response Time by Transaction" 
+//                                     series={nintyPercentRespByTransData.series} 
+//                                     categories={nintyPercentRespByTransData.categories}
+//                                     yAxis={nintyPercentRespByTransData.yAxis} 
+//                                     width={nintyPercentRespByTransData.width}
+//                                     xAxisTitle={X_AXIS_TYPE.TRANSACTION}
+//                                     type="line" 
+//                                     gridTop={45} gridLeft={70} gridRight={10} gridBottom={100} xAxisNameGap={90}
+//                                 />
+//                             </div>
+//                             <div className="graph-contents">
+//                                 <ReleaseDashboardGraph 
+//                                     GraphTitle="Throughput Transactions By Pass" 
+//                                     series={thrptByTransData?.series} 
+//                                     categories={thrptByTransData.categories}
+//                                     yAxis={thrptByTransData.yAxis} 
+//                                     width={thrptByTransData.width}  
+//                                     xAxisTitle={X_AXIS_TYPE.TRANSACTION}       
+//                                     type="bar" 
+//                                     gridTop={45} gridLeft={70} gridRight={10} gridBottom={100} xAxisNameGap={90}
+//                                 />
+//                             </div>
+//                             <div className="graph-contents">
+//                                 <ReleaseDashboardGraph 
+//                                     GraphTitle="Throughput Transactions By Fail" 
+//                                     series={errorByTransData?.series} 
+//                                     categories={errorByTransData.categories}
+//                                     yAxis={errorByTransData.yAxis} 
+//                                     width={errorByTransData.width}  
+//                                     xAxisTitle={X_AXIS_TYPE.TRANSACTION} 
+//                                     type="bar" 
+//                                     gridTop={45} gridLeft={70} gridRight={10} gridBottom={100} xAxisNameGap={90}
+//                                 />
+//                             </div>
+//                         </div>
+
+//                         {/* TABLE & HEATMAP SIDE BY SIDE ROW */}
+//                         <div className="summary-and-heatmap-row">
+//                             <div className="release-dashboard-table-contents">
+//                                 <ReleaseDashboardTable 
+//                                     columns={RELEASE_DASHBOARD_TABLE_COLUMNS(navigateToSummary)}
+//                                     dataSource={releaseSummaryData?.map(row => ({
+//                                         ...row,
+//                                         avgHits: (row.avgHits)?.toFixed(2),
+//                                         totalTransaction: ((row.pass || 0) + (row.fail || 0)),
+//                                         testDuration: getTotalTimeInMin(row?.startTime, row?.endTime), 
+//                                     }))}
+//                                     scroll={{ x: 800, y: 260 }}
+//                                 />
+//                             </div>
+                            
+//                             <div className="heatmap-container-box">
+//                                 <LatencyHeatmap />
+//                             </div>
+//                         </div>
+
+//                         {/* DYNAMIC ANOMALY DETECTION DRIVEN BY REAL SUMMARY DATA */}
+//                         <AutonomousAnomalyDetection summaryData={releaseSummaryData} />
+
+//                     </div>
+
+//                     {/* RIGHT ACTIVE INSIGHTS SIDEBAR */}
+//                     <div className="ai-active-insights-sidebar">
+//                         <div className="sidebar-title-bar">
+//                             <h3>ACTIVE INSIGHTS</h3>
+//                             <Badge count={`${dynamicAiInsights.alerts.length} Critical`} className="critical-badge" />
+//                         </div>
+
+//                         {isAiAnalyzing ? (
+//                             <div className="ai-loading-box">
+//                                 <Spin size="small" />
+//                                 <span>AI Evaluating Telemetry...</span>
+//                             </div>
+//                         ) : (
+//                             <>
+//                                 {dynamicAiInsights.alerts.length > 0 && (
+//                                     <div className="insights-block">
+//                                         <span className="block-label red">ATTENTION REQUIRED</span>
+//                                         {dynamicAiInsights.alerts.map((item) => (
+//                                             <div className="insight-card high-risk-card" key={item.id}>
+//                                                 <span className="risk-tag red-tag">{item.risk}</span>
+//                                                 <h4>{item.title}</h4>
+//                                                 <p>{item.desc}</p>
+//                                             </div>
+//                                         ))}
+//                                     </div>
+//                                 )}
+
+//                                 <div className="insights-block">
+//                                     <span className="block-label">OBSERVATIONS</span>
+//                                     {dynamicAiInsights.observations.length === 0 ? (
+//                                         <div className="no-obs-text">All parameters stable. No risk alerts generated.</div>
+//                                     ) : (
+//                                         dynamicAiInsights.observations.map((item) => (
+//                                             <div className="insight-card" key={item.id}>
+//                                                 <span className="risk-tag yellow-tag">{item.risk}</span>
+//                                                 <h4>{item.title}</h4>
+//                                                 <p>{item.desc}</p>
+//                                             </div>
+//                                         ))
+//                                     )}
+//                                 </div>
+//                             </>
+//                         )}
+//                     </div>
+
+//                 </div>
+//             </div>
+//         </div>
+//     );
+// };
+
+// export default ReleaseDashboardContents;
+
 "use client";
 
 import React, { useEffect, useState, useMemo } from 'react';
@@ -1886,6 +2410,16 @@ import axios from 'axios';
 import moment from 'moment';
 import { Select, Input, Button, Switch, Spin, Badge } from 'antd';
 import { RobotOutlined, ThunderboltOutlined } from '@ant-design/icons';
+import { 
+  PlayCircle, 
+  Activity, 
+  CheckCircle2, 
+  BarChart3, 
+  Zap, 
+  Users, 
+  AlertOctagon, 
+  Clock 
+} from 'lucide-react';
 import { getProjectId } from '@/lib/auth';
 import { END_POINTS } from '@/constants/EndPoints';
 import { getGraphDataWithoutTable, X_AXIS_TYPE } from '@/constants/graph-utils';
@@ -1922,10 +2456,9 @@ interface GraphDataState {
 
 const ReleaseDashboardContents: React.FC = () => {
     const [releasedata, setReleaseData] = useState<ReleaseItem[]>([]);
-    // const [releaseId, setReleaseId] = useState<string | undefined>();
     const [releaseSummaryData, setReleaseSummaryData] = useState<SummaryItem[]>([]);
 
-    // 💥 Track Current Project ID
+    // Track Current Project ID
     const [currentProjectId, setCurrentProjectId] = useState<string | null>(null);
 
     const [isAiEnabled, setIsAiEnabled] = useState<boolean>(true);
@@ -1944,7 +2477,7 @@ const ReleaseDashboardContents: React.FC = () => {
       (state) => state.releaseId
     );
 
-    // 💥 Polling Effect to monitor projectId changes in localStorage
+    // Polling Effect to monitor projectId changes in localStorage
     useEffect(() => {
         const initialPId = getProjectId();
         if (initialPId) {
@@ -1957,7 +2490,6 @@ const ReleaseDashboardContents: React.FC = () => {
 
             setCurrentProjectId((prevId) => {
                 if (latestPId && latestPId !== prevId) {
-                    // Project ID badal gaya! Fresh API hit call karo
                     getReleaseId(latestPId);
                     return latestPId;
                 }
@@ -1969,11 +2501,7 @@ const ReleaseDashboardContents: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        if (releasedata && releasedata.length > 0) {
-            // setReleaseId(releasedata[0].releaseId);
-        } else {
-            // Agar project change hone par naye project ke paas releases nahi hain
-            // setReleaseId(undefined);
+        if (!releasedata || releasedata.length === 0) {
             setReleaseSummaryData([]);
             setAvgRespTimeByTransData({ series: [], categories: [] });
             setNintyPercentRespByTransData({ series: [], categories: [] });
@@ -2115,7 +2643,6 @@ const ReleaseDashboardContents: React.FC = () => {
         }, 800);
     };
 
-    // 💥 Updated API Calls with explicit projectId parameter
     const getReleaseId = (pId: string) => {
         axios.get(END_POINTS.ALL_RESULT_API, { params: { projectId: pId } })
             .then((res) => {
@@ -2183,17 +2710,6 @@ const ReleaseDashboardContents: React.FC = () => {
                 
                 {/* TOOLBAR AT TOP */}
                 <div className="dashboard-control-toolbar">
-                    {/* <Select
-                        value={releaseId}
-                        onChange={(val: string) => setReleaseId(val)}
-                        className="execute-dropdown"
-                        placeholder="Select Release"
-                        options={releasedata?.map((row, idx) => ({
-                            key: idx,
-                            value: `${row.releaseId}`,
-                            label: row.releaseId,
-                        }))}
-                    /> */}
                     <Input 
                         placeholder={isAiEnabled ? "Ask AI Engine..." : "AI Disabled"} 
                         prefix={<RobotOutlined />} 
@@ -2233,36 +2749,91 @@ const ReleaseDashboardContents: React.FC = () => {
                             />
 
                             <div className="kpi-cards-wrapper">
+                                {/* 1. TOTAL TEST RUNS */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">TOTAL TEST RUNS</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">TOTAL TEST RUNS</span>
+                                        <div className="kpi-icon-box blue">
+                                            <PlayCircle size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val">{kpiMetrics.totalTestRuns}</div>
                                 </div>
+
+                                {/* 2. AVG HITS */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">AVG HITS</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">AVG HITS</span>
+                                        <div className="kpi-icon-box purple">
+                                            <Activity size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val">{kpiMetrics.avgHits}</div>
                                 </div>
+
+                                {/* 3. SUCCESS RATE */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">SUCCESS RATE</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">SUCCESS RATE</span>
+                                        <div className="kpi-icon-box green">
+                                            <CheckCircle2 size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val green">{kpiMetrics.successRate}</div>
                                 </div>
+
+                                {/* 4. TOTAL HITS */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">TOTAL HITS</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">TOTAL HITS</span>
+                                        <div className="kpi-icon-box indigo">
+                                            <BarChart3 size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val">{kpiMetrics.totalHits}</div>
                                 </div>
+
+                                {/* 5. PEAK TPS */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">PEAK TPS</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">PEAK TPS</span>
+                                        <div className="kpi-icon-box orange">
+                                            <Zap size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val">{kpiMetrics.peakTps}</div>
                                 </div>
+
+                                {/* 6. ACTIVE VU */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">ACTIVE VU</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">ACTIVE VU</span>
+                                        <div className="kpi-icon-box cyan">
+                                            <Users size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val">{kpiMetrics.activeUsers}</div>
                                 </div>
+
+                                {/* 7. ERROR COUNT */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">ERROR COUNT</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">ERROR COUNT</span>
+                                        <div className="kpi-icon-box red">
+                                            <AlertOctagon size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val red">{kpiMetrics.errorCount}</div>
                                 </div>
+
+                                {/* 8. AVG DURATION */}
                                 <div className="kpi-card">
-                                    <span className="kpi-title">AVG DURATION</span>
+                                    <div className="kpi-card-header">
+                                        <span className="kpi-title">AVG DURATION</span>
+                                        <div className="kpi-icon-box teal">
+                                            <Clock size={16} />
+                                        </div>
+                                    </div>
                                     <div className="kpi-val">{kpiMetrics.avgDuration}</div>
                                 </div>
                             </div>

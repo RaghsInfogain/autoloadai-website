@@ -1,0 +1,39 @@
+.account-manager-common-table-card {
+  background: var(--db-bg-card) !important;
+  background-image: var(--card-grad-accent) !important;
+  border: 1px solid var(--db-border) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.account-manager-common-table-container .ant-table {
+  background: transparent !important;
+  color: var(--db-text-main) !important;
+}
+
+.account-manager-common-table-container .ant-table-thead > tr > th {
+  background: var(--db-table-header) !important;
+  color: var(--db-text-muted) !important;
+  border-bottom: 1px solid var(--db-border) !important;
+  font-size: 11px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.account-manager-common-table-container .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--db-border) !important;
+  color: var(--db-text-main) !important;
+  font-size: 13px !important;
+  background: transparent !important;
+}
+
+.account-manager-common-table-container .ant-table-tbody > tr:hover > td {
+  background: var(--db-table-row-hover) !important;
+}
+
+.table-action-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

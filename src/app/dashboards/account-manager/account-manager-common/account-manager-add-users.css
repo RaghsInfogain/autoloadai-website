@@ -1,0 +1,46 @@
+.create-users-drawer .ant-drawer-content {
+  background: var(--db-bg-card) !important;
+  color: var(--db-text-main) !important;
+}
+
+.create-users-drawer .ant-drawer-header {
+  background: var(--db-bg-sidebar) !important;
+  border-bottom: 1px solid var(--db-border) !important;
+  padding: 18px 24px !important;
+}
+
+.create-users-drawer .ant-drawer-title {
+  color: var(--db-text-main) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+}
+
+.create-users-drawer .ant-drawer-close {
+  color: var(--db-text-muted) !important;
+}
+
+.users-drawer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.role-dropdown .ant-select-selector {
+  background-color: var(--db-bg-sidebar) !important;
+  border: 1px solid var(--db-border) !important;
+  color: var(--db-text-main) !important;
+  border-radius: 8px !important;
+}
+
+.create-users-btn {
+  width: 100%;
+  margin-top: 24px;
+  height: 42px !important;
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px var(--db-accent-glow);
+}

@@ -1,7 +1,6 @@
 .release-dashboard-containers {
   background-color: var(--db-bg-body);
   min-height: 100vh;
-  /* padding: 16px; */
   color: var(--db-text-main);
   box-sizing: border-box;
   width: 100%;
@@ -12,15 +11,17 @@
   width: 100%;
 }
 
-/* Control Toolbar */
+/* ==========================================================================
+   CONTROL TOOLBAR & SEARCH FIXES
+   ========================================================================== */
 .dashboard-control-toolbar {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--db-bg-card);
+  background: var(--db-bg-card, #111827);
   padding: 10px 16px;
   border-radius: 10px;
-  border: 1px solid var(--db-border);
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.1));
   margin-bottom: 16px;
 }
 
@@ -28,18 +29,65 @@
   min-width: 180px;
 }
 
-.ai-search-input {
+/* AI Search Input Styling Overrides */
+.dashboard-control-toolbar .ai-search-input {
   flex: 1;
-  background: var(--background-alt);
-  border: 1px solid var(--db-border);
-  color: var(--db-text-main);
+  background-color: var(--background-alt, rgba(255, 255, 255, 0.03)) !important;
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.12)) !important;
+  color: var(--db-text-main, #f9fafb) !important;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Inner Text Input */
+.dashboard-control-toolbar .ai-search-input .ant-input {
+  background-color: transparent !important;
+  color: var(--db-text-main, #f9fafb) !important;
+  font-size: 13px;
+}
+
+/* Placeholder */
+.dashboard-control-toolbar .ai-search-input .ant-input::placeholder {
+  color: var(--db-text-muted, #6b7280) !important;
+}
+
+/* Prefix Icon (Robot) */
+.dashboard-control-toolbar .ai-search-input .ant-input-prefix {
+  color: var(--db-text-muted, #9ca3af) !important;
+  margin-right: 8px;
+}
+
+/* Hover & Focus */
+.dashboard-control-toolbar .ai-search-input:hover {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.dashboard-control-toolbar .ai-search-input-focused,
+.dashboard-control-toolbar .ai-search-input:focus-within {
+  background-color: var(--db-bg-card, #111827) !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Disabled State */
+.dashboard-control-toolbar .ai-search-input.ant-input-affix-wrapper-disabled {
+  background-color: rgba(255, 255, 255, 0.02) !important;
+  border-color: rgba(255, 255, 255, 0.05) !important;
+  opacity: 0.6;
+}
+
+.dashboard-control-toolbar .ai-search-input.ant-input-affix-wrapper-disabled .ant-input {
+  color: var(--db-text-muted, #6b7280) !important;
 }
 
 .ai-btn {
-  background: var(--primary) !important;
+  background: var(--primary, #3b82f6) !important;
   border: none !important;
   font-weight: 700 !important;
   color: #ffffff !important;
+  border-radius: 8px !important;
+  height: 36px;
 }
 
 .ai-toggle-wrapper {
@@ -47,11 +95,13 @@
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: var(--db-text-muted);
+  color: var(--db-text-muted, #9ca3af);
   font-weight: 600;
 }
 
-/* Page Outer Layout (Main Left Content + Right Sidebar) */
+/* ==========================================================================
+   PAGE LAYOUT GRID
+   ========================================================================== */
 .release-dashboard-layout-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
@@ -66,7 +116,9 @@
   gap: 16px;
 }
 
-/* Top Health Score + KPI Cards */
+/* ==========================================================================
+   TOP HEALTH SCORE + KPI CARDS
+   ========================================================================== */
 .kpi-summary-grid {
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
@@ -80,38 +132,94 @@
   gap: 10px;
 }
 
+/* Base KPI Card */
 .kpi-card {
-  background: var(--card-grad-accent);
-  border: 1px solid var(--db-border);
-  border-radius: 8px;
+  background: var(--card-grad-accent, var(--db-bg-card, #111827));
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
+  border-radius: 10px;
   padding: 12px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   box-sizing: border-box;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* Header Container (Icon Pehle, Title Baad me) */
+.kpi-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  width: 100%;
+}
+
+.kpi-label-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
 }
 
 .kpi-title {
-  color: var(--db-text-muted);
+  color: var(--db-text-muted, #9ca3af);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
+/* Icon Box & Color Accents */
+.kpi-icon-box {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.kpi-card:hover .kpi-icon-box {
+  transform: scale(1.05);
+}
+
+/* Colored Themes for Icons */
+.kpi-icon-box.blue   { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+.kpi-icon-box.purple { background: rgba(168, 85, 247, 0.15); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.3); }
+.kpi-icon-box.green  { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+.kpi-icon-box.indigo { background: rgba(99, 102, 241, 0.15); color: #6366f1; border: 1px solid rgba(99, 102, 241, 0.3); }
+.kpi-icon-box.orange { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+.kpi-icon-box.cyan   { background: rgba(6, 182, 212, 0.15);  color: #06b6d4; border: 1px solid rgba(6, 182, 212, 0.3); }
+.kpi-icon-box.red    { background: rgba(239, 68, 68, 0.15);  color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
+.kpi-icon-box.teal   { background: rgba(20, 184, 166, 0.15); color: #14b8a6; border: 1px solid rgba(20, 184, 166, 0.3); }
+
+/* Value Text */
 .kpi-val {
   font-size: 18px;
   font-weight: 800;
-  color: var(--db-text-main);
-  margin-top: 4px;
+  color: var(--db-text-main, #f9fafb);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
 }
 
-.kpi-val.green { color: var(--status-success); }
-.kpi-val.red { color: var(--status-danger); }
+.kpi-val.green { color: var(--status-success, #10b981); }
+.kpi-val.red { color: var(--status-danger, #ef4444); }
 
-/* Graphs Section Fix (Height & 2x2 Grid) */
+/* ==========================================================================
+   GRAPHS SECTION
+   ========================================================================== */
 .release-dashboard-graph-contents {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -119,16 +227,18 @@
 }
 
 .graph-contents {
-  background: var(--db-bg-card);
-  border: 1px solid var(--db-border);
+  background: var(--db-bg-card, #111827);
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
   border-radius: 10px;
   padding: 12px;
-  min-height: 240px; /* Fixed compressed graph bug */
+  min-height: 240px;
   display: flex;
   flex-direction: column;
 }
 
-/* Table and Latency Heatmap Alignment Fix */
+/* ==========================================================================
+   TABLE & LATENCY HEATMAP SECTION
+   ========================================================================== */
 .summary-and-heatmap-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -137,8 +247,8 @@
 }
 
 .release-dashboard-table-contents {
-  background: var(--db-bg-card);
-  border: 1px solid var(--db-border);
+  background: var(--db-bg-card, #111827);
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
   border-radius: 10px;
   padding: 12px;
   overflow: hidden;
@@ -148,10 +258,12 @@
   min-width: 0;
 }
 
-/* Active Insights Sidebar Fix */
+/* ==========================================================================
+   ACTIVE INSIGHTS SIDEBAR
+   ========================================================================== */
 .ai-active-insights-sidebar {
-  background: var(--db-bg-card);
-  border: 1px solid var(--db-border);
+  background: var(--db-bg-card, #111827);
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
   border-radius: 10px;
   padding: 14px;
   display: flex;
@@ -163,14 +275,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--db-border);
+  border-bottom: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
   padding-bottom: 8px;
 }
 
 .sidebar-title-bar h3 {
   font-size: 12px;
   font-weight: 800;
-  color: var(--db-text-main);
+  color: var(--db-text-main, #f9fafb);
   margin: 0;
 }
 
@@ -183,14 +295,14 @@
 .block-label {
   font-size: 10px;
   font-weight: 800;
-  color: var(--db-text-muted);
+  color: var(--db-text-muted, #9ca3af);
 }
 
-.block-label.red { color: var(--status-danger); }
+.block-label.red { color: var(--status-danger, #ef4444); }
 
 .insight-card {
-  background: var(--background-alt);
-  border: 1px solid var(--db-border);
+  background: var(--background-alt, rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.08));
   border-radius: 6px;
   padding: 10px;
   display: flex;
@@ -201,13 +313,13 @@
 .insight-card h4 {
   font-size: 11px;
   font-weight: 700;
-  color: var(--db-text-main);
+  color: var(--db-text-main, #f9fafb);
   margin: 0;
 }
 
 .insight-card p {
   font-size: 10px;
-  color: var(--db-text-muted);
+  color: var(--db-text-muted, #9ca3af);
   margin: 0;
   line-height: 1.3;
 }
@@ -220,8 +332,15 @@
   width: fit-content;
 }
 
-.red-tag { background: var(--status-danger-bg); color: var(--status-danger); }
-.yellow-tag { background: var(--status-warning-bg); color: var(--status-warning); }
+.red-tag { 
+  background: var(--status-danger-bg, rgba(239, 68, 68, 0.15)); 
+  color: var(--status-danger, #ef4444); 
+}
+
+.yellow-tag { 
+  background: var(--status-warning-bg, rgba(245, 158, 11, 0.15)); 
+  color: var(--status-warning, #f59e0b); 
+}
 
 .ai-loading-box {
   display: flex;
@@ -229,11 +348,13 @@
   gap: 8px;
   padding: 12px 0;
   justify-content: center;
-  color: var(--db-text-muted);
+  color: var(--db-text-muted, #9ca3af);
   font-size: 11px;
 }
 
-/* Responsiveness */
+/* ==========================================================================
+   RESPONSIVENESS
+   ========================================================================== */
 @media (max-width: 1280px) {
   .release-dashboard-layout-grid {
     grid-template-columns: 1fr;
@@ -244,6 +365,16 @@
   .summary-and-heatmap-row,
   .kpi-summary-grid,
   .release-dashboard-graph-contents {
+    grid-template-columns: 1fr;
+  }
+  
+  .kpi-cards-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .kpi-cards-wrapper {
     grid-template-columns: 1fr;
   }
 }

@@ -148,8 +148,8 @@ const ProjectDashboardContent: React.FC<ProjectDashboardContentProps> = (props) 
             gridTop={45}
             gridLeft={70}
             gridRight={10}
-            gridBottom={100}
-            xAxisNameGap={90}
+            gridBottom={60}
+            xAxisNameGap={60}
             // gridcontainLabel={gridcontainLabel}
             xAxisTitle={"Transaction"}
           />
@@ -241,11 +241,11 @@ const ProjectDashboardContent: React.FC<ProjectDashboardContentProps> = (props) 
           yAxis={props.projectFullLoad.yAxis}
           width={props.projectFullLoad.width}
           spinning={props.fullLoadSpinner}
-          gridTop={45}
+          gridTop={30}
           gridLeft={70}
           gridRight={10}
-          gridBottom={60}
-          xAxisNameGap={50}
+          gridBottom={30}
+          xAxisNameGap={30}
         />
       </div>
 

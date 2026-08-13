@@ -1,90 +1,51 @@
 /* ==========================================
-   THEME VARIABLES (Fallback & Visibility Fix)
-   ========================================== */
-:root {
-  /* Light Mode Defaults (agar root variables defined nahi hain) */
-  --db-bg-card: #ffffff;
-  --db-bg-body: #f8f9fa;
-  --db-bg-sidebar: #f0f2f5;
-  --db-text-main: #1f2937;    /* High Contrast Dark Text */
-  --db-text-muted: #4b5563;   /* Visible Muted Gray Text */
-  --db-border: #d1d5db;
-  --db-accent: #2563eb;
-  --db-accent-glow: rgba(37, 99, 235, 0.2);
-  --db-grey-bg: #f3f4f6;
-  --status-danger: #dc2626;
-  --status-success: #16a34a;
-  --progress-grad-accent: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  
-  /* Terminal / Console Light Theme Defaults */
-  --console-bg: #1e1e1e;       /* Dark Terminal for readability in any theme */
-  --console-text: #4ade80;     /* High Contrast Green Terminal Text */
-}
-
-/* Dark Theme Overrides (Agar aap root container par [data-theme='dark'] ya .dark-theme use karte ho) */
-[data-theme='dark'], .dark-theme {
-  --db-bg-card: #141414;
-  --db-bg-body: #1f1f1f;
-  --db-bg-sidebar: #181818;
-  --db-text-main: #f3f4f6;    /* High Contrast Light Text */
-  --db-text-muted: #9ca3af;
-  --db-border: #303030;
-  --db-accent: #3b82f6;
-  --db-accent-glow: rgba(59, 130, 246, 0.3);
-  --db-grey-bg: #262626;
-  --status-danger: #ef4444;
-  --status-success: #22c55e;
-  --console-bg: #090a0f;
-  --console-text: #22c55e;
-}
-
-/* ==========================================
-   BUTTONS & ACTIONS
-   ========================================== */
-.btn-execute-primary {
-  background-color: var(--db-accent) !important;
-  border-color: var(--db-accent) !important;
-  color: #ffffff !important;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-execute-primary:hover {
-  box-shadow: 0 0 10px var(--db-accent-glow) !important;
-  opacity: 0.9;
-}
-
-/* ==========================================
-   ANT DESIGN DRAWER CUSTOMIZATION
+   EXECUTE DRAWER MAIN CONTAINER
    ========================================== */
 .execute-drawer-themed .ant-drawer-content {
-  background-color: var(--db-bg-card) !important;
-  color: var(--db-text-main) !important;
-  border-left: 1px solid var(--db-border) !important;
+  background-color: var(--db-bg-card, #0b1528) !important;
+  color: var(--db-text-main, #f8fafc) !important;
 }
 
 .execute-drawer-themed .ant-drawer-header {
-  background-color: var(--db-bg-sidebar) !important;
-  border-bottom: 1px solid var(--db-border) !important;
+  background-color: var(--db-bg-sidebar, #08101f) !important;
+  border-bottom: 1px solid var(--db-border, rgba(255, 255, 255, 0.1)) !important;
+  padding: 16px 24px !important;
 }
 
 .drawer-title {
-  color: var(--db-text-main) !important;
-  font-weight: 600;
+  color: var(--db-accent)!important;
+  font-weight: 700;
   font-size: 18px;
 }
 
 .execute-drawer-themed .ant-drawer-close {
-  color: var(--db-text-main) !important; /* Text/Icon contrast improved */
+  color: var(--db-text-muted, #94a3b8) !important;
 }
 
-/* Drawer Form Elements */
+.execute-drawer-themed .ant-drawer-close:hover {
+  color: #ffffff !important;
+}
+
+.execute-drawer-themed .ant-drawer-body {
+  padding: 10px !important;
+  background-color: var(--db-bg-card, #0b1528) !important;
+}
+
+/* ==========================================
+   FORM FIELD WRAPPERS & LABELS
+   ========================================== */
 .drawer-content {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding-bottom: 24px;
+  gap: 10px!important;
+  padding-bottom: 10px;
+}
+
+.btn-execute-primary{
+  background: var(--primary);
+  border: none !important;
+  color:var(--db-text-main);
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3) !important;
 }
 
 .drawer-form-field {
@@ -93,208 +54,161 @@
   gap: 6px;
 }
 
-.drawer-form-field-type-switch {
+.field-label {
+   color:var(--db-text-main)!important; /* Force Bright Visible Text */
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+}
+
+.drawer-form-row {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 16px;
 }
 
-.drawer-form-field-test-type {
+.flex-1 {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
-.drawer-form-field-switch {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-/* Labels with High Contrast */
-.field-label {
-  color: var(--db-text-main) !important;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* ==========================================
-   THEMED INPUT FIELDS
-   ========================================== */
-.themed-input {
-  background: var(--db-bg-body) !important;
-  border: 1px solid var(--db-border) !important;
-  color: var(--db-text-main) !important;
-  border-radius: 6px !important;
-}
-
-/* Input Text & Placeholder Contrast Fix */
-.themed-input input,
-.themed-input .ant-input-number-input {
-  color: var(--db-text-main) !important;
-}
-
-.themed-input::placeholder,
-.themed-input input::placeholder {
-  color: var(--db-text-muted) !important;
-  opacity: 0.8;
-}
-
-.themed-input:focus,
-.themed-input:hover {
-  border-color: var(--db-accent) !important;
-}
-
-/* ==========================================
-   SELECT DROPDOWN THEME
-   ========================================== */
-.execute-dropdown .ant-select-selector {
-  background-color: var(--db-bg-body) !important;
-  border-color: var(--db-border) !important;
-  color: var(--db-text-main) !important;
-  border-radius: 6px !important;
-}
-
-.execute-dropdown .ant-select-selection-item {
-  color: var(--db-text-main) !important;
-  font-weight: 500;
-}
-
-.execute-dropdown .ant-select-selection-placeholder {
-  color: var(--db-text-muted) !important;
-}
-
-/* Dropdown Arrow Color Fix */
-.execute-dropdown .ant-select-arrow {
-  color: var(--db-text-muted) !important;
-}
-
-/* Grid layout for numeric inputs */
 .script-execution-drawer-field {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-.strategy-container {
-  margin-top: 10px;
-  padding: 12px;
-  background: var(--db-grey-bg);
-  border: 1px solid var(--db-border);
+/* Card Wrapper for Switches */
+.switch-card {
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.1));
   border-radius: 8px;
-}
-
-.top-spacing {
-  margin-top: 8px;
-}
-
-/* Validation Errors */
-.error-message {
-  color: var(--status-danger) !important;
-  font-size: 12px;
-  font-weight: 500;
-  margin-top: 2px;
-}
-
-.block-error {
-  display: block;
-  margin-top: 6px;
-}
-
-/* Execute Action Button */
-.drawer-footer-actions {
-  margin-top: 20px;
-}
-
-.execute-button-main {
-  background: var(--progress-grad-accent) !important;
-  border: none !important;
-  color: #ffffff !important;
-  font-weight: 600;
-  height: 44px;
-  border-radius: 6px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-}
-
-.execute-button-main:hover {
-  opacity: 0.95;
-  box-shadow: 0 4px 12px var(--db-accent-glow);
+  justify-content: space-between;
+  height: 42px;
 }
 
 /* ==========================================
-   CONSOLE TERMINAL MODAL THEME
+   INPUTS & SELECT OVERRIDES (Dark Theme Fix)
    ========================================== */
-.console-modal .ant-modal-content {
-  background: var(--console-bg) !important;
-  padding: 0 !important;
+.themed-input,
+.ant-input.themed-input,
+.themed-input input {
+  background-color: rgba(5, 11, 21, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: var(--db-text-main) !important;
   border-radius: 8px !important;
-  overflow: hidden;
-  border: 1px solid var(--db-border);
+  height: 42px !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
 }
 
-.console-header {
-  background: var(--db-bg-sidebar);
-  padding: 10px 16px;
+.themed-input::placeholder,
+.themed-input input::placeholder {
+  color: #64748b !important;
+}
+
+.themed-input:hover,
+.themed-input:focus,
+.ant-input-focused {
+  border-color: var(--db-accent, #38bdf8) !important;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.25) !important;
+}
+
+/* Select Dropdown Reset */
+.execute-dropdown .ant-select-selector {
+  background-color: rgba(5, 11, 21, 0.7) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  box-shadow: none !important;
+}
+
+.execute-dropdown .ant-select-selection-item {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+.execute-dropdown .ant-select-selection-placeholder {
+  color: #64748b !important;
+}
+
+.execute-dropdown .ant-select-arrow {
+  color: #94a3b8 !important;
+}
+
+/* Dropdown Popup Panel Fix */
+.ant-select-dropdown {
+  background-color: #0b1528 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 8px !important;
+}
+
+.ant-select-item {
+  color: #cbd5e1 !important;
+}
+
+.ant-select-item-option-hover,
+.ant-select-item-option-active {
+  background-color: rgba(56, 189, 248, 0.15) !important;
+  color: #38bdf8 !important;
+}
+
+.ant-select-item-option-selected {
+  background-color: rgba(56, 189, 248, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* Switches */
+.ant-switch {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.ant-switch-checked {
+  background-color: #0ea5e9 !important;
+}
+
+/* ==========================================
+   STRATEGY CONTAINER & BUTTONS
+   ========================================== */
+.strategy-container {
+  padding: 8px;
+  background: rgba(5, 11, 21, 0.6);
+  border: 1px solid var(--db-border, rgba(255, 255, 255, 0.1));
+  border-radius: 10px;
+}
+
+/* .drawer-footer-actions {
+  margin-top: 16px;
+} */
+
+.execute-button-main {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 15px;
+  height: 46px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid var(--db-border);
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3) !important;
 }
 
-.console-spin {
-  margin-right: 10px;
+.execute-button-main:hover {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.5) !important;
 }
 
-.console-title {
-  color: var(--db-text-main) !important;
-  font-weight: 600;
-  font-family: 'Fira Code', monospace;
-  font-size: 13px;
-}
-
-.console-body {
-  background: var(--console-bg);
-  padding: 16px;
-  height: 320px;
-  overflow-y: auto;
-  font-family: 'Courier New', Courier, monospace;
-  font-size: 13px;
-  color: var(--console-text) !important;
-}
-
-.console-log-row {
-  margin-bottom: 6px;
-  line-height: 1.4;
-}
-
-.console-prompt {
-  color: var(--db-text-muted) !important;
-  margin-right: 8px;
-}
-
-.console-cursor {
-  margin-top: 8px;
-  color: var(--console-text) !important;
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.console-footer {
-  background: var(--db-bg-sidebar);
-  padding: 8px;
-  text-align: center;
-  color: var(--db-text-muted) !important;
+.error-message {
+  color: #f87171 !important;
   font-size: 12px;
-  border-top: 1px solid var(--db-border);
+  font-weight: 500;
 }

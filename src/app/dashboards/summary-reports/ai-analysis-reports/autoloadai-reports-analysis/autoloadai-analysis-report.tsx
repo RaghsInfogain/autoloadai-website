@@ -1488,6 +1488,1185 @@
 // export default JMeterPage;
 
 
+// import React, { useState, useEffect, useRef } from "react";
+// import {
+//   Alert,
+//   Button,
+//   Card,
+//   Empty,
+//   Modal,
+//   Popconfirm,
+//   Progress,
+//   Space,
+//   Spin,
+//   Table,
+//   Tag,
+//   Typography,
+//   message,
+//   Tooltip,
+//   Input,
+// } from "antd";
+
+// import type { ColumnsType } from "antd/es/table";
+
+// import {
+//   DeleteOutlined,
+//   DownloadOutlined,
+//   EyeOutlined,
+//   FileTextOutlined,
+//   ReloadOutlined,
+//   ThunderboltOutlined,
+//   InboxOutlined,
+//   PlayCircleOutlined,
+//   BarChartOutlined,
+// } from "@ant-design/icons";
+
+// import FileUpload from "../ai-analysis-reports-common/file-upload";
+// import TargetValuesModal from "../ai-analysis-reports-common/target-values-modal";
+
+// import {
+//   listRuns,
+//   RunInfo,
+//   generateRunReport,
+//   getRunReport,
+//   deleteRun,
+//   UploadedFile,
+//   getReportProgress,
+//   ReportProgress,
+//   RunTargets,
+//   regenerateReportFromDB,
+// } from "../../../../../constants/analyzer-constant";
+
+// import "./autoloadai-analysis-reports.css";
+// import { reportStore } from "@/constants/constant";
+// import { useRouter } from "next/navigation";
+// import { AnyARecord } from "dns";
+// import SavedComparisonTable from "./saved-comparison-table";
+// import { useUIStore } from "@/store";
+
+// const { Title, Text } = Typography;
+
+// interface ProgressState {
+//   runId: string;
+//   stage: "analyzing" | "generating" | "completed";
+//   message: string;
+//   progress?: ReportProgress;
+// }
+
+// interface ModalContent {
+//   type: "html" | "pdf" | "ppt";
+//   content?: string;
+//   url?: string;
+//   filename: string;
+// }
+
+// const statusColorMap: Record<string, string> = {
+//   generated: "success",
+//   generating: "processing",
+//   analyzing: "processing",
+//   pending: "default",
+//   error: "error",
+// };
+
+// const formatBytes = (bytes: number) => {
+//   return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+// };
+
+// const formatDate = (dateString: string) => {
+//   const date = new Date(dateString);
+
+//   const now = new Date();
+
+//   const diffMs = now.getTime() - date.getTime();
+
+//   const diffMins = Math.floor(diffMs / 60000);
+
+//   const diffHours = Math.floor(diffMs / 3600000);
+
+//   const diffDays = Math.floor(diffMs / 86400000);
+
+//   if (diffMins < 1) return "Just now";
+
+//   if (diffMins < 60) {
+//     return `${diffMins} minute${diffMins > 1 ? "s" : ""} ago`;
+//   }
+
+//   if (diffHours < 24) {
+//     return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`;
+//   }
+
+//   if (diffDays < 7) {
+//     return `${diffDays} day${diffDays > 1 ? "s" : ""} ago`;
+//   }
+
+//   return date.toLocaleDateString("en-US", {
+//     month: "short",
+//     day: "numeric",
+//     year:
+//       date.getFullYear() !== now.getFullYear()
+//         ? "numeric"
+//         : undefined,
+//   });
+// };
+
+// const StatusTag: React.FC<{
+//   status: string;
+// }> = ({ status }) => {
+//   const normalized =
+//     status?.toLowerCase() || "default";
+
+//   return (
+//     <Tag className={`status-tag status-${normalized}`}>
+//       <span className="status-dot" />
+//       {status.toUpperCase()}
+//     </Tag>
+//   );
+// };
+
+// const JMeterPage: React.FC = () => {
+//   const [runs, setRuns] = useState<RunInfo[]>([]);
+
+//   const [loading, setLoading] = useState(true);
+
+//   const [progress, setProgress] =
+//     useState<ProgressState | null>(null);
+
+//   const [modalOpen, setModalOpen] = useState(false);
+
+//   const [modalContent, setModalContent] =
+//     useState<ModalContent | null>(null);
+
+//   const [targetModalOpen, setTargetModalOpen] =
+//     useState(false);
+
+//   const [targetModalRun, setTargetModalRun] =
+//     useState<RunInfo | null>(null);
+
+//   const [targetModalRegenerate, setTargetModalRegenerate] =
+//     useState(false);
+
+//   const progressPollInterval =
+//     useRef<NodeJS.Timeout | null>(null);
+
+//   const [selectedRuns, setSelectedRuns] =
+//   useState<RunInfo[]>([]);
+
+// const [compareModalOpen, setCompareModalOpen] =
+//   useState(false);
+
+// const [nameA, setNameA] = useState("Test A (Baseline)");
+
+// const [nameB, setNameB] = useState("Test B");
+// const [
+//   savedReports,
+//   setSavedReports,
+// ] = useState([]);
+// const { dashboardType } = useUIStore();
+// const [
+//   loadingSaved,
+//   setLoadingSaved,
+// ] = useState(false);
+
+// const loadSavedReports =
+//   async () => {
+//     try {
+
+//       setLoadingSaved(true);
+
+//       const response =
+//         await fetch(
+//           "https://autoloadai.com:8087/api/jmeter/comparison-reports"
+//         );
+
+//       const data =
+//         await response.json();
+
+//       setSavedReports(
+//         Array.isArray(data)
+//           ? data
+//           : data.reports || []
+//       );
+
+//     } catch (error) {
+
+//       console.log(error);
+
+//     } finally {
+
+//       setLoadingSaved(false);
+
+//     }
+//   };
+
+// useEffect(() => {
+
+//   loadSavedReports();
+
+// }, []);
+
+// useEffect(() => {
+//     loadRuns();
+//   }, [dashboardType]);
+//   useEffect(() => {
+//     // loadRuns();
+
+//     return () => {
+//       if (progressPollInterval.current) {
+//         clearInterval(progressPollInterval.current);
+//       }
+//     };
+//   }, []);
+
+//   const loadRuns = async () => {
+//     setLoading(true);
+
+//     try {
+//       const result = await listRuns();
+
+//       const targetCategory = dashboardType === 'client' ? 'ui_performance' : 'jmeter';
+
+//       const filteredRuns = result.runs.filter((run) =>
+//         run.categories.includes(targetCategory)
+//       );
+
+//       setRuns(filteredRuns);
+//       // const jmeterRuns = result.runs.filter((run) =>
+//       //   run.categories.includes("jmeter")
+//       // );
+
+//       // setRuns(jmeterRuns);
+//     } catch (error) {
+//       console.error(error);
+
+//       message.error("Failed to load test runs");
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   const handleFilesUploaded = (
+//     _files: UploadedFile[]
+//   ) => {
+//     message.success("Files uploaded successfully");
+
+//     loadRuns();
+//   };
+
+//   const openTargetModal = (
+//     run: RunInfo,
+//     regenerate: boolean
+//   ) => {
+
+//     console.log("OPEN MODAL regenerate =", regenerate);
+
+//     setTargetModalRun(run);
+
+//     setTargetModalRegenerate(regenerate);
+
+//     setTargetModalOpen(true);
+//   };
+
+//   const handleTargetsConfirmed = async (
+//     _targets: RunTargets
+//   ) => {
+//      console.log("CONFIRM regenerate =", targetModalRegenerate);
+//     if (!targetModalRun) return;
+
+//     await doGenerateReport(
+//       targetModalRun,
+//       targetModalRegenerate
+//     );
+
+//     setTargetModalRun(null);
+//   };
+
+//   const doGenerateReport = async (
+//     run: RunInfo,
+//     regenerate = false
+//   ) => {
+//     console.log("DO GENERATE regenerate =", regenerate);
+//     try {
+//       setProgress({
+//         runId: run.run_id,
+//         stage: regenerate
+//           ? "generating"
+//           : "analyzing",
+//         message: regenerate
+//           ? "Regenerating reports..."
+//           : "Analyzing reports...",
+//       });
+
+//       if (!regenerate) {
+//         setRuns((prev) =>
+//           prev.map((r) =>
+//             r.run_id === run.run_id
+//               ? {
+//                   ...r,
+//                   report_status: "analyzing",
+//                 }
+//               : r
+//           )
+//         );
+//       }
+
+//       const pollProgress = async () => {
+//         try {
+//           const progressData =
+//             await getReportProgress(run.run_id);
+
+//           if (
+//             progressData &&
+//             progressData.status === "in_progress"
+//           ) {
+//             setProgress({
+//               runId: run.run_id,
+//               stage:
+//                 progressData.current_task ===
+//                 "html_generation"
+//                   ? "generating"
+//                   : "analyzing",
+//               message:
+//                 progressData.message || "Processing...",
+//               progress: progressData,
+//             });
+//           } else if (
+//             progressData &&
+//             progressData.status === "completed"
+//           ) {
+//             setProgress({
+//               runId: run.run_id,
+//               stage: "completed",
+//               message:
+//                 "Report generation completed successfully",
+//               progress: progressData,
+//             });
+
+//             if (progressPollInterval.current) {
+//               clearInterval(progressPollInterval.current);
+//             }
+
+//             loadRuns();
+
+//             setTimeout(() => {
+//               setProgress(null);
+//             }, 3000);
+//           } else if (
+//             progressData &&
+//             progressData.status === "failed"
+//           ) {
+//             setProgress({
+//               runId: run.run_id,
+//               stage: "completed",
+//               message:
+//                 progressData.message ||
+//                 "Report generation failed",
+//               progress: progressData,
+//             });
+
+//             if (progressPollInterval.current) {
+//               clearInterval(progressPollInterval.current);
+//             }
+
+//             loadRuns();
+//           }
+//         } catch (error) {
+//           console.error(error);
+//         }
+//       };
+
+//       if (progressPollInterval.current) {
+//         clearInterval(progressPollInterval.current);
+//       }
+
+//       progressPollInterval.current = setInterval(
+//         pollProgress,
+//         2000
+//       );
+
+//       // await generateRunReport(
+//       //   run.run_id,
+//       //   regenerate,
+//       //   run.total_size,
+//       //   run.total_records
+//       // );
+//       const reportType = dashboardType === 'client' ? 'bot' : 'autometer';
+//       if (regenerate) {
+//  console.log("Calling NEW API");
+//   await regenerateReportFromDB(
+//     run.run_id,
+//     reportType,
+//     "html"
+//   );
+// } else {
+
+//      console.log("Calling OLD API");
+//   await generateRunReport(
+//     run.run_id,
+//     regenerate,
+//     run.total_size,
+//     run.total_records
+//   );
+// }
+
+//       await pollProgress();
+//     } catch (error: any) {
+//       console.error(error);
+
+//       message.error(
+//         error?.response?.data?.detail ||
+//           "Failed to generate report"
+//       );
+
+//       if (progressPollInterval.current) {
+//         clearInterval(progressPollInterval.current);
+//       }
+
+//       setProgress(null);
+
+//       loadRuns();
+//     }
+//   };
+
+//   const handleViewReport = async (
+//     run: RunInfo,
+//     type: "html" | "pdf" | "ppt"
+//   ) => {
+//     try {
+//       const report = await getRunReport(
+//         run.run_id,
+//         type
+//       );
+
+//       if (type === "html" && typeof report === "string") {
+//         const blob = new Blob([report], {
+//           type: "text/html",
+//         });
+
+//         const url = URL.createObjectURL(blob);
+
+//         window.open(
+//           url,
+//           "_blank",
+//           "noopener,noreferrer"
+//         );
+
+//         setTimeout(() => {
+//           URL.revokeObjectURL(url);
+//         }, 1000);
+
+//         return;
+//       }
+
+//       const blob = new Blob([report as Blob], {
+//         type:
+//           type === "pdf"
+//             ? "application/pdf"
+//             : "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+//       });
+
+//       const url = URL.createObjectURL(blob);
+
+//       setModalContent({
+//         type,
+//         url,
+//         filename: `${run.run_id}_report.${
+//           type === "pdf" ? "pdf" : "pptx"
+//         }`,
+//       });
+
+//       setModalOpen(true);
+//     } catch (error: any) {
+//       console.error(error);
+
+//       message.error(
+//         error?.response?.data?.detail ||
+//           "Failed to load report"
+//       );
+//     }
+//   };
+
+//   const handleDownloadHtml = async (
+//     run: RunInfo
+//   ) => {
+//     try {
+//       const report = await getRunReport(
+//         run.run_id,
+//         "html"
+//       );
+
+//       if (typeof report !== "string") return;
+
+//       const blob = new Blob([report], {
+//         type: "text/html",
+//       });
+
+//       const url = URL.createObjectURL(blob);
+
+//       const link = document.createElement("a");
+
+//       link.href = url;
+
+//       link.download = `${run.run_id}_report.html`;
+
+//       link.click();
+
+//       URL.revokeObjectURL(url);
+//     } catch (error: any) {
+//       console.error(error);
+
+//       message.error(
+//         error?.response?.data?.detail ||
+//           "Failed to download report"
+//       );
+//     }
+//   };
+
+//   const handleDeleteRun = async (
+//     runId: string
+//   ) => {
+//     try {
+//       await deleteRun(runId);
+
+//       message.success(
+//         "Run deleted successfully"
+//       );
+
+//       loadRuns();
+//     } catch (error: any) {
+//       console.error(error);
+
+//       message.error(
+//         error?.response?.data?.detail ||
+//           "Failed to delete run"
+//       );
+//     }
+//   };
+
+//   const closeModal = () => {
+//     setModalOpen(false);
+
+//     if (modalContent?.url) {
+//       URL.revokeObjectURL(modalContent.url);
+//     }
+
+//     setModalContent(null);
+//   };
+
+//   const expandedRowRender = (run: RunInfo) => {
+//     const fileColumns: ColumnsType<any> = [
+//       {
+//         title: "Filename",
+//         dataIndex: "filename",
+//         key: "filename",
+//       },
+//       {
+//         title: "Category",
+//         dataIndex: "category",
+//         key: "category",
+//         render: (value: string) => (
+//           <Tag color="blue">{value}</Tag>
+//         ),
+//       },
+//       {
+//         title: "Size",
+//         dataIndex: "file_size",
+//         key: "file_size",
+//         render: (value: number) =>
+//           `${(value / 1024).toFixed(2)} KB`,
+//       },
+//       {
+//         title: "Records",
+//         dataIndex: "record_count",
+//         key: "record_count",
+//         render: (value: number) =>
+//           value.toLocaleString(),
+//       },
+//       {
+//         title: "Status",
+//         dataIndex: "report_status",
+//         key: "report_status",
+//         render: (status: string) => (
+//           <StatusTag status={status} />
+//         ),
+//       },
+//     ];
+
+//     return (
+//       <Table
+//         rowKey="file_id"
+//         columns={fileColumns}
+//         dataSource={run.files}
+//         pagination={false}
+//         size="small"
+//         className="nested-table"
+//       />
+//     );
+//   };
+//   const router = useRouter();
+// const handleSummaryReport = (run: RunInfo) => {
+//   reportStore.setRunId(run.run_id);
+
+//   router.push("/dashboards/summary-reports");
+// };
+
+// const handleCompareRuns = async () => {
+//   if (selectedRuns.length !== 2) {
+//     message.error(
+//       "Please select 2 runs"
+//     );
+//     return;
+//   }
+
+//   try {
+//     const formData = new FormData();
+
+//     // ✅ BODY DATA
+//     formData.append(
+//       "run_id_a",
+//       selectedRuns[0].run_id
+//     );
+
+//     formData.append(
+//       "run_id_b",
+//       selectedRuns[1].run_id
+//     );
+
+//     formData.append(
+//       "name_a",
+//       nameA
+//     );
+
+//     formData.append(
+//       "name_b",
+//       nameB
+//     );
+
+//     const response = await fetch(
+//       "https://autoloadai.com:8087/api/jmeter/compare-ab?response_format=json&persist=true",
+//       {
+//         method: "POST",
+
+//         // ❌ DON'T ADD CONTENT-TYPE
+//         // browser automatically set karega
+
+//         body: formData,
+//       }
+//     );
+
+//     if (!response.ok) {
+//       throw new Error(
+//         "Compare API failed"
+//       );
+//     }
+
+//     const data =
+//       await response.json();
+
+//     console.log(
+//       "COMPARE SUCCESS",
+//       data
+//     );
+
+//     message.success(
+//       "Comparison completed"
+//     );
+
+//     // ✅ TABLE REFRESH
+//     await loadSavedReports();
+
+//     // ✅ RESET
+//     setCompareModalOpen(false);
+
+//     setSelectedRuns([]);
+
+//     setNameA("");
+
+//     setNameB("");
+//   } catch (error) {
+//     console.error(error);
+
+//     message.error(
+//       "Failed to compare runs"
+//     );
+//   }
+// };
+
+// // ADD THIS ABOVE RETURN (before if(loading))
+// const columns = [
+//   {
+//     title: 'Run ID',
+//     dataIndex: 'run_id',
+//     key: 'run_id',
+//     render: (_: any, run: RunInfo) => (
+//       <span className="run-id">{run.run_id}</span>
+//     ),
+//   },
+//   {
+//     title: 'Base URL',
+//     dataIndex: 'base_url',
+//     key: 'base_url',
+//     ellipsis: true,
+//     render: (value: string) => value || '—',
+//   },
+//   // {
+//   //   title: 'Files',
+//   //   dataIndex: 'file_count',
+//   //   key: 'file_count',
+//   //   width: 100,
+//   // },
+//   {
+//     title: 'Samples',
+//     dataIndex: 'total_records',
+//     key: 'total_records',
+//     render: (value: number) => value.toLocaleString(),
+//   },
+//   {
+//     title: 'Size',
+//     dataIndex: 'total_size',
+//     key: 'total_size',
+//     render: (value: number) =>
+//       `${(value / 1024 / 1024).toFixed(2)} MB`,
+//   },
+//   {
+//     title: 'Generated At',
+//     dataIndex: 'uploaded_at',
+//     key: 'uploaded_at',
+//     render: (value: string) => formatIST(value),
+//   },
+//   {
+//       title: "Status",
+//       dataIndex: "report_status",
+//       key: "report_status",
+//       width: 160,
+//       render: (status: string) => (
+//         <StatusTag status={status} />
+//       ),
+//     },
+//   {
+//     title: 'Actions',
+//     key: 'actions',
+//     width: 300,
+//     render: (_: any, run: RunInfo) => (
+//   <Space
+//     size={8}
+//     style={{
+//       padding: "6px 10px",
+//       background: "#0D0F14",
+//       border: "1px solid #1E2330",
+//       borderRadius: "14px",
+//     }}
+//   >
+//     {run.report_status === 'generated' ? (
+//       <>
+//         <Tooltip title="View HTML Report">
+//           <Button
+//             type="text"
+//             icon={<EyeOutlined />}
+//             onClick={() =>
+//               handleViewReport(run, 'html')
+//             }
+//             className="action-btn view-btn"
+//           />
+//         </Tooltip>
+
+//         <Tooltip title="View Summary">
+//   <Button
+//     type="text"
+//     icon={<BarChartOutlined />}
+//     onClick={() => handleSummaryReport(run)}
+//     className="action-btn summary-btn"
+//   />
+// </Tooltip>
+
+//         <Tooltip title="Download HTML Report">
+//           <Button
+//             type="text"
+//             icon={<DownloadOutlined />}
+//             onClick={() =>
+//               handleDownloadHtml(run)
+//             }
+//             className="action-btn download-btn"
+//           />
+//         </Tooltip>
+
+//         <Tooltip title="Regenerate Report">
+//           <Button
+//             type="text"
+//             icon={<ReloadOutlined />}
+//             onClick={() =>
+//               openTargetModal(run, true)
+//             }
+//             className="action-btn regenerate-btn"
+//           />
+//         </Tooltip>
+//       </>
+//     ) : (
+//       <Tooltip title="Generate Report">
+//         <Button
+//           type="text"
+//           icon={<PlayCircleOutlined />}
+//           onClick={() =>
+//             openTargetModal(run, true)
+//           }
+//           disabled={
+//             run.report_status ===
+//               "analyzing" ||
+//             run.report_status ===
+//               "generating"
+//           }
+//           className="action-btn generate-btn"
+//         />
+//       </Tooltip>
+//     )}
+
+//     <Tooltip title="Delete Run">
+//       <Button
+//         danger
+//         type="text"
+//         icon={<DeleteOutlined />}
+//         onClick={() =>
+//           handleDeleteRun(run.run_id)
+//         }
+//         className="action-btn delete-btn"
+//       />
+//     </Tooltip>
+//   </Space>
+// )
+//   },
+// ];
+
+//   return (
+//     <div className="jmeter-page">
+//       <Space
+//         direction="vertical"
+//         size={24}
+//         style={{ width: "100%" }}
+//       >
+//         {/* HEADER */}
+// <div className="jmeter-header-wrapper" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}> 
+//         <Card className="jmeter-header-card">
+//   <div className="jmeter-header">
+//     <div className="jmeter-left">
+//       <Title level={2} className="jmeter-title">
+//         Autoload Test Results
+//       </Title>
+
+//       <Text className="jmeter-subtitle">
+//         Manage and generate JMeter reports
+//       </Text>
+//     </div>
+
+//     <div className="jmeter-stats">
+//       <div className="stat-item">
+//         <span className="stat-label">
+//           Total Runs
+//         </span>
+//         <div className="auto-stats-data-section" style={{ display: "flex", alignItems: "center"}}>
+//         <h2>{runs.length}</h2>
+//           <span className="dot total-dot"></span>
+//           </div>
+//          <span className="stat-label-footer">+4 this week</span>
+//       </div>
+
+//       <div className="stat-divider" />
+
+//       <div className="stat-item">
+//         <span className="stat-label">
+//           Generated
+//         </span>
+//         <div className="auto-stats-data-section" style={{ display: "flex", alignItems: "center"}}>
+//         <h2>
+//           {
+//             runs.filter(
+//               (r) =>
+//                 r.report_status ===
+//                 "generated"
+//             ).length
+//           }
+//         </h2>
+//        <span className="dot generated-dot"></span>
+//        </div>
+//         <span className="stat-label-footer">
+//   {runs.length > 0
+//     ? `${Math.round(
+//         (runs.filter(
+//           (r) =>
+//             r.report_status === "generated"
+//         ).length /
+//           runs.length) *
+//           100
+//       )}%`
+//     : "0%"}
+// </span>
+//       </div>
+
+//       <div className="stat-divider" />
+
+//       <div className="stat-item">
+//         <span className="stat-label">
+//           Pending
+//         </span>
+//         <div className="auto-stats-data-section" style={{display: "flex", alignItems: "center"}}>
+//         <h2>
+//           {
+//             runs.filter(
+//               (r) =>
+//                 r.report_status ===
+//                 "pending"
+//             ).length
+//           }
+//         </h2>
+//        <span className="dot pending-dot"></span>
+//        </div>
+//         <span className="stat-label-footer">In Queue</span>
+//       </div>
+//     </div>
+
+//     <div className="jmeter-header-badge">
+//       <ThunderboltOutlined />
+//       <span>{runs.length} Runs</span>
+//     </div>
+//   </div>
+// </Card>
+
+// </div>
+//         {/* PROGRESS */}
+
+//         {progress && (
+//           <Alert
+//             className="jmeter-progress-alert"
+//             showIcon
+//             type={
+//               progress.stage === "completed"
+//                 ? "success"
+//                 : "info"
+//             }
+//             message={progress.message}
+//             description={
+//               progress.progress
+//                 ?.overall_progress !==
+//               undefined ? (
+//                 <Progress
+//                   percent={
+//                     progress.progress
+//                       .overall_progress
+//                   }
+//                   strokeColor="#1677ff"
+//                 />
+//               ) : null
+//             }
+//           />
+//         )}
+
+//         {/* TABLE */}
+
+//         <Card className="jmeter-table-card">
+//           <div className="jmeter-table-header">
+//             <div>
+//               <Title
+//                 level={4}
+//                 className="jmeter-section-title"
+//               >
+//                 Recent Test Runs
+//               </Title>
+
+//               <Text className="jmeter-section-subtitle">
+//                 Uploaded executions and
+//                 generated reports
+//               </Text>
+//             </div>
+//           </div>
+
+//           {loading ? (
+//             <div className="jmeter-loader">
+//               <Spin size="large" />
+//             </div>
+//           ) : runs.length === 0 ? (
+//             <div className="jmeter-empty">
+//               <Empty
+//                 description="No JMeter test runs found"
+//                 image={
+//                   Empty.PRESENTED_IMAGE_SIMPLE
+//                 }
+//               />
+//             </div>
+//           ) : (
+//             <Table
+//               className="jmeter-table"
+//               rowKey="run_id"
+//               columns={columns}
+//               dataSource={runs}
+//               rowSelection={{
+//   type: "checkbox",
+
+//   onChange: (
+//     selectedRowKeys,
+//     selectedRows
+//   ) => {
+//     if (selectedRows.length > 2) {
+//       message.warning(
+//         "Only 2 runs can be selected"
+//       );
+//       return;
+//     }
+
+//     setSelectedRuns(
+//       selectedRows as RunInfo[]
+//     );
+
+//     // auto open modal when 2 selected
+//     if (selectedRows.length === 2) {
+//       setCompareModalOpen(true);
+//     }
+//   },
+// }}
+//               expandable={{
+//                 expandedRowRender,
+//               }}
+//               // scroll={{ x: 1300 }}
+//               pagination={{pageSize: 6}}
+//                scroll={{y: "calc(100vh - 410px)"}}
+//               bordered
+//               sticky
+//             />
+//           )}
+//          <div>
+
+//     <h2 style={{ marginTop: "24px", marginBottom: "8px", fontSize: "18px", fontWeight: 500 , color: "#fff"}}>
+//      Comparison Reports
+//     </h2>
+//     <p style={{ marginBottom: "5px", color: "#aaa" }}>
+//       View and manage previously saved comparison reports.
+//     </p>
+
+//     <SavedComparisonTable
+//   savedReports={savedReports}
+//   loading={loadingSaved}
+//   refreshReports={loadSavedReports}
+// />
+
+//   </div>
+//         </Card>
+//       </Space>
+
+//       {/* TARGET MODAL */}
+
+//       <TargetValuesModal
+//       mode="run"
+//         isOpen={targetModalOpen}
+//         runId={targetModalRun?.run_id ?? ""}
+//         runLabel={targetModalRun?.run_id}
+//         onClose={() => {
+//           setTargetModalOpen(false);
+
+//           setTargetModalRun(null);
+//         }}
+//         onConfirm={handleTargetsConfirmed}
+//       />
+
+//       {/* REPORT MODAL */}
+
+//       <Modal
+//         open={modalOpen}
+//         title={modalContent?.filename}
+//         footer={null}
+//         onCancel={closeModal}
+//         width="92%"
+//         style={{ top: 20 }}
+//         destroyOnClose
+//         className="jmeter-report-modal"
+//       >
+//         {modalContent?.url && (
+//           <iframe
+//             src={modalContent.url}
+//             title={modalContent.filename}
+//             style={{
+//               width: "100%",
+//               height: "80vh",
+//               border: "none",
+//               borderRadius: "14px",
+//             }}
+//           />
+//         )}
+//       </Modal>
+
+//       {/* COMPARE MODAL */}
+//       <Modal
+//   open={compareModalOpen}
+//   title="Compare A/B Runs"
+//   onCancel={() =>
+//     setCompareModalOpen(false)
+//   }
+//   onOk={handleCompareRuns}
+//   okText="Compare"
+// >
+//   <div
+//     style={{
+//       display: "flex",
+//       flexDirection: "column",
+//       gap: 16,
+//     }}
+//   >
+//     <div>
+//       <p>
+//         Run A:{" "}
+//         {
+//           selectedRuns[0]
+//             ?.run_id
+//         }
+//       </p>
+
+//       <Input
+//         placeholder="Enter Name A"
+//         value={nameA}
+//         onChange={(e) =>
+//           setNameA(
+//             e.target.value
+//           )
+//         }
+//       />
+//     </div>
+
+//     <div>
+//       <p>
+//         Run B:{" "}
+//         {
+//           selectedRuns[1]
+//             ?.run_id
+//         }
+//       </p>
+
+//       <Input
+//         placeholder="Enter Name B"
+//         value={nameB}
+//         onChange={(e) =>
+//           setNameB(
+//             e.target.value
+//           )
+//         }
+//       />
+//     </div>
+//   </div>
+// </Modal>
+//     </div>
+//   );
+// };
+// export const formatIST = (date:any) => {
+//   if (!date) return "-";
+
+//   return new Date(date).toLocaleString("en-IN", {
+//     timeZone: "Asia/Kolkata",
+//     day: "2-digit",
+//     month: "short",
+//     year: "numeric",
+//     hour: "2-digit",
+//     minute: "2-digit",
+//     second: "2-digit"
+//   });
+// };
+// export default JMeterPage;
+
+
 import React, { useState, useEffect, useRef } from "react";
 import {
   Alert,
@@ -1495,7 +2674,6 @@ import {
   Card,
   Empty,
   Modal,
-  Popconfirm,
   Progress,
   Space,
   Spin,
@@ -1513,15 +2691,12 @@ import {
   DeleteOutlined,
   DownloadOutlined,
   EyeOutlined,
-  FileTextOutlined,
   ReloadOutlined,
   ThunderboltOutlined,
-  InboxOutlined,
   PlayCircleOutlined,
   BarChartOutlined,
 } from "@ant-design/icons";
 
-import FileUpload from "../ai-analysis-reports-common/file-upload";
 import TargetValuesModal from "../ai-analysis-reports-common/target-values-modal";
 
 import {
@@ -1530,7 +2705,6 @@ import {
   generateRunReport,
   getRunReport,
   deleteRun,
-  UploadedFile,
   getReportProgress,
   ReportProgress,
   RunTargets,
@@ -1540,7 +2714,6 @@ import {
 import "./autoloadai-analysis-reports.css";
 import { reportStore } from "@/constants/constant";
 import { useRouter } from "next/navigation";
-import { AnyARecord } from "dns";
 import SavedComparisonTable from "./saved-comparison-table";
 import { useUIStore } from "@/store";
 
@@ -1560,60 +2733,8 @@ interface ModalContent {
   filename: string;
 }
 
-const statusColorMap: Record<string, string> = {
-  generated: "success",
-  generating: "processing",
-  analyzing: "processing",
-  pending: "default",
-  error: "error",
-};
-
-const formatBytes = (bytes: number) => {
-  return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
-};
-
-const formatDate = (dateString: string) => {
-  const date = new Date(dateString);
-
-  const now = new Date();
-
-  const diffMs = now.getTime() - date.getTime();
-
-  const diffMins = Math.floor(diffMs / 60000);
-
-  const diffHours = Math.floor(diffMs / 3600000);
-
-  const diffDays = Math.floor(diffMs / 86400000);
-
-  if (diffMins < 1) return "Just now";
-
-  if (diffMins < 60) {
-    return `${diffMins} minute${diffMins > 1 ? "s" : ""} ago`;
-  }
-
-  if (diffHours < 24) {
-    return `${diffHours} hour${diffHours > 1 ? "s" : ""} ago`;
-  }
-
-  if (diffDays < 7) {
-    return `${diffDays} day${diffDays > 1 ? "s" : ""} ago`;
-  }
-
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year:
-      date.getFullYear() !== now.getFullYear()
-        ? "numeric"
-        : undefined,
-  });
-};
-
-const StatusTag: React.FC<{
-  status: string;
-}> = ({ status }) => {
-  const normalized =
-    status?.toLowerCase() || "default";
+const StatusTag: React.FC<{ status: string }> = ({ status }) => {
+  const normalized = status?.toLowerCase() || "default";
 
   return (
     <Tag className={`status-tag status-${normalized}`}>
@@ -1625,91 +2746,49 @@ const StatusTag: React.FC<{
 
 const JMeterPage: React.FC = () => {
   const [runs, setRuns] = useState<RunInfo[]>([]);
-
   const [loading, setLoading] = useState(true);
-
-  const [progress, setProgress] =
-    useState<ProgressState | null>(null);
-
+  const [progress, setProgress] = useState<ProgressState | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
+  const [modalContent, setModalContent] = useState<ModalContent | null>(null);
+  const [targetModalOpen, setTargetModalOpen] = useState(false);
+  const [targetModalRun, setTargetModalRun] = useState<RunInfo | null>(null);
+  const [targetModalRegenerate, setTargetModalRegenerate] = useState(false);
 
-  const [modalContent, setModalContent] =
-    useState<ModalContent | null>(null);
+  const progressPollInterval = useRef<NodeJS.Timeout | null>(null);
 
-  const [targetModalOpen, setTargetModalOpen] =
-    useState(false);
+  const [selectedRuns, setSelectedRuns] = useState<RunInfo[]>([]);
+  const [compareModalOpen, setCompareModalOpen] = useState(false);
+  const [nameA, setNameA] = useState("Test A (Baseline)");
+  const [nameB, setNameB] = useState("Test B");
 
-  const [targetModalRun, setTargetModalRun] =
-    useState<RunInfo | null>(null);
+  const [savedReports, setSavedReports] = useState([]);
+  const { dashboardType } = useUIStore();
+  const [loadingSaved, setLoadingSaved] = useState(false);
 
-  const [targetModalRegenerate, setTargetModalRegenerate] =
-    useState(false);
-
-  const progressPollInterval =
-    useRef<NodeJS.Timeout | null>(null);
-
-  const [selectedRuns, setSelectedRuns] =
-  useState<RunInfo[]>([]);
-
-const [compareModalOpen, setCompareModalOpen] =
-  useState(false);
-
-const [nameA, setNameA] = useState("Test A (Baseline)");
-
-const [nameB, setNameB] = useState("Test B");
-const [
-  savedReports,
-  setSavedReports,
-] = useState([]);
-const { dashboardType } = useUIStore();
-const [
-  loadingSaved,
-  setLoadingSaved,
-] = useState(false);
-
-const loadSavedReports =
-  async () => {
+  const loadSavedReports = async () => {
     try {
-
       setLoadingSaved(true);
-
-      const response =
-        await fetch(
-          "http://127.0.0.1:8000/api/jmeter/comparison-reports"
-        );
-
-      const data =
-        await response.json();
-
-      setSavedReports(
-        Array.isArray(data)
-          ? data
-          : data.reports || []
+      const response = await fetch(
+        "https://autoloadai.com:8087/api/jmeter/comparison-reports"
       );
-
+      const data = await response.json();
+      setSavedReports(Array.isArray(data) ? data : data.reports || []);
     } catch (error) {
-
       console.log(error);
-
     } finally {
-
       setLoadingSaved(false);
-
     }
   };
 
-useEffect(() => {
+  useEffect(() => {
+    loadSavedReports();
+  }, []);
 
-  loadSavedReports();
-
-}, []);
-
-useEffect(() => {
+  useEffect(() => {
     loadRuns();
   }, [dashboardType]);
-  useEffect(() => {
-    // loadRuns();
 
+  useEffect(() => {
     return () => {
       if (progressPollInterval.current) {
         clearInterval(progressPollInterval.current);
@@ -1719,78 +2798,40 @@ useEffect(() => {
 
   const loadRuns = async () => {
     setLoading(true);
-
     try {
       const result = await listRuns();
-
-      const targetCategory = dashboardType === 'client' ? 'ui_performance' : 'jmeter';
-
+      const targetCategory =
+        dashboardType === "client" ? "ui_performance" : "jmeter";
       const filteredRuns = result.runs.filter((run) =>
         run.categories.includes(targetCategory)
       );
-
       setRuns(filteredRuns);
-      // const jmeterRuns = result.runs.filter((run) =>
-      //   run.categories.includes("jmeter")
-      // );
-
-      // setRuns(jmeterRuns);
     } catch (error) {
       console.error(error);
-
       message.error("Failed to load test runs");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleFilesUploaded = (
-    _files: UploadedFile[]
-  ) => {
-    message.success("Files uploaded successfully");
-
-    loadRuns();
-  };
-
-  const openTargetModal = (
-    run: RunInfo,
-    regenerate: boolean
-  ) => {
-
-    console.log("OPEN MODAL regenerate =", regenerate);
-
+  const openTargetModal = (run: RunInfo, regenerate: boolean) => {
     setTargetModalRun(run);
-
     setTargetModalRegenerate(regenerate);
-
     setTargetModalOpen(true);
   };
 
-  const handleTargetsConfirmed = async (
-    _targets: RunTargets
-  ) => {
-     console.log("CONFIRM regenerate =", targetModalRegenerate);
+  const handleTargetsConfirmed = async (_targets: RunTargets) => {
     if (!targetModalRun) return;
 
-    await doGenerateReport(
-      targetModalRun,
-      targetModalRegenerate
-    );
-
+    await doGenerateReport(targetModalRun, targetModalRegenerate);
     setTargetModalRun(null);
   };
 
-  const doGenerateReport = async (
-    run: RunInfo,
-    regenerate = false
-  ) => {
-    console.log("DO GENERATE regenerate =", regenerate);
+  const doGenerateReport = async (run: RunInfo, regenerate = false) => {
     try {
       setProgress({
         runId: run.run_id,
-        stage: regenerate
-          ? "generating"
-          : "analyzing",
+        stage: regenerate ? "generating" : "analyzing",
         message: regenerate
           ? "Regenerating reports..."
           : "Analyzing reports...",
@@ -1811,33 +2852,23 @@ useEffect(() => {
 
       const pollProgress = async () => {
         try {
-          const progressData =
-            await getReportProgress(run.run_id);
+          const progressData = await getReportProgress(run.run_id);
 
-          if (
-            progressData &&
-            progressData.status === "in_progress"
-          ) {
+          if (progressData && progressData.status === "in_progress") {
             setProgress({
               runId: run.run_id,
               stage:
-                progressData.current_task ===
-                "html_generation"
+                progressData.current_task === "html_generation"
                   ? "generating"
                   : "analyzing",
-              message:
-                progressData.message || "Processing...",
+              message: progressData.message || "Processing...",
               progress: progressData,
             });
-          } else if (
-            progressData &&
-            progressData.status === "completed"
-          ) {
+          } else if (progressData && progressData.status === "completed") {
             setProgress({
               runId: run.run_id,
               stage: "completed",
-              message:
-                "Report generation completed successfully",
+              message: "Report generation completed successfully",
               progress: progressData,
             });
 
@@ -1850,24 +2881,17 @@ useEffect(() => {
             setTimeout(() => {
               setProgress(null);
             }, 3000);
-          } else if (
-            progressData &&
-            progressData.status === "failed"
-          ) {
+          } else if (progressData && progressData.status === "failed") {
             setProgress({
               runId: run.run_id,
               stage: "completed",
-              message:
-                progressData.message ||
-                "Report generation failed",
+              message: progressData.message || "Report generation failed",
               progress: progressData,
             });
 
             if (progressPollInterval.current) {
               clearInterval(progressPollInterval.current);
             }
-
-            loadRuns();
           }
         } catch (error) {
           console.error(error);
@@ -1878,43 +2902,25 @@ useEffect(() => {
         clearInterval(progressPollInterval.current);
       }
 
-      progressPollInterval.current = setInterval(
-        pollProgress,
-        2000
-      );
+      progressPollInterval.current = setInterval(pollProgress, 2000);
 
-      // await generateRunReport(
-      //   run.run_id,
-      //   regenerate,
-      //   run.total_size,
-      //   run.total_records
-      // );
-      const reportType = dashboardType === 'client' ? 'bot' : 'autometer';
+      const reportType = dashboardType === "client" ? "bot" : "autometer";
       if (regenerate) {
- console.log("Calling NEW API");
-  await regenerateReportFromDB(
-    run.run_id,
-    reportType,
-    "html"
-  );
-} else {
-
-     console.log("Calling OLD API");
-  await generateRunReport(
-    run.run_id,
-    regenerate,
-    run.total_size,
-    run.total_records
-  );
-}
+        await regenerateReportFromDB(run.run_id, reportType, "html");
+      } else {
+        await generateRunReport(
+          run.run_id,
+          regenerate,
+          run.total_size,
+          run.total_records
+        );
+      }
 
       await pollProgress();
     } catch (error: any) {
       console.error(error);
-
       message.error(
-        error?.response?.data?.detail ||
-          "Failed to generate report"
+        error?.response?.data?.detail || "Failed to generate report"
       );
 
       if (progressPollInterval.current) {
@@ -1922,7 +2928,6 @@ useEffect(() => {
       }
 
       setProgress(null);
-
       loadRuns();
     }
   };
@@ -1932,28 +2937,13 @@ useEffect(() => {
     type: "html" | "pdf" | "ppt"
   ) => {
     try {
-      const report = await getRunReport(
-        run.run_id,
-        type
-      );
+      const report = await getRunReport(run.run_id, type);
 
       if (type === "html" && typeof report === "string") {
-        const blob = new Blob([report], {
-          type: "text/html",
-        });
-
+        const blob = new Blob([report], { type: "text/html" });
         const url = URL.createObjectURL(blob);
-
-        window.open(
-          url,
-          "_blank",
-          "noopener,noreferrer"
-        );
-
-        setTimeout(() => {
-          URL.revokeObjectURL(url);
-        }, 1000);
-
+        window.open(url, "_blank", "noopener,noreferrer");
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
         return;
       }
 
@@ -1969,86 +2959,52 @@ useEffect(() => {
       setModalContent({
         type,
         url,
-        filename: `${run.run_id}_report.${
-          type === "pdf" ? "pdf" : "pptx"
-        }`,
+        filename: `${run.run_id}_report.${type === "pdf" ? "pdf" : "pptx"}`,
       });
 
       setModalOpen(true);
     } catch (error: any) {
       console.error(error);
-
-      message.error(
-        error?.response?.data?.detail ||
-          "Failed to load report"
-      );
+      message.error(error?.response?.data?.detail || "Failed to load report");
     }
   };
 
-  const handleDownloadHtml = async (
-    run: RunInfo
-  ) => {
+  const handleDownloadHtml = async (run: RunInfo) => {
     try {
-      const report = await getRunReport(
-        run.run_id,
-        "html"
-      );
-
+      const report = await getRunReport(run.run_id, "html");
       if (typeof report !== "string") return;
 
-      const blob = new Blob([report], {
-        type: "text/html",
-      });
-
+      const blob = new Blob([report], { type: "text/html" });
       const url = URL.createObjectURL(blob);
-
       const link = document.createElement("a");
-
       link.href = url;
-
       link.download = `${run.run_id}_report.html`;
-
       link.click();
-
       URL.revokeObjectURL(url);
     } catch (error: any) {
       console.error(error);
-
       message.error(
-        error?.response?.data?.detail ||
-          "Failed to download report"
+        error?.response?.data?.detail || "Failed to download report"
       );
     }
   };
 
-  const handleDeleteRun = async (
-    runId: string
-  ) => {
+  const handleDeleteRun = async (runId: string) => {
     try {
       await deleteRun(runId);
-
-      message.success(
-        "Run deleted successfully"
-      );
-
+      message.success("Run deleted successfully");
       loadRuns();
     } catch (error: any) {
       console.error(error);
-
-      message.error(
-        error?.response?.data?.detail ||
-          "Failed to delete run"
-      );
+      message.error(error?.response?.data?.detail || "Failed to delete run");
     }
   };
 
   const closeModal = () => {
     setModalOpen(false);
-
     if (modalContent?.url) {
       URL.revokeObjectURL(modalContent.url);
     }
-
     setModalContent(null);
   };
 
@@ -2063,31 +3019,25 @@ useEffect(() => {
         title: "Category",
         dataIndex: "category",
         key: "category",
-        render: (value: string) => (
-          <Tag color="blue">{value}</Tag>
-        ),
+        render: (value: string) => <Tag color="blue">{value}</Tag>,
       },
       {
         title: "Size",
         dataIndex: "file_size",
         key: "file_size",
-        render: (value: number) =>
-          `${(value / 1024).toFixed(2)} KB`,
+        render: (value: number) => `${(value / 1024).toFixed(2)} KB`,
       },
       {
         title: "Records",
         dataIndex: "record_count",
         key: "record_count",
-        render: (value: number) =>
-          value.toLocaleString(),
+        render: (value: number) => value.toLocaleString(),
       },
       {
         title: "Status",
         dataIndex: "report_status",
         key: "report_status",
-        render: (status: string) => (
-          <StatusTag status={status} />
-        ),
+        render: (status: string) => <StatusTag status={status} />,
       },
     ];
 
@@ -2102,471 +3052,275 @@ useEffect(() => {
       />
     );
   };
+
   const router = useRouter();
-const handleSummaryReport = (run: RunInfo) => {
-  reportStore.setRunId(run.run_id);
+  const handleSummaryReport = (run: RunInfo) => {
+    reportStore.setRunId(run.run_id);
+    router.push("/dashboards/summary-reports");
+  };
 
-  router.push("/dashboards/summary-reports");
-};
-
-const handleCompareRuns = async () => {
-  if (selectedRuns.length !== 2) {
-    message.error(
-      "Please select 2 runs"
-    );
-    return;
-  }
-
-  try {
-    const formData = new FormData();
-
-    // ✅ BODY DATA
-    formData.append(
-      "run_id_a",
-      selectedRuns[0].run_id
-    );
-
-    formData.append(
-      "run_id_b",
-      selectedRuns[1].run_id
-    );
-
-    formData.append(
-      "name_a",
-      nameA
-    );
-
-    formData.append(
-      "name_b",
-      nameB
-    );
-
-    const response = await fetch(
-      "http://127.0.0.1:8000/api/jmeter/compare-ab?response_format=json&persist=true",
-      {
-        method: "POST",
-
-        // ❌ DON'T ADD CONTENT-TYPE
-        // browser automatically set karega
-
-        body: formData,
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(
-        "Compare API failed"
-      );
+  const handleCompareRuns = async () => {
+    if (selectedRuns.length !== 2) {
+      message.error("Please select 2 runs");
+      return;
     }
 
-    const data =
-      await response.json();
+    try {
+      const formData = new FormData();
+      formData.append("run_id_a", selectedRuns[0].run_id);
+      formData.append("run_id_b", selectedRuns[1].run_id);
+      formData.append("name_a", nameA);
+      formData.append("name_b", nameB);
 
-    console.log(
-      "COMPARE SUCCESS",
-      data
-    );
+      const response = await fetch(
+        "https://autoloadai.com:8087/api/jmeter/compare-ab?response_format=json&persist=true",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
-    message.success(
-      "Comparison completed"
-    );
+      if (!response.ok) {
+        throw new Error("Compare API failed");
+      }
 
-    // ✅ TABLE REFRESH
-    await loadSavedReports();
+      message.success("Comparison completed");
 
-    // ✅ RESET
-    setCompareModalOpen(false);
+      await loadSavedReports();
+      setCompareModalOpen(false);
+      setSelectedRuns([]);
+      setNameA("Test A (Baseline)");
+      setNameB("Test B");
+    } catch (error) {
+      console.error(error);
+      message.error("Failed to compare runs");
+    }
+  };
 
-    setSelectedRuns([]);
-
-    setNameA("");
-
-    setNameB("");
-  } catch (error) {
-    console.error(error);
-
-    message.error(
-      "Failed to compare runs"
-    );
-  }
-};
-
-// ADD THIS ABOVE RETURN (before if(loading))
-const columns = [
-  {
-    title: 'Run ID',
-    dataIndex: 'run_id',
-    key: 'run_id',
-    render: (_: any, run: RunInfo) => (
-      <span className="run-id">{run.run_id}</span>
-    ),
-  },
-  {
-    title: 'Base URL',
-    dataIndex: 'base_url',
-    key: 'base_url',
-    ellipsis: true,
-    render: (value: string) => value || '—',
-  },
-  // {
-  //   title: 'Files',
-  //   dataIndex: 'file_count',
-  //   key: 'file_count',
-  //   width: 100,
-  // },
-  {
-    title: 'Samples',
-    dataIndex: 'total_records',
-    key: 'total_records',
-    render: (value: number) => value.toLocaleString(),
-  },
-  {
-    title: 'Size',
-    dataIndex: 'total_size',
-    key: 'total_size',
-    render: (value: number) =>
-      `${(value / 1024 / 1024).toFixed(2)} MB`,
-  },
-  {
-    title: 'Generated At',
-    dataIndex: 'uploaded_at',
-    key: 'uploaded_at',
-    render: (value: string) => formatIST(value),
-  },
-  {
+  const columns = [
+    {
+      title: "Run ID",
+      dataIndex: "run_id",
+      key: "run_id",
+      render: (_: any, run: RunInfo) => (
+        <span className="run-id font-medium">{run.run_id}</span>
+      ),
+    },
+    {
+      title: "Base URL",
+      dataIndex: "base_url",
+      key: "base_url",
+      ellipsis: true,
+      render: (value: string) => value || "—",
+    },
+    {
+      title: "Samples",
+      dataIndex: "total_records",
+      key: "total_records",
+      render: (value: number) => value.toLocaleString(),
+    },
+    {
+      title: "Size",
+      dataIndex: "total_size",
+      key: "total_size",
+      render: (value: number) => `${(value / 1024 / 1024).toFixed(2)} MB`,
+    },
+    {
+      title: "Generated At",
+      dataIndex: "uploaded_at",
+      key: "uploaded_at",
+      render: (value: string) => formatIST(value),
+    },
+    {
       title: "Status",
       dataIndex: "report_status",
       key: "report_status",
-      width: 160,
-      render: (status: string) => (
-        <StatusTag status={status} />
+      width: 120,
+      render: (status: string) => <StatusTag status={status} />,
+    },
+    {
+      title: "Actions",
+      key: "actions",
+      width: 210,
+      render: (_: any, run: RunInfo) => (
+        <Space size={4} className="action-buttons-group">
+          {run.report_status === "generated" ? (
+            <>
+              <Tooltip title="View HTML Report">
+                <Button
+                  type="text"
+                  size="small"
+                  icon={<EyeOutlined />}
+                  onClick={() => handleViewReport(run, "html")}
+                  className="action-btn view-btn"
+                />
+              </Tooltip>
+
+              <Tooltip title="View Summary">
+                <Button
+                  type="text"
+                  size="small"
+                  icon={<BarChartOutlined />}
+                  onClick={() => handleSummaryReport(run)}
+                  className="action-btn summary-btn"
+                />
+              </Tooltip>
+
+              <Tooltip title="Download HTML Report">
+                <Button
+                  type="text"
+                  size="small"
+                  icon={<DownloadOutlined />}
+                  onClick={() => handleDownloadHtml(run)}
+                  className="action-btn download-btn"
+                />
+              </Tooltip>
+
+              <Tooltip title="Regenerate Report">
+                <Button
+                  type="text"
+                  size="small"
+                  icon={<ReloadOutlined />}
+                  onClick={() => openTargetModal(run, true)}
+                  className="action-btn regenerate-btn"
+                />
+              </Tooltip>
+            </>
+          ) : (
+            <Tooltip title="Generate Report">
+              <Button
+                type="text"
+                size="small"
+                icon={<PlayCircleOutlined />}
+                onClick={() => openTargetModal(run, true)}
+                disabled={
+                  run.report_status === "analyzing" ||
+                  run.report_status === "generating"
+                }
+                className="action-btn generate-btn"
+              />
+            </Tooltip>
+          )}
+
+          <Tooltip title="Delete Run">
+            <Button
+              danger
+              type="text"
+              size="small"
+              icon={<DeleteOutlined />}
+              onClick={() => handleDeleteRun(run.run_id)}
+              className="action-btn delete-btn"
+            />
+          </Tooltip>
+        </Space>
       ),
     },
-  {
-    title: 'Actions',
-    key: 'actions',
-    width: 300,
-    // render: (_: any, run: RunInfo) => (
-    //   <Space size="middle">
-    //     {run.report_status === 'generated' ? (
-    //       <>
-    //         <Tooltip title="View HTML Report">
-    //           <Button
-    //             type="text"
-    //             icon={<EyeOutlined />}
-    //             onClick={() => handleViewReport(run, 'html')}
-    //             className="action-btn view-btn"
-    //           />
-    //         </Tooltip>
-
-    //         <Tooltip title="Download HTML Report">
-    //           <Button
-    //             type="text"
-    //             icon={<DownloadOutlined />}
-    //             onClick={() => handleDownloadHtml(run)}
-    //             className="action-btn download-btn"
-    //           />
-    //         </Tooltip>
-
-    //         <Tooltip title="Regenerate Report">
-    //           <Button
-    //             type="text"
-    //             icon={<ReloadOutlined />}
-    //             onClick={() => openTargetModal(run, true)}
-    //             className="action-btn regenerate-btn"
-    //           />
-    //         </Tooltip>
-    //       </>
-    //     ) : (
-    //       <Tooltip title="Generate Report">
-    //         <Button
-    //           type="text"
-    //           icon={<PlayCircleOutlined />}
-    //           onClick={() => openTargetModal(run, false)}
-    //           disabled={
-    //             run.report_status === 'analyzing' ||
-    //             run.report_status === 'generating'
-    //           }
-    //           className="action-btn generate-btn"
-    //         />
-    //       </Tooltip>
-    //     )}
-
-    //     <Tooltip title="Delete Run">
-    //       <Button
-    //         danger
-    //         type="text"
-    //         icon={<DeleteOutlined />}
-    //         onClick={() => handleDeleteRun(run.run_id)}
-    //         className="action-btn delete-btn"
-    //       />
-    //     </Tooltip>
-    //   </Space>
-    // ),
-    render: (_: any, run: RunInfo) => (
-  <Space
-    size={8}
-    style={{
-      padding: "6px 10px",
-      background: "#0D0F14",
-      border: "1px solid #1E2330",
-      borderRadius: "14px",
-    }}
-  >
-    {run.report_status === 'generated' ? (
-      <>
-        <Tooltip title="View HTML Report">
-          <Button
-            type="text"
-            icon={<EyeOutlined />}
-            onClick={() =>
-              handleViewReport(run, 'html')
-            }
-            className="action-btn view-btn"
-          />
-        </Tooltip>
-
-        <Tooltip title="View Summary">
-  <Button
-    type="text"
-    icon={<BarChartOutlined />}
-    onClick={() => handleSummaryReport(run)}
-    className="action-btn summary-btn"
-  />
-</Tooltip>
-
-        <Tooltip title="Download HTML Report">
-          <Button
-            type="text"
-            icon={<DownloadOutlined />}
-            onClick={() =>
-              handleDownloadHtml(run)
-            }
-            className="action-btn download-btn"
-          />
-        </Tooltip>
-
-        <Tooltip title="Regenerate Report">
-          <Button
-            type="text"
-            icon={<ReloadOutlined />}
-            onClick={() =>
-              openTargetModal(run, true)
-            }
-            className="action-btn regenerate-btn"
-          />
-        </Tooltip>
-      </>
-    ) : (
-      <Tooltip title="Generate Report">
-        <Button
-          type="text"
-          icon={<PlayCircleOutlined />}
-          onClick={() =>
-            openTargetModal(run, true)
-          }
-          disabled={
-            run.report_status ===
-              "analyzing" ||
-            run.report_status ===
-              "generating"
-          }
-          className="action-btn generate-btn"
-        />
-      </Tooltip>
-    )}
-
-    <Tooltip title="Delete Run">
-      <Button
-        danger
-        type="text"
-        icon={<DeleteOutlined />}
-        onClick={() =>
-          handleDeleteRun(run.run_id)
-        }
-        className="action-btn delete-btn"
-      />
-    </Tooltip>
-  </Space>
-)
-  },
-];
+  ];
 
   return (
     <div className="jmeter-page">
-      <Space
-        direction="vertical"
-        size={24}
-        style={{ width: "100%" }}
-      >
-        {/* HEADER */}
-<div className="jmeter-header-wrapper" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}> 
-         {/* <Card className="jmeter-header-card">
-          <div className="jmeter-header">
-            <div>
-              <Title
-                level={2}
-                className="jmeter-title"
-              >
-                Autoload Test Results
-              </Title>
+      <Space direction="vertical" size={10} className="jmeter-full-width">
+        {/* GLASSMORPHISM GRADIENT HEADER */}
+        <div className="jmeter-header-wrapper">
+          <Card className="jmeter-header-card">
+            <div className="jmeter-header">
+              <div className="jmeter-left">
+                <Title level={4} className="jmeter-title">
+                  Autoload Test Results
+                </Title>
+                <Text className="jmeter-subtitle">
+                  Manage and generate performance execution reports
+                </Text>
+              </div>
 
-              <Text className="jmeter-subtitle">
-                Manage and generate JMeter
-                reports
-              </Text>
+              {/* COMPACT STATS */}
+              <div className="jmeter-stats">
+                <div className="stat-item">
+                  <span className="stat-label">Total Runs</span>
+                  <div className="auto-stats-data-section">
+                    <h3 className="stat-number">{runs.length}</h3>
+                    <span className="dot total-dot" />
+                  </div>
+                </div>
+
+                <div className="stat-divider" />
+
+                <div className="stat-item">
+                  <span className="stat-label">Generated</span>
+                  <div className="auto-stats-data-section">
+                    <h3 className="stat-number">
+                      {
+                        runs.filter((r) => r.report_status === "generated")
+                          .length
+                      }
+                    </h3>
+                    <span className="dot generated-dot" />
+                  </div>
+                </div>
+
+                <div className="stat-divider" />
+
+                <div className="stat-item">
+                  <span className="stat-label">Pending</span>
+                  <div className="auto-stats-data-section">
+                    <h3 className="stat-number">
+                      {
+                        runs.filter((r) => r.report_status === "pending")
+                          .length
+                      }
+                    </h3>
+                    <span className="dot pending-dot" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="jmeter-header-badge">
+                <ThunderboltOutlined className="badge-icon-pulse" />
+                <span>{runs.length} Runs</span>
+              </div>
             </div>
+          </Card>
+        </div>
 
-            <div className="jmeter-header-badge">
-              <ThunderboltOutlined />
-              <span>{runs.length} Runs</span>
-            </div>
-          </div>
-        </Card> */}
-        <Card className="jmeter-header-card">
-  <div className="jmeter-header">
-    <div className="jmeter-left">
-      <Title level={2} className="jmeter-title">
-        Autoload Test Results
-      </Title>
-
-      <Text className="jmeter-subtitle">
-        Manage and generate JMeter reports
-      </Text>
-    </div>
-
-    <div className="jmeter-stats">
-      <div className="stat-item">
-        <span className="stat-label">
-          Total Runs
-        </span>
-        <div className="auto-stats-data-section" style={{ display: "flex", alignItems: "center"}}>
-        <h2>{runs.length}</h2>
-          <span className="dot total-dot"></span>
-          </div>
-         <span className="stat-label-footer">+4 this week</span>
-      </div>
-
-      <div className="stat-divider" />
-
-      <div className="stat-item">
-        <span className="stat-label">
-          Generated
-        </span>
-        <div className="auto-stats-data-section" style={{ display: "flex", alignItems: "center"}}>
-        <h2>
-          {
-            runs.filter(
-              (r) =>
-                r.report_status ===
-                "generated"
-            ).length
-          }
-        </h2>
-       <span className="dot generated-dot"></span>
-       </div>
-        <span className="stat-label-footer">
-  {runs.length > 0
-    ? `${Math.round(
-        (runs.filter(
-          (r) =>
-            r.report_status === "generated"
-        ).length /
-          runs.length) *
-          100
-      )}%`
-    : "0%"}
-</span>
-      </div>
-
-      <div className="stat-divider" />
-
-      <div className="stat-item">
-        <span className="stat-label">
-          Pending
-        </span>
-        <div className="auto-stats-data-section" style={{display: "flex", alignItems: "center"}}>
-        <h2>
-          {
-            runs.filter(
-              (r) =>
-                r.report_status ===
-                "pending"
-            ).length
-          }
-        </h2>
-       <span className="dot pending-dot"></span>
-       </div>
-        <span className="stat-label-footer">In Queue</span>
-      </div>
-    </div>
-
-    <div className="jmeter-header-badge">
-      <ThunderboltOutlined />
-      <span>{runs.length} Runs</span>
-    </div>
-  </div>
-</Card>
-
-</div>
-        {/* PROGRESS */}
-
+        {/* PROGRESS ALERT */}
         {progress && (
           <Alert
             className="jmeter-progress-alert"
             showIcon
-            type={
-              progress.stage === "completed"
-                ? "success"
-                : "info"
-            }
+            type={progress.stage === "completed" ? "success" : "info"}
             message={progress.message}
             description={
-              progress.progress
-                ?.overall_progress !==
-              undefined ? (
+              progress.progress?.overall_progress !== undefined ? (
                 <Progress
-                  percent={
-                    progress.progress
-                      .overall_progress
-                  }
-                  strokeColor="#1677ff"
+                  percent={progress.progress.overall_progress}
+                  strokeColor="var(--db-accent, #1677ff)"
+                  size="small"
                 />
               ) : null
             }
           />
         )}
 
-        {/* TABLE */}
-
+        {/* COMPACT BOTH-TABLE CONTAINER CARD */}
         <Card className="jmeter-table-card">
+          {/* TABLE 1: RECENT RUNS */}
           <div className="jmeter-table-header">
             <div>
-              <Title
-                level={4}
-                className="jmeter-section-title"
-              >
+              <Title level={5} className="jmeter-section-title">
                 Recent Test Runs
               </Title>
-
-              <Text className="jmeter-section-subtitle">
-                Uploaded executions and
-                generated reports
-              </Text>
             </div>
           </div>
 
           {loading ? (
             <div className="jmeter-loader">
-              <Spin size="large" />
+              <Spin size="small" />
             </div>
           ) : runs.length === 0 ? (
             <div className="jmeter-empty">
               <Empty
                 description="No JMeter test runs found"
-                image={
-                  Empty.PRESENTED_IMAGE_SIMPLE
-                }
+                image={Empty.PRESENTED_IMAGE_SIMPLE}
               />
             </div>
           ) : (
@@ -2575,76 +3329,67 @@ const columns = [
               rowKey="run_id"
               columns={columns}
               dataSource={runs}
+              size="small"
               rowSelection={{
-  type: "checkbox",
-
-  onChange: (
-    selectedRowKeys,
-    selectedRows
-  ) => {
-    if (selectedRows.length > 2) {
-      message.warning(
-        "Only 2 runs can be selected"
-      );
-      return;
-    }
-
-    setSelectedRuns(
-      selectedRows as RunInfo[]
-    );
-
-    // auto open modal when 2 selected
-    if (selectedRows.length === 2) {
-      setCompareModalOpen(true);
-    }
-  },
-}}
+                type: "checkbox",
+                columnWidth: 36,
+                onChange: (_selectedRowKeys, selectedRows) => {
+                  if (selectedRows.length > 2) {
+                    message.warning("Only 2 runs can be selected");
+                    return;
+                  }
+                  setSelectedRuns(selectedRows as RunInfo[]);
+                  if (selectedRows.length === 2) {
+                    setCompareModalOpen(true);
+                  }
+                },
+              }}
               expandable={{
                 expandedRowRender,
+                columnWidth: 36,
+                expandRowByClick: false,
               }}
-              // scroll={{ x: 1300 }}
-              pagination={{pageSize: 6}}
-               scroll={{y: "calc(100vh - 410px)"}}
-              bordered
-              sticky
+              pagination={{
+                pageSize: 3,
+                size: "small",
+                showSizeChanger: false,
+              }}
+              scroll={{ y: 160 }}
+              bordered={false}
             />
           )}
-         <div>
 
-    <h2 style={{ marginTop: "24px", marginBottom: "8px", fontSize: "18px", fontWeight: 500 , color: "#fff"}}>
-     Comparison Reports
-    </h2>
-    <p style={{ marginBottom: "5px", color: "#aaa" }}>
-      View and manage previously saved comparison reports.
-    </p>
+          {/* TABLE 2: SAVED COMPARISON REPORTS */}
+          <div className="comparison-reports-section">
+            <div className="jmeter-table-header">
+              <Title level={5} className="comparison-section-title">
+                Comparison Reports
+              </Title>
+            </div>
 
-    <SavedComparisonTable
-  savedReports={savedReports}
-  loading={loadingSaved}
-  refreshReports={loadSavedReports}
-/>
-
-  </div>
+            <SavedComparisonTable
+              savedReports={savedReports}
+              loading={loadingSaved}
+              refreshReports={loadSavedReports}
+            />
+          </div>
         </Card>
       </Space>
 
       {/* TARGET MODAL */}
-
       <TargetValuesModal
-      mode="run"
+        mode="run"
         isOpen={targetModalOpen}
         runId={targetModalRun?.run_id ?? ""}
         runLabel={targetModalRun?.run_id}
         onClose={() => {
           setTargetModalOpen(false);
-
           setTargetModalRun(null);
         }}
         onConfirm={handleTargetsConfirmed}
       />
 
-      {/* REPORT MODAL */}
-
+      {/* REPORT PREVIEW MODAL */}
       <Modal
         open={modalOpen}
         title={modalContent?.filename}
@@ -2659,80 +3404,48 @@ const columns = [
           <iframe
             src={modalContent.url}
             title={modalContent.filename}
-            style={{
-              width: "100%",
-              height: "80vh",
-              border: "none",
-              borderRadius: "14px",
-            }}
+            className="report-modal-iframe"
           />
         )}
       </Modal>
 
       {/* COMPARE MODAL */}
       <Modal
-  open={compareModalOpen}
-  title="Compare A/B Runs"
-  onCancel={() =>
-    setCompareModalOpen(false)
-  }
-  onOk={handleCompareRuns}
-  okText="Compare"
->
-  <div
-    style={{
-      display: "flex",
-      flexDirection: "column",
-      gap: 16,
-    }}
-  >
-    <div>
-      <p>
-        Run A:{" "}
-        {
-          selectedRuns[0]
-            ?.run_id
-        }
-      </p>
-
-      <Input
-        placeholder="Enter Name A"
-        value={nameA}
-        onChange={(e) =>
-          setNameA(
-            e.target.value
-          )
-        }
-      />
-    </div>
-
-    <div>
-      <p>
-        Run B:{" "}
-        {
-          selectedRuns[1]
-            ?.run_id
-        }
-      </p>
-
-      <Input
-        placeholder="Enter Name B"
-        value={nameB}
-        onChange={(e) =>
-          setNameB(
-            e.target.value
-          )
-        }
-      />
-    </div>
-  </div>
-</Modal>
+        open={compareModalOpen}
+        title="Compare A/B Runs"
+        onCancel={() => setCompareModalOpen(false)}
+        onOk={handleCompareRuns}
+        okText="Compare"
+      >
+        <div className="compare-modal-content">
+          <div>
+            <p className="compare-modal-label">
+              Run A: {selectedRuns[0]?.run_id}
+            </p>
+            <Input
+              placeholder="Enter Name A"
+              value={nameA}
+              onChange={(e) => setNameA(e.target.value)}
+            />
+          </div>
+          <div>
+            <p className="compare-modal-label">
+              Run B: {selectedRuns[1]?.run_id}
+            </p>
+            <Input
+              placeholder="Enter Name B"
+              value={nameB}
+              onChange={(e) => setNameB(e.target.value)}
+            />
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 };
-export const formatIST = (date:any) => {
-  if (!date) return "-";
 
+export const formatIST = (date: any) => {
+  if (!date) return "-";
   return new Date(date).toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     day: "2-digit",
@@ -2740,7 +3453,8 @@ export const formatIST = (date:any) => {
     year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
-    second: "2-digit"
+    second: "2-digit",
   });
 };
+
 export default JMeterPage;

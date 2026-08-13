@@ -431,4 +431,6 @@ GET_CDP_SCRIPT_UPDATE_ALL: BASE_URL.PERFORMANCE_API + "update-all",
 
     /// reports ananlyzer
     REPORT_ANALYZER_GENERATE: BASE_URL.ANALYZER_API + "/api/reports/generate-from-db",
+    REPORT_ANALYZER_COMPARE_RUNS: BASE_URL.ANALYZER_API + "/api/jmeter/comparison-reports",
+    REPORT_ANALYZER_ALL_RUNS: BASE_URL.ANALYZER_API + "/api/runs"
 };

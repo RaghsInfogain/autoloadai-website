@@ -168,7 +168,7 @@ function Hero() {
                 </div> */}
                 <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
   <Image
-    src="/coming-soon.svg"
+    src="/images/coming-soon.svg"
     alt="Sit back and relax - Performance Testing without Headache"
     fill
     className="object-contain transition-all duration-300 dark:mix-blend-screen dark:brightness-110 dark:contrast-125 dark:opacity-90"

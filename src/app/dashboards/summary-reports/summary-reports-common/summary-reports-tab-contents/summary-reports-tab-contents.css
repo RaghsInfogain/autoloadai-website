@@ -8,7 +8,8 @@
 .summary-contents .chart-container
 {
 width: 64.5%;
-height: calc(62vh - 180px);
+/* height: calc(62vh - 180px); */
+height: calc(50vh - 60px);
 }
 .summary-contents .chart-container .graph-card
 {
@@ -16,7 +17,7 @@ background: var(--db-bg-graph);
 }
 .summary-contents .table-container {
   width: 34.5%;
-  height: calc(62vh - 190px);
+  height: calc(50vh - 60px);
   border: 1px solid var(--db-accent);
   border-radius: 10px;
   padding: 10px;
